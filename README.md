@@ -4,7 +4,7 @@ This repository is a research and benchmarking simulator for studying limit-orde
 
 ## Current status
 
-Phase 1 implements the deterministic single-book matching core: limit orders, market orders, exact cancellation, price-time priority, trade records, event replay, snapshots, and canonical full-book hashing. Modify/cancel-replace, IOC/FOK, optimized book structures, Python bindings, and research models remain deliberately deferred.
+Phase 2 completes the first correctness campaign around the deterministic single-book matching core. In addition to focused matching tests, the suite now includes an independent reference-model oracle over 60,000 randomized commands and a sanitizer-instrumented libFuzzer target. Modify/cancel-replace, IOC/FOK, optimized book structures, Python bindings, and research models remain deliberately deferred.
 
 ## Phase 1 semantics
 
@@ -41,6 +41,24 @@ scripts/check.sh
 ```
 
 Compiler selection respects `CXX`. If a non-system compiler needs matching binary tools, `scripts/check.sh` also accepts `AR` and `RANLIB` overrides.
+
+## Correctness and fuzzing
+
+The Catch2 suite covers limit and market submissions, exact cancellation, resting-price execution, price-time priority, partial fills, multi-level walks, exact and partial book exhaustion, failed cancellation, snapshots, event tails, and deterministic replay. A separate randomized test compares every event, trade, and full book snapshot against a flat-vector reference model after each of 60,000 operations. Its per-operation checks include the uncrossed-book invariant, aggregate and total resting-quantity conservation, unique active ids, and a bijection between active ids and visible orders.
+
+Build and run the libFuzzer harness with Clang using:
+
+```bash
+LOB_FUZZ_SECONDS=60 scripts/run_fuzz.sh
+```
+
+`LOB_FUZZ_SECONDS` is the budget per job. Set `LOB_FUZZ_JOBS` to run independent jobs concurrently; for example, four 15-minute jobs provide roughly one aggregate CPU-hour:
+
+```bash
+LOB_FUZZ_SECONDS=900 LOB_FUZZ_JOBS=4 scripts/run_fuzz.sh
+```
+
+The harness interprets each complete eight-byte chunk as a limit, market, or cancel command; validates structural, event-log, and trade invariants after every command; then replays the complete accepted-command log and compares the snapshot, trade log, event log, and canonical state hash. Generated corpus, artifact, and worker-log directories are intentionally ignored. The tracked seed corpus and recorded campaign report remain versioned under `engine/tests/fuzz_corpus/` and `results/fuzz/`.
 
 ## Repository map
 

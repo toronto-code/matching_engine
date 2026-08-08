@@ -3,6 +3,11 @@
 /build-*/
 /cmake-build-*/
 
+# Generated fuzzing corpus and crash artifacts
+/results/fuzz/corpus/
+/results/fuzz/artifacts/
+/results/fuzz/logs/
+
 # Python-generated files
 __pycache__/
 *.py[cod]

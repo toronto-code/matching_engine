@@ -96,6 +96,8 @@ if(LOB_BUILD_TESTS)
     lob_tests
       engine/tests/test_matching.cpp
       engine/tests/test_book_invariants.cpp
+      engine/tests/test_edge_cases.cpp
+      engine/tests/test_randomized_properties.cpp
       engine/tests/test_replay.cpp
   )
   target_link_libraries(
@@ -154,8 +156,26 @@ if(LOB_BUILD_FUZZERS)
     message(FATAL_ERROR "LOB_BUILD_FUZZERS requires Clang with libFuzzer support")
   endif()
 
+  target_compile_options(lob_engine PRIVATE -fsanitize=fuzzer-no-link)
+
   add_executable(fuzz_book engine/tests/fuzz_book.cpp)
   target_link_libraries(fuzz_book PRIVATE lob::engine lob_project_options)
   target_compile_options(fuzz_book PRIVATE -fsanitize=fuzzer)
   target_link_options(fuzz_book PRIVATE -fsanitize=fuzzer)
+
+  if(APPLE AND CMAKE_CXX_COMPILER_ID MATCHES "Clang" AND
+     CMAKE_CXX_COMPILER_VERSION VERSION_GREATER_EQUAL 19 AND
+     CMAKE_SYSTEM_PROCESSOR MATCHES "^(arm64|aarch64)$")
+    # Newer upstream Clang emits a sanitizer PC table that Apple's ld cannot
+    # consume ("invalid r_symbolnum") on arm64. Counter-based libFuzzer
+    # guidance remains enabled; only the optional PC-address table is omitted.
+    target_compile_options(
+      lob_engine
+      PRIVATE -fno-sanitize-coverage=pc-table
+    )
+    target_compile_options(
+      fuzz_book
+      PRIVATE -fno-sanitize-coverage=pc-table
+    )
+  endif()
 endif()

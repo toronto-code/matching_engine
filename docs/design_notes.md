@@ -85,6 +85,51 @@ After every internal book mutation, debug builds assert that an occupied two-sid
 
 The long replay test generates exactly 1,000,000 accepted randomized events using a fixed seed. Each cycle randomizes side, price, and sizes while creating two makers, a market sweep that fully consumes the first and partially consumes the second, and either a successful cancel or a final non-crossing quote. The final book is intentionally non-empty so the final-state hash comparison exercises order fields rather than comparing two empty books. The same test runs in the ASan/UBSan CTest build.
 
+## Phase 2 — Correctness testing
+
+### Focused regression coverage
+
+The matching tests are deliberately outcome-sensitive: they assert maker ids, trade order, execution prices and quantities, residuals, FIFO contents, and level aggregates rather than merely checking that an operation returns. The explicit edge-case additions cover:
+
+- canceling an empty book without changing its hash, logs, or order count;
+- canceling the remainder of a just-partially-filled maker, including the cancel event's remaining quantity;
+- one crossing limit consuming three ascending ask levels and resting only its residual;
+- one market sell exactly consuming three descending bid levels and leaving an empty book; and
+- an empty-book market order recording its entire quantity as dropped residual.
+
+Together with the Phase 1 tests, this gives a direct regression for every matching rule: resting-price execution, strict price priority, FIFO at a price, retained priority after partial fill, exact cancellation without neighbor reordering, multi-level walking, full and partial exhaustion, and clean rejection of missing or inactive ids.
+
+### Randomized reference model
+
+The property test runs 15,000 commands for each of four fixed 64-bit seeds, for 60,000 operations per test invocation. Command selection mixes limit submissions, market submissions, successful cancellation of visible orders, and deliberately failed cancellation.
+
+The oracle is structurally independent from the engine: it stores all active orders in a flat `std::vector`, scans the full vector to select the best maker by price and arrival sequence, and rebuilds sorted snapshots only for comparison. It does not reuse the engine's `std::map`, `std::list`, locator, matching, snapshot, event-generation, or trade-generation code.
+
+After every generated command, the test checks:
+
+- exact equality of the full snapshot against the reference model;
+- strict `best_bid < best_ask` whenever both sides are occupied;
+- side, price, positive remainder, and original-quantity bounds for every visible order;
+- each cached price-level aggregate against the sum of its orders;
+- total resting quantity against both an operation-level conservation equation and the reference model;
+- uniqueness of visible ids and a bijection with reference-active ids, excluding orphaned or duplicated orders;
+- monotonic submitted-order ids; and
+- exact event outcome and trade sequence for each accepted command, with failed cancels producing neither.
+
+Fixed seeds make a failure immediately reproducible. This is a randomized differential test, not a proof; the focused regressions and fuzzer exercise complementary failure modes.
+
+### Coverage-guided fuzzing
+
+The libFuzzer harness consumes complete eight-byte commands containing opcode, side, 16-bit price material, 16-bit quantity material, and a 16-bit cancel selector. Values are mapped into bounded valid domains. Cancel commands alternate between selected active ids and arbitrary ids so both successful and failed paths remain reachable.
+
+After every command, the harness validates side ordering, FIFO arrival ordering, positive and bounded quantities, price-level aggregates, unique visible ids, event sequence continuity, submission quantity equations, cancel outcomes, and basic trade validity. At the end of every input it replays all accepted events and requires equal full snapshots, state hashes, event logs, and trade logs. ASan and UBSan instrument both the engine and harness.
+
+`scripts/run_fuzz.sh` owns a persistent generated corpus and separate crash-artifact and worker-log directories under `results/fuzz/`; all three are ignored. Only small human-authored seed inputs and the campaign report are committed. `LOB_FUZZ_SECONDS` sets the per-job fixed budget and `LOB_FUZZ_JOBS` controls independent concurrent jobs.
+
+On Apple Silicon, upstream Clang 19 and newer can emit an optional sanitizer PC-address table that the Apple system linker rejects with `invalid r_symbolnum`. The fuzz build disables only that PC table on this compiler/linker combination; inline counter instrumentation, libFuzzer guidance, ASan, and UBSan remain enabled.
+
+The dated command, toolchain, statistics, and crash outcome for the completed fixed-budget campaign are recorded in `results/fuzz/phase2_fuzz_report.md`.
+
 ## Future decision log
 
 Later-phase design choices will be appended here when they are implemented and validated.
