@@ -1,0 +1,161 @@
+cmake_minimum_required(VERSION 3.24)
+
+project(
+  lob_sim
+  VERSION 0.1.0
+  DESCRIPTION "Limit order book research and benchmarking simulator"
+  LANGUAGES CXX
+)
+
+option(LOB_BUILD_TESTS "Build the C++ test suite" ON)
+option(LOB_BUILD_BENCHMARKS "Build benchmark executables" ON)
+option(LOB_BUILD_FUZZERS "Build libFuzzer targets (Clang only)" OFF)
+option(LOB_ENABLE_SANITIZERS "Enable AddressSanitizer and UndefinedBehaviorSanitizer" OFF)
+
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+
+add_library(lob_project_options INTERFACE)
+target_compile_features(lob_project_options INTERFACE cxx_std_20)
+
+if(CMAKE_CXX_COMPILER_ID MATCHES "Clang|GNU")
+  target_compile_options(
+    lob_project_options
+    INTERFACE
+      -Wall
+      -Wextra
+      -Wpedantic
+      -Wconversion
+      -Wsign-conversion
+  )
+endif()
+
+if(CMAKE_CXX_COMPILER_ID MATCHES "Clang" AND
+   CMAKE_CXX_COMPILER_VERSION VERSION_GREATER_EQUAL 22)
+  # Catch2 and Google Benchmark expand __COUNTER__ in consumer translation
+  # units; LLVM 22 classifies the extension under -Wpedantic.
+  target_compile_options(lob_project_options INTERFACE -Wno-c2y-extensions)
+endif()
+
+if(LOB_ENABLE_SANITIZERS)
+  if(NOT CMAKE_CXX_COMPILER_ID MATCHES "Clang|GNU")
+    message(FATAL_ERROR "LOB_ENABLE_SANITIZERS currently supports Clang and GCC only")
+  endif()
+
+  target_compile_options(
+    lob_project_options
+    INTERFACE
+      -fsanitize=address,undefined
+      -fno-omit-frame-pointer
+  )
+  target_link_options(
+    lob_project_options
+    INTERFACE
+      -fsanitize=address,undefined
+      -fno-omit-frame-pointer
+  )
+endif()
+
+add_library(
+  lob_engine
+  STATIC
+    engine/src/order.cpp
+    engine/src/book.cpp
+    engine/src/engine.cpp
+    engine/src/event_log.cpp
+)
+add_library(lob::engine ALIAS lob_engine)
+target_include_directories(
+  lob_engine
+  PUBLIC
+    $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/engine/include>
+)
+target_link_libraries(lob_engine PUBLIC lob_project_options)
+
+add_executable(lob_replay engine/src/replay.cpp)
+target_link_libraries(lob_replay PRIVATE lob::engine lob_project_options)
+
+if(LOB_BUILD_TESTS)
+  include(CTest)
+  include(FetchContent)
+
+  find_package(Catch2 3 CONFIG QUIET)
+  if(NOT Catch2_FOUND)
+    FetchContent_Declare(
+      Catch2
+      GIT_REPOSITORY https://github.com/catchorg/Catch2.git
+      GIT_TAG v3.8.1
+      GIT_SHALLOW TRUE
+    )
+    FetchContent_MakeAvailable(Catch2)
+  endif()
+
+  add_executable(
+    lob_tests
+      engine/tests/test_matching.cpp
+      engine/tests/test_book_invariants.cpp
+      engine/tests/test_replay.cpp
+  )
+  target_link_libraries(
+    lob_tests
+    PRIVATE
+      lob::engine
+      lob_project_options
+      Catch2::Catch2WithMain
+  )
+  add_test(NAME lob_tests COMMAND lob_tests)
+endif()
+
+if(LOB_BUILD_BENCHMARKS)
+  include(FetchContent)
+
+  find_package(benchmark CONFIG QUIET)
+  if(NOT benchmark_FOUND)
+    set(BENCHMARK_ENABLE_TESTING OFF CACHE BOOL "" FORCE)
+    set(BENCHMARK_ENABLE_INSTALL OFF CACHE BOOL "" FORCE)
+    set(BENCHMARK_ENABLE_GTEST_TESTS OFF CACHE BOOL "" FORCE)
+    set(BENCHMARK_ENABLE_WERROR OFF CACHE BOOL "" FORCE)
+    FetchContent_Declare(
+      google_benchmark
+      GIT_REPOSITORY https://github.com/google/benchmark.git
+      GIT_TAG v1.9.1
+      GIT_SHALLOW TRUE
+    )
+    FetchContent_MakeAvailable(google_benchmark)
+
+    # LLVM 22 diagnoses Google Benchmark 1.9.1's __COUNTER__ feature probe as
+    # a C2y extension; the dependency enables -pedantic-errors internally.
+    if(CMAKE_CXX_COMPILER_ID MATCHES "Clang" AND
+       CMAKE_CXX_COMPILER_VERSION VERSION_GREATER_EQUAL 22)
+      foreach(benchmark_target benchmark benchmark_main)
+        if(TARGET ${benchmark_target})
+          target_compile_options(${benchmark_target} PRIVATE -Wno-c2y-extensions)
+        endif()
+      endforeach()
+    endif()
+  endif()
+
+  add_executable(lob_bench_throughput bench/bench_throughput.cpp)
+  target_link_libraries(
+    lob_bench_throughput
+    PRIVATE
+      lob::engine
+      lob_project_options
+      benchmark::benchmark_main
+  )
+  add_executable(lob_bench_latency bench/bench_latency.cpp)
+  target_link_libraries(lob_bench_latency PRIVATE lob::engine lob_project_options)
+endif()
+
+if(LOB_BUILD_FUZZERS)
+  if(NOT CMAKE_CXX_COMPILER_ID MATCHES "Clang")
+    message(FATAL_ERROR "LOB_BUILD_FUZZERS requires Clang with libFuzzer support")
+  endif()
+
+  add_executable(fuzz_book engine/tests/fuzz_book.cpp)
+  target_link_libraries(fuzz_book PRIVATE lob::engine lob_project_options)
+  target_compile_options(fuzz_book PRIVATE -fsanitize=fuzzer)
+  target_link_options(fuzz_book PRIVATE -fsanitize=fuzzer)
+endif()

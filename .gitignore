@@ -1,0 +1,14 @@
+# CMake build trees
+/build/
+/build-*/
+/cmake-build-*/
+
+# Python-generated files
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Editor and OS metadata
+.DS_Store
+.idea/
+.vscode/
