@@ -9,6 +9,7 @@ project(
 
 option(LOB_BUILD_TESTS "Build the C++ test suite" ON)
 option(LOB_BUILD_BENCHMARKS "Build benchmark executables" ON)
+option(LOB_BUILD_PYTHON_BINDINGS "Build the pybind11 research module" ON)
 option(LOB_BUILD_FUZZERS "Build libFuzzer targets (Clang only)" OFF)
 option(LOB_ENABLE_SANITIZERS "Enable AddressSanitizer and UndefinedBehaviorSanitizer" OFF)
 option(LOB_USE_PMR_BOOK "Pool allocations for order-book container nodes" ON)
@@ -69,6 +70,9 @@ add_library(
     engine/src/event_log.cpp
 )
 add_library(lob::engine ALIAS lob_engine)
+if(LOB_BUILD_PYTHON_BINDINGS)
+  set_target_properties(lob_engine PROPERTIES POSITION_INDEPENDENT_CODE ON)
+endif()
 target_include_directories(
   lob_engine
   PUBLIC
@@ -164,6 +168,42 @@ if(LOB_BUILD_BENCHMARKS)
     lob_bench_latency
     PRIVATE LOB_BENCH_VARIANT="${LOB_BENCH_VARIANT}"
   )
+endif()
+
+if(LOB_BUILD_PYTHON_BINDINGS)
+  include(FetchContent)
+  set(PYBIND11_FINDPYTHON ON)
+  find_package(
+    Python 3.11
+    COMPONENTS Interpreter Development.Module
+    REQUIRED
+  )
+  find_package(pybind11 3.0 CONFIG QUIET)
+  if(NOT pybind11_FOUND)
+    FetchContent_Declare(
+      pybind11
+      GIT_REPOSITORY https://github.com/pybind/pybind11.git
+      GIT_TAG v3.0.2
+      GIT_SHALLOW TRUE
+    )
+    FetchContent_MakeAvailable(pybind11)
+  endif()
+
+  pybind11_add_module(lobsim MODULE bindings/pybind_module.cpp)
+  target_link_libraries(lobsim PRIVATE lob::engine lob_project_options)
+
+  if(LOB_BUILD_TESTS)
+    add_test(
+      NAME lobsim_python_tests
+      COMMAND
+        "${Python_EXECUTABLE}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/bindings/tests/test_python_api.py"
+    )
+    set_tests_properties(
+      lobsim_python_tests
+      PROPERTIES ENVIRONMENT "PYTHONPATH=$<TARGET_FILE_DIR:lobsim>"
+    )
+  endif()
 endif()
 
 if(LOB_BUILD_FUZZERS)
