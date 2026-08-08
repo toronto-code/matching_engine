@@ -4,7 +4,7 @@ This repository is a research and benchmarking simulator for studying limit-orde
 
 ## Current status
 
-Phase 2 completes the first correctness campaign around the deterministic single-book matching core. In addition to focused matching tests, the suite now includes an independent reference-model oracle over 60,000 randomized commands and a sanitizer-instrumented libFuzzer target. Modify/cancel-replace, IOC/FOK, optimized book structures, Python bindings, and research models remain deliberately deferred.
+Phase 3 adds a reproducible performance study around the deterministic single-book matching core. The suite includes focused matching tests, an independent reference-model oracle over 60,000 randomized commands, sanitizer-backed fuzzing, percentile latency measurement, sustained-throughput trials, native sampling-profiler evidence, and one measured allocator optimization. Modify/cancel-replace, IOC/FOK, Python bindings, and research models remain deliberately deferred.
 
 ## Phase 1 semantics
 
@@ -59,6 +59,20 @@ LOB_FUZZ_SECONDS=900 LOB_FUZZ_JOBS=4 scripts/run_fuzz.sh
 ```
 
 The harness interprets each complete eight-byte chunk as a limit, market, or cancel command; validates structural, event-log, and trade invariants after every command; then replays the complete accepted-command log and compares the snapshot, trade log, event log, and canonical state hash. Generated corpus, artifact, and worker-log directories are intentionally ignored. The tracked seed corpus and recorded campaign report remain versioned under `engine/tests/fuzz_corpus/` and `results/fuzz/`.
+
+## Performance study
+
+Run the release latency and throughput harnesses with:
+
+```bash
+CXX=/opt/homebrew/opt/llvm/bin/clang++ \
+AR=/usr/bin/ar RANLIB=/usr/bin/ranlib \
+./scripts/run_benchmarks.sh
+```
+
+The custom harness discards warm-up events and reports p50, p90, p99, and p999 from ten million `steady_clock` samples. Google Benchmark separately measures sustained throughput without per-event clock calls. Both executables print CPU, core count, memory, OS, compiler, workload, and variant metadata next to their results.
+
+The recorded Apple M1 study compares the exact original standard-allocator book (`LOB_USE_PMR_BOOK=OFF`) with the default per-book PMR node pool (`ON`). Median sustained throughput increased from 8.744M to 12.636M events/sec, while p50/p90/p99 latency moved from 83/125/167 ns to 42/83/84 ns. See the full [methodology, profile, limitations, and raw-data links](results/benchmarks/phase3_performance_report.md).
 
 ## Repository map
 

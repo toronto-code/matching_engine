@@ -4,6 +4,7 @@
 
 #include <cstddef>
 #include <stdexcept>
+#include <utility>
 
 namespace {
 
@@ -115,6 +116,30 @@ TEST_CASE("events_since is exclusive and failed cancels are not logged",
   CHECK(tail[0].sequence == 2);
   CHECK(tail[1].sequence == 3);
   CHECK(engine.events_since(3).empty());
+}
+
+TEST_CASE("moved engines retain valid independent book state",
+          "[move][invariant]") {
+  MatchingEngine source;
+  static_cast<void>(source.submit_limit(Side::Buy, 100, 3));
+  static_cast<void>(source.submit_limit(Side::Sell, 102, 4));
+  const auto expected_snapshot = source.snapshot(10);
+
+  MatchingEngine moved(std::move(source));
+  CHECK(moved.snapshot(10) == expected_snapshot);
+  CHECK(source.snapshot(10).bids.empty());
+  CHECK(source.snapshot(10).asks.empty());
+  static_cast<void>(source.submit_limit(Side::Buy, 99, 1));
+  CHECK(source.resting_order_count() == 1);
+
+  MatchingEngine assigned;
+  static_cast<void>(assigned.submit_limit(Side::Sell, 200, 2));
+  assigned = std::move(moved);
+  CHECK(assigned.snapshot(10) == expected_snapshot);
+  CHECK(moved.snapshot(10).bids.empty());
+  CHECK(moved.snapshot(10).asks.empty());
+  static_cast<void>(moved.submit_limit(Side::Sell, 201, 1));
+  CHECK(moved.resting_order_count() == 1);
 }
 
 } // namespace

@@ -130,6 +130,26 @@ On Apple Silicon, upstream Clang 19 and newer can emit an optional sanitizer PC-
 
 The dated command, toolchain, statistics, and crash outcome for the completed fixed-budget campaign are recorded in `results/fuzz/phase2_fuzz_report.md`.
 
+## Phase 3 — Performance and benchmarking
+
+### Benchmark boundary
+
+The benchmark unit is one accepted engine event, not an isolated container call. The deterministic mixed workload holds 32 levels per side with four seeded orders per level and cycles through 50% limit submissions, 25% market submissions, and 25% successful cancels. It keeps depth stable, avoids random-number-generation cost in the timed region, and exercises price-level lookup, FIFO maintenance, locator insertion/removal, matching, trade generation, and event logging.
+
+Latency and throughput are separate measurements. The latency harness uses `std::chrono::steady_clock`, discards 200,000 warm-up events per trial, runs ten trials of one million samples, and reports nearest-rank percentiles over the pooled ten million raw samples. Timer overhead is measured and reported but not subtracted. `rdtsc` was rejected because this host is ARM64 and because correct cross-core x86 use would require serialization and invariant-frequency validation.
+
+Google Benchmark measures sustained real-time throughput without per-event timestamp calls. It discards at least one second of warm-up, runs ten repetitions of at least two seconds, and processes 1,048,576 events per bounded-memory iteration. Both harnesses set macOS user-initiated QoS and emit hardware/toolchain metadata at runtime.
+
+### Profile-guided change
+
+The original `std::map` / `std::list` / `std::unordered_map` book was profiled with the macOS sampling profiler during the final benchmark workload. Repeated system allocator frames appeared beneath `OrderBook::rest`, active-order hash insertion/removal, cancellation, and maker removal. The raw sample also identifies event-log vector movement as a separate tail-latency candidate.
+
+The single targeted change is a per-book `std::pmr::unsynchronized_pool_resource` used by PMR versions of the same map, list, and unordered map. This preserves the algorithms and price-time semantics while reusing node storage during churn. The resource is unsynchronized because the engine's operating model is explicitly single-threaded. Shared ownership keeps the allocator alive across engine moves; explicit move tests and the existing differential/replay suites guard semantics.
+
+The optimization is enabled by default with `LOB_USE_PMR_BOOK=ON`. Compiling with `OFF` restores the exact standard-allocator container types for reproducible comparisons. On the recorded Apple M1 host, median sustained throughput improved 44.5%, p50/p90/p99 fell 49.4%/33.6%/49.7%, and p999 fell 7.1%. The smaller p999 change is reported rather than hidden; event-log growth and scheduling were intentionally not folded into a second optimization.
+
+Full hardware, methodology, raw throughput JSON, profile evidence, commands, and limitations are recorded in `results/benchmarks/phase3_performance_report.md`.
+
 ## Future decision log
 
 Later-phase design choices will be appended here when they are implemented and validated.

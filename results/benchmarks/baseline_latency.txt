@@ -1,0 +1,32 @@
+variant=std_map_baseline
+cpu_model=Apple M1
+physical_cores=8
+logical_cores=8
+memory_bytes=8589934592
+operating_system=Darwin 24.6.0 (arm64)
+compiler=Clang 22.1.8
+clock=std::chrono::steady_clock
+warmup_events=200000
+samples_per_trial=1000000
+trials=10
+thread_qos=user_initiated on macOS
+workload=50% limit, 25% market, 25% cancel; 64 levels
+timer_overhead_p50_ns=0
+timer_overhead_p99_ns=42
+trial,elapsed_ns,instrumented_events_per_second
+0,142986333,6993675.40
+1,122832084,8141195.42
+2,118993292,8403835.07
+3,124411125,8037866.39
+4,119697000,8354428.26
+5,123296875,8110505.64
+6,124592000,8026197.51
+7,135721291,7368040.73
+8,129366667,7729966.48
+9,124511500,8031386.66
+pooled_samples=10000000
+latency_p50_ns=83
+latency_p90_ns=125
+latency_p99_ns=167
+latency_p999_ns=1166
+checksum=10754356189598743258

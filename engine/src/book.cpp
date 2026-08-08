@@ -4,6 +4,7 @@
 #include <cassert>
 #include <iterator>
 #include <limits>
+#include <new>
 #include <stdexcept>
 #include <utility>
 
@@ -31,6 +32,38 @@ void hash_order(std::uint64_t &hash, const Order &order) noexcept {
 }
 
 } // namespace
+
+#if LOB_USE_PMR_BOOK
+
+OrderBook::OrderBook()
+    : book_memory_(std::make_shared<std::pmr::unsynchronized_pool_resource>()),
+      bids_(std::greater<Price>{}, book_memory_.get()),
+      asks_(std::less<Price>{}, book_memory_.get()),
+      active_orders_(book_memory_.get()) {}
+
+OrderBook::~OrderBook() = default;
+
+OrderBook::OrderBook(OrderBook &&other) noexcept
+    : book_memory_(other.book_memory_), bids_(std::move(other.bids_)),
+      asks_(std::move(other.asks_)),
+      active_orders_(std::move(other.active_orders_)) {}
+
+OrderBook &OrderBook::operator=(OrderBook &&other) noexcept {
+  if (this != &other) {
+    this->~OrderBook();
+    new (this) OrderBook(std::move(other));
+  }
+  return *this;
+}
+
+#else
+
+OrderBook::OrderBook() = default;
+OrderBook::~OrderBook() = default;
+OrderBook::OrderBook(OrderBook &&other) noexcept = default;
+OrderBook &OrderBook::operator=(OrderBook &&other) noexcept = default;
+
+#endif
 
 MatchResult OrderBook::submit_limit(Order order) {
   if ((order.side != Side::Buy && order.side != Side::Sell) ||
@@ -240,7 +273,12 @@ void OrderBook::rest(Order order) {
   }
 
   if (order.side == Side::Buy) {
+#if LOB_USE_PMR_BOOK
+    auto [level_it, inserted] =
+        bids_.try_emplace(order.price, book_memory_.get());
+#else
     auto [level_it, inserted] = bids_.try_emplace(order.price);
+#endif
     (void)inserted;
     debug_assert_uncrossed();
     PriceLevel &level = level_it->second;
@@ -256,7 +294,12 @@ void OrderBook::rest(Order order) {
     assert(locator_inserted);
     debug_assert_uncrossed();
   } else {
+#if LOB_USE_PMR_BOOK
+    auto [level_it, inserted] =
+        asks_.try_emplace(order.price, book_memory_.get());
+#else
     auto [level_it, inserted] = asks_.try_emplace(order.price);
+#endif
     (void)inserted;
     debug_assert_uncrossed();
     PriceLevel &level = level_it->second;

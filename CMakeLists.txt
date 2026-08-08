@@ -11,6 +11,8 @@ option(LOB_BUILD_TESTS "Build the C++ test suite" ON)
 option(LOB_BUILD_BENCHMARKS "Build benchmark executables" ON)
 option(LOB_BUILD_FUZZERS "Build libFuzzer targets (Clang only)" OFF)
 option(LOB_ENABLE_SANITIZERS "Enable AddressSanitizer and UndefinedBehaviorSanitizer" OFF)
+option(LOB_USE_PMR_BOOK "Pool allocations for order-book container nodes" ON)
+set(LOB_BENCH_VARIANT "unspecified" CACHE STRING "Benchmark variant label")
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -73,6 +75,11 @@ target_include_directories(
     $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/engine/include>
 )
 target_link_libraries(lob_engine PUBLIC lob_project_options)
+if(LOB_USE_PMR_BOOK)
+  target_compile_definitions(lob_engine PUBLIC LOB_USE_PMR_BOOK=1)
+else()
+  target_compile_definitions(lob_engine PUBLIC LOB_USE_PMR_BOOK=0)
+endif()
 
 add_executable(lob_replay engine/src/replay.cpp)
 target_link_libraries(lob_replay PRIVATE lob::engine lob_project_options)
@@ -145,10 +152,18 @@ if(LOB_BUILD_BENCHMARKS)
     PRIVATE
       lob::engine
       lob_project_options
-      benchmark::benchmark_main
+      benchmark::benchmark
+  )
+  target_compile_definitions(
+    lob_bench_throughput
+    PRIVATE LOB_BENCH_VARIANT="${LOB_BENCH_VARIANT}"
   )
   add_executable(lob_bench_latency bench/bench_latency.cpp)
   target_link_libraries(lob_bench_latency PRIVATE lob::engine lob_project_options)
+  target_compile_definitions(
+    lob_bench_latency
+    PRIVATE LOB_BENCH_VARIANT="${LOB_BENCH_VARIANT}"
+  )
 endif()
 
 if(LOB_BUILD_FUZZERS)

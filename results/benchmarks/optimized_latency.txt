@@ -1,0 +1,32 @@
+variant=pmr_pool_optimized
+cpu_model=Apple M1
+physical_cores=8
+logical_cores=8
+memory_bytes=8589934592
+operating_system=Darwin 24.6.0 (arm64)
+compiler=Clang 22.1.8
+clock=std::chrono::steady_clock
+warmup_events=200000
+samples_per_trial=1000000
+trials=10
+thread_qos=user_initiated on macOS
+workload=50% limit, 25% market, 25% cancel; 64 levels
+timer_overhead_p50_ns=41
+timer_overhead_p99_ns=42
+trial,elapsed_ns,instrumented_events_per_second
+0,103449625,9666540.60
+1,92600083,10799126.39
+2,85930667,11637288.93
+3,85975750,11631186.70
+4,81143625,12323827.04
+5,81725417,12236095.41
+6,85568417,11686554.87
+7,83832583,11928536.19
+8,87416625,11439471.61
+9,82405209,12135155.19
+pooled_samples=10000000
+latency_p50_ns=42
+latency_p90_ns=83
+latency_p99_ns=84
+latency_p999_ns=1083
+checksum=10754356189598743258

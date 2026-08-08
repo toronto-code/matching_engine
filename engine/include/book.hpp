@@ -7,9 +7,15 @@
 #include <functional>
 #include <list>
 #include <map>
+#include <memory>
+#include <memory_resource>
 #include <optional>
 #include <unordered_map>
 #include <vector>
+
+#ifndef LOB_USE_PMR_BOOK
+#define LOB_USE_PMR_BOOK 0
+#endif
 
 namespace lob {
 
@@ -37,6 +43,13 @@ struct MatchResult {
 
 class OrderBook {
 public:
+  OrderBook();
+  ~OrderBook();
+  OrderBook(const OrderBook &) = delete;
+  OrderBook &operator=(const OrderBook &) = delete;
+  OrderBook(OrderBook &&other) noexcept;
+  OrderBook &operator=(OrderBook &&other) noexcept;
+
   [[nodiscard]] MatchResult submit_limit(Order order);
   [[nodiscard]] MatchResult submit_market(Order order);
   [[nodiscard]] std::optional<Order> cancel(OrderId id);
@@ -48,9 +61,17 @@ public:
   [[nodiscard]] std::size_t resting_order_count() const noexcept;
 
 private:
+#if LOB_USE_PMR_BOOK
+  using OrderQueue = std::pmr::list<Order>;
+#else
   using OrderQueue = std::list<Order>;
+#endif
 
   struct PriceLevel {
+#if LOB_USE_PMR_BOOK
+    explicit PriceLevel(std::pmr::memory_resource *memory) : orders(memory) {}
+#endif
+
     Qty total_quantity{};
     OrderQueue orders;
   };
@@ -61,8 +82,15 @@ private:
     OrderQueue::iterator iterator;
   };
 
+#if LOB_USE_PMR_BOOK
+  using BidLevels = std::pmr::map<Price, PriceLevel, std::greater<Price>>;
+  using AskLevels = std::pmr::map<Price, PriceLevel, std::less<Price>>;
+  using ActiveOrders = std::pmr::unordered_map<OrderId, OrderLocator>;
+#else
   using BidLevels = std::map<Price, PriceLevel, std::greater<Price>>;
   using AskLevels = std::map<Price, PriceLevel, std::less<Price>>;
+  using ActiveOrders = std::unordered_map<OrderId, OrderLocator>;
+#endif
 
   void validate_resting_capacity(Side side, Price price, Qty quantity) const;
   void rest(Order order);
@@ -70,9 +98,12 @@ private:
   void match_sell(Order &taker, bool has_price_limit, MatchResult &result);
   void debug_assert_uncrossed() const noexcept;
 
+#if LOB_USE_PMR_BOOK
+  std::shared_ptr<std::pmr::unsynchronized_pool_resource> book_memory_;
+#endif
   BidLevels bids_;
   AskLevels asks_;
-  std::unordered_map<OrderId, OrderLocator> active_orders_;
+  ActiveOrders active_orders_;
 };
 
 } // namespace lob
