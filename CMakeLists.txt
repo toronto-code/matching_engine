@@ -213,6 +213,16 @@ if(LOB_BUILD_PYTHON_BINDINGS)
       order_flow_python_tests
       PROPERTIES ENVIRONMENT "PYTHONPATH=$<TARGET_FILE_DIR:lobsim>"
     )
+    add_test(
+      NAME baseline_mm_python_tests
+      COMMAND
+        "${Python_EXECUTABLE}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/sim/tests/test_baseline_mm.py"
+    )
+    set_tests_properties(
+      baseline_mm_python_tests
+      PROPERTIES ENVIRONMENT "PYTHONPATH=$<TARGET_FILE_DIR:lobsim>"
+    )
   endif()
 endif()
 

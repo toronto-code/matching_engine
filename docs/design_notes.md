@@ -206,6 +206,65 @@ This process is designed for controlled experiments, not calibrated exchange rea
 
 Full configurations, statistics, raw scores, the generated plot, and reproduction command are recorded in `results/experiments/phase5_order_flow_report.md`.
 
+## Phase 6 — Classical market-making baseline
+
+### Formula boundary and execution adapter
+
+`AvellanedaStoikovAgent` directly evaluates the finite-horizon approximation
+from equations (29)--(30) of Avellaneda and Stoikov (2008).  Its continuous
+reservation price and total spread are returned before any market mechanics
+are applied.  The simulation adapter separately rounds bids downward and asks
+upward to integer ticks, then clamps against the live opposite best level to
+guarantee passive submission.  Keeping these layers separate makes formula
+tests exact and makes the discretization assumption visible.
+
+The fixed-spread control is centered on mid regardless of inventory.  Its
+static width equals the time-average, zero-inventory A--S width so it is not
+given an arbitrary spread disadvantage.  The naive inventory control uses the
+same width and a declared constant shift of one tick per 20 inventory units;
+it deliberately has no dependence on volatility, risk aversion, or remaining
+horizon.
+
+### Calibration choices
+
+Realized volatility is `sqrt(sum(delta_mid^2) / elapsed_seconds)`, expressed in
+price units per square-root second to match the simulator's time base.  The
+recorded 1,800-second path produced `sigma=0.01415784` from 3,608 one-tick
+moves.
+
+Fill intensity is measured inside the actual C++ book after a 30-second
+external-book warm-up.  One-unit, two-sided probes are observed for 120 seconds
+under each of 12 seeds at distances one through six ticks and immediately
+reposted after fills.  A Poisson GLM uses log exposure as an offset, rather than
+regressing noisy log rates or inventing pseudo-counts.  The fitted
+`A=13.60296/s` and `kappa=179.44382` are simulator estimates; no literature
+default enters the policy.  Raw side/seed counts are retained.
+
+### Experiment accounting and inference
+
+Market-maker order ids and external-flow order ids have distinct trackers.
+Every engine trade decrements exactly one tracker; market-maker executions
+update integer-tick cash and signed inventory from the maker side.  Terminal
+P&L is exact tick cash plus inventory marked at the final exogenous mid.
+Time-weighted RMS inventory integrates the inventory step function between
+events, rather than averaging irregular fill observations.  One-second
+inventory-direction markout is quantity weighted.
+
+The three policies receive the same immutable generated event path within each
+of 50 independent seed tuples.  Primary metrics are marked P&L and RMS
+inventory.  Inference uses paired differences, 20,000 fixed-seed bootstrap
+resamples, paired t-tests, and Holm correction across the four primary
+comparisons.  This protocol is the evaluation contract to reuse when Phase 7
+is specified; no Phase 7 regime code is included here.
+
+The supported result is inventory-risk reduction, not P&L dominance.  Relative
+to fixed quoting, A--S changed mean RMS inventory by `-23.495` with paired 95%
+bootstrap interval `[-29.027, -18.669]`, while its P&L change of `+0.313` had
+interval `[-0.893, 1.400]`.  Against the linear heuristic, A--S changed RMS
+inventory by `-0.833` (`[-1.439, -0.214]`) and P&L by `-0.111`
+(`[-0.387, 0.174]`).  The raw study and all limitations are recorded in
+`results/experiments/phase6_baseline_mm_report.md`.
+
 ## Future decision log
 
 Later-phase design choices will be appended here when they are implemented and validated.

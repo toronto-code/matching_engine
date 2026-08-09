@@ -1,0 +1,6718 @@
+{
+  "versions": {
+    "python": "3.14.6",
+    "platform": "macOS-15.6.1-arm64-arm-64bit-Mach-O",
+    "numpy": "2.5.1",
+    "scipy": "1.18.0",
+    "statsmodels": "0.14.6",
+    "matplotlib": "3.11.1",
+    "lobsim": "0.1.0"
+  },
+  "volatility_calibration": {
+    "config": {
+      "limit_arrival_rate": 30.0,
+      "market_arrival_rate": 8.0,
+      "cancel_rate": 16.0,
+      "price_offset_dist": "exponential",
+      "price_offset_scale": 3.0,
+      "toxic_burst_prob": 0.0,
+      "toxic_burst_size": 20,
+      "seed": 1,
+      "tick_size": "0.01",
+      "initial_mid_price": "100.00",
+      "baseline_mid_move_rate": 2.0,
+      "baseline_mid_move_ticks": 1,
+      "toxic_mid_move_ticks": 1,
+      "toxic_burst_spacing_seconds": 0.0001,
+      "limit_qty_min": 1,
+      "limit_qty_max": 3,
+      "market_qty_min": 1,
+      "market_qty_max": 5
+    },
+    "seed": 2608080,
+    "duration_seconds": 1800.0,
+    "sigma": 0.0141578403877302,
+    "realized_variance_per_second": 0.00020044444444444444,
+    "squared_price_change_sum": 0.3608,
+    "elapsed_seconds": 1800.0,
+    "mid_move_count": 3608
+  },
+  "fill_intensity_calibration": {
+    "config": {
+      "limit_arrival_rate": 30.0,
+      "market_arrival_rate": 8.0,
+      "cancel_rate": 16.0,
+      "price_offset_dist": "exponential",
+      "price_offset_scale": 3.0,
+      "toxic_burst_prob": 0.0,
+      "toxic_burst_size": 20,
+      "seed": 1,
+      "tick_size": "0.01",
+      "initial_mid_price": "100.00",
+      "baseline_mid_move_rate": 0.0,
+      "baseline_mid_move_ticks": 1,
+      "toxic_mid_move_ticks": 1,
+      "toxic_burst_spacing_seconds": 0.0001,
+      "limit_qty_min": 1,
+      "limit_qty_max": 3,
+      "market_qty_min": 1,
+      "market_qty_max": 5
+    },
+    "distance_ticks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "seeds": [
+      1200,
+      1201,
+      1202,
+      1203,
+      1204,
+      1205,
+      1206,
+      1207,
+      1208,
+      1209,
+      1210,
+      1211
+    ],
+    "warmup_seconds": 30.0,
+    "measurement_seconds_per_replication": 120.0,
+    "observations": [
+      {
+        "distance": 0.01,
+        "fills": 6505,
+        "exposure_seconds": 2880.0,
+        "empirical_rate": 2.2586805555555554,
+        "empirical_one_second_fill_probability": 0.8955117397042524,
+        "predicted_rate": 2.261094734623431,
+        "predicted_one_second_fill_probability": 0.8957636888275784
+      },
+      {
+        "distance": 0.02,
+        "fills": 1095,
+        "exposure_seconds": 2880.0,
+        "empirical_rate": 0.3802083333333333,
+        "empirical_one_second_fill_probability": 0.3162810470748515,
+        "predicted_rate": 0.37584099439094726,
+        "predicted_one_second_fill_probability": 0.3132884846554873
+      },
+      {
+        "distance": 0.03,
+        "fills": 178,
+        "exposure_seconds": 2880.0,
+        "empirical_rate": 0.06180555555555556,
+        "empirical_one_second_fill_probability": 0.05993434043414669,
+        "predicted_rate": 0.06247259387311845,
+        "predicted_one_second_fill_probability": 0.0605611911601327
+      },
+      {
+        "distance": 0.04,
+        "fills": 25,
+        "exposure_seconds": 2880.0,
+        "empirical_rate": 0.008680555555555556,
+        "empirical_one_second_fill_probability": 0.008642988313277145,
+        "predicted_rate": 0.010384245049053643,
+        "predicted_one_second_fill_probability": 0.01033051491954029
+      },
+      {
+        "distance": 0.05,
+        "fills": 5,
+        "exposure_seconds": 2880.0,
+        "empirical_rate": 0.001736111111111111,
+        "empirical_one_second_fill_probability": 0.0017346049419677545,
+        "predicted_rate": 0.0017260776054505212,
+        "predicted_one_second_fill_probability": 0.0017245887902271884
+      },
+      {
+        "distance": 0.06,
+        "fills": 2,
+        "exposure_seconds": 2880.0,
+        "empirical_rate": 0.0006944444444444445,
+        "empirical_one_second_fill_probability": 0.0006942033737078468,
+        "predicted_rate": 0.00028691001473519053,
+        "predicted_one_second_fill_probability": 0.0002868688599929614
+      }
+    ],
+    "replications": [
+      {
+        "distance_ticks": 1,
+        "seed": 1200,
+        "bid_fills": 264,
+        "ask_fills": 228,
+        "exposure_seconds_per_side": 120.0
+      },
+      {
+        "distance_ticks": 1,
+        "seed": 1201,
+        "bid_fills": 326,
+        "ask_fills": 315,
+        "exposure_seconds_per_side": 120.0
+      },
+      {
+        "distance_ticks": 1,
+        "seed": 1202,
+        "bid_fills": 251,
+        "ask_fills": 267,
+        "exposure_seconds_per_side": 120.0
+      },
+      {
+        "distance_ticks": 1,
+        "seed": 1203,
+        "bid_fills": 216,
+        "ask_fills": 245,
+        "exposure_seconds_per_side": 120.0
+      },
+      {
+        "distance_ticks": 1,
+        "seed": 1204,
+        "bid_fills": 224,
+        "ask_fills": 224,
+        "exposure_seconds_per_side": 120.0
+      },
+      {
+        "distance_ticks": 1,
+        "seed": 1205,
+        "bid_fills": 269,
+        "ask_fills": 251,
+        "exposure_seconds_per_side": 120.0
+      },
+      {
+        "distance_ticks": 1,
+        "seed": 1206,
+        "bid_fills": 294,
+        "ask_fills": 246,
+        "exposure_seconds_per_side": 120.0
+      },
+      {
+        "distance_ticks": 1,
+        "seed": 1207,
+        "bid_fills": 369,
+        "ask_fills": 232,
+        "exposure_seconds_per_side": 120.0
+      },
+      {
+        "distance_ticks": 1,
+        "seed": 1208,
+        "bid_fills": 347,
+        "ask_fills": 289,
+        "exposure_seconds_per_side": 120.0
+      },
+      {
+        "distance_ticks": 1,
+        "seed": 1209,
+        "bid_fills": 318,
+        "ask_fills": 263,
+        "exposure_seconds_per_side": 120.0
+      },
+      {
+        "distance_ticks": 1,
+        "seed": 1210,
+        "bid_fills": 278,
+        "ask_fills": 234,
+        "exposure_seconds_per_side": 120.0
+      },
+      {
+        "distance_ticks": 1,
+        "seed": 1211,
+        "bid_fills": 249,
+        "ask_fills": 306,
+        "exposure_seconds_per_side": 120.0
+      },
+      {
+        "distance_ticks": 2,
+        "seed": 1200,
+        "bid_fills": 27,
+        "ask_fills": 21,
+        "exposure_seconds_per_side": 120.0
+      },
+      {
+        "distance_ticks": 2,
+        "seed": 1201,
+        "bid_fills": 77,
+        "ask_fills": 38,
+        "exposure_seconds_per_side": 120.0
+      },
+      {
+        "distance_ticks": 2,
+        "seed": 1202,
+        "bid_fills": 34,
+        "ask_fills": 33,
+        "exposure_seconds_per_side": 120.0
+      },
+      {
+        "distance_ticks": 2,
+        "seed": 1203,
+        "bid_fills": 23,
+        "ask_fills": 26,
+        "exposure_seconds_per_side": 120.0
+      },
+      {
+        "distance_ticks": 2,
+        "seed": 1204,
+        "bid_fills": 32,
+        "ask_fills": 28,
+        "exposure_seconds_per_side": 120.0
+      },
+      {
+        "distance_ticks": 2,
+        "seed": 1205,
+        "bid_fills": 78,
+        "ask_fills": 39,
+        "exposure_seconds_per_side": 120.0
+      },
+      {
+        "distance_ticks": 2,
+        "seed": 1206,
+        "bid_fills": 64,
+        "ask_fills": 33,
+        "exposure_seconds_per_side": 120.0
+      },
+      {
+        "distance_ticks": 2,
+        "seed": 1207,
+        "bid_fills": 106,
+        "ask_fills": 19,
+        "exposure_seconds_per_side": 120.0
+      },
+      {
+        "distance_ticks": 2,
+        "seed": 1208,
+        "bid_fills": 76,
+        "ask_fills": 37,
+        "exposure_seconds_per_side": 120.0
+      },
+      {
+        "distance_ticks": 2,
+        "seed": 1209,
+        "bid_fills": 86,
+        "ask_fills": 38,
+        "exposure_seconds_per_side": 120.0
+      },
+      {
+        "distance_ticks": 2,
+        "seed": 1210,
+        "bid_fills": 45,
+        "ask_fills": 33,
+        "exposure_seconds_per_side": 120.0
+      },
+      {
+        "distance_ticks": 2,
+        "seed": 1211,
+        "bid_fills": 32,
+        "ask_fills": 70,
+        "exposure_seconds_per_side": 120.0
+      },
+      {
+        "distance_ticks": 3,
+        "seed": 1200,
+        "bid_fills": 1,
+        "ask_fills": 1,
+        "exposure_seconds_per_side": 120.0
+      },
+      {
+        "distance_ticks": 3,
+        "seed": 1201,
+        "bid_fills": 16,
+        "ask_fills": 3,
+        "exposure_seconds_per_side": 120.0
+      },
+      {
+        "distance_ticks": 3,
+        "seed": 1202,
+        "bid_fills": 8,
+        "ask_fills": 2,
+        "exposure_seconds_per_side": 120.0
+      },
+      {
+        "distance_ticks": 3,
+        "seed": 1203,
+        "bid_fills": 1,
+        "ask_fills": 2,
+        "exposure_seconds_per_side": 120.0
+      },
+      {
+        "distance_ticks": 3,
+        "seed": 1204,
+        "bid_fills": 7,
+        "ask_fills": 7,
+        "exposure_seconds_per_side": 120.0
+      },
+      {
+        "distance_ticks": 3,
+        "seed": 1205,
+        "bid_fills": 28,
+        "ask_fills": 4,
+        "exposure_seconds_per_side": 120.0
+      },
+      {
+        "distance_ticks": 3,
+        "seed": 1206,
+        "bid_fills": 26,
+        "ask_fills": 4,
+        "exposure_seconds_per_side": 120.0
+      },
+      {
+        "distance_ticks": 3,
+        "seed": 1207,
+        "bid_fills": 24,
+        "ask_fills": 0,
+        "exposure_seconds_per_side": 120.0
+      },
+      {
+        "distance_ticks": 3,
+        "seed": 1208,
+        "bid_fills": 10,
+        "ask_fills": 2,
+        "exposure_seconds_per_side": 120.0
+      },
+      {
+        "distance_ticks": 3,
+        "seed": 1209,
+        "bid_fills": 11,
+        "ask_fills": 3,
+        "exposure_seconds_per_side": 120.0
+      },
+      {
+        "distance_ticks": 3,
+        "seed": 1210,
+        "bid_fills": 4,
+        "ask_fills": 3,
+        "exposure_seconds_per_side": 120.0
+      },
+      {
+        "distance_ticks": 3,
+        "seed": 1211,
+        "bid_fills": 2,
+        "ask_fills": 9,
+        "exposure_seconds_per_side": 120.0
+      },
+      {
+        "distance_ticks": 4,
+        "seed": 1200,
+        "bid_fills": 0,
+        "ask_fills": 0,
+        "exposure_seconds_per_side": 120.0
+      },
+      {
+        "distance_ticks": 4,
+        "seed": 1201,
+        "bid_fills": 2,
+        "ask_fills": 0,
+        "exposure_seconds_per_side": 120.0
+      },
+      {
+        "distance_ticks": 4,
+        "seed": 1202,
+        "bid_fills": 1,
+        "ask_fills": 0,
+        "exposure_seconds_per_side": 120.0
+      },
+      {
+        "distance_ticks": 4,
+        "seed": 1203,
+        "bid_fills": 0,
+        "ask_fills": 0,
+        "exposure_seconds_per_side": 120.0
+      },
+      {
+        "distance_ticks": 4,
+        "seed": 1204,
+        "bid_fills": 2,
+        "ask_fills": 1,
+        "exposure_seconds_per_side": 120.0
+      },
+      {
+        "distance_ticks": 4,
+        "seed": 1205,
+        "bid_fills": 6,
+        "ask_fills": 0,
+        "exposure_seconds_per_side": 120.0
+      },
+      {
+        "distance_ticks": 4,
+        "seed": 1206,
+        "bid_fills": 3,
+        "ask_fills": 0,
+        "exposure_seconds_per_side": 120.0
+      },
+      {
+        "distance_ticks": 4,
+        "seed": 1207,
+        "bid_fills": 7,
+        "ask_fills": 0,
+        "exposure_seconds_per_side": 120.0
+      },
+      {
+        "distance_ticks": 4,
+        "seed": 1208,
+        "bid_fills": 1,
+        "ask_fills": 0,
+        "exposure_seconds_per_side": 120.0
+      },
+      {
+        "distance_ticks": 4,
+        "seed": 1209,
+        "bid_fills": 1,
+        "ask_fills": 1,
+        "exposure_seconds_per_side": 120.0
+      },
+      {
+        "distance_ticks": 4,
+        "seed": 1210,
+        "bid_fills": 0,
+        "ask_fills": 0,
+        "exposure_seconds_per_side": 120.0
+      },
+      {
+        "distance_ticks": 4,
+        "seed": 1211,
+        "bid_fills": 0,
+        "ask_fills": 0,
+        "exposure_seconds_per_side": 120.0
+      },
+      {
+        "distance_ticks": 5,
+        "seed": 1200,
+        "bid_fills": 0,
+        "ask_fills": 0,
+        "exposure_seconds_per_side": 120.0
+      },
+      {
+        "distance_ticks": 5,
+        "seed": 1201,
+        "bid_fills": 0,
+        "ask_fills": 0,
+        "exposure_seconds_per_side": 120.0
+      },
+      {
+        "distance_ticks": 5,
+        "seed": 1202,
+        "bid_fills": 0,
+        "ask_fills": 0,
+        "exposure_seconds_per_side": 120.0
+      },
+      {
+        "distance_ticks": 5,
+        "seed": 1203,
+        "bid_fills": 0,
+        "ask_fills": 0,
+        "exposure_seconds_per_side": 120.0
+      },
+      {
+        "distance_ticks": 5,
+        "seed": 1204,
+        "bid_fills": 0,
+        "ask_fills": 0,
+        "exposure_seconds_per_side": 120.0
+      },
+      {
+        "distance_ticks": 5,
+        "seed": 1205,
+        "bid_fills": 3,
+        "ask_fills": 0,
+        "exposure_seconds_per_side": 120.0
+      },
+      {
+        "distance_ticks": 5,
+        "seed": 1206,
+        "bid_fills": 0,
+        "ask_fills": 0,
+        "exposure_seconds_per_side": 120.0
+      },
+      {
+        "distance_ticks": 5,
+        "seed": 1207,
+        "bid_fills": 2,
+        "ask_fills": 0,
+        "exposure_seconds_per_side": 120.0
+      },
+      {
+        "distance_ticks": 5,
+        "seed": 1208,
+        "bid_fills": 0,
+        "ask_fills": 0,
+        "exposure_seconds_per_side": 120.0
+      },
+      {
+        "distance_ticks": 5,
+        "seed": 1209,
+        "bid_fills": 0,
+        "ask_fills": 0,
+        "exposure_seconds_per_side": 120.0
+      },
+      {
+        "distance_ticks": 5,
+        "seed": 1210,
+        "bid_fills": 0,
+        "ask_fills": 0,
+        "exposure_seconds_per_side": 120.0
+      },
+      {
+        "distance_ticks": 5,
+        "seed": 1211,
+        "bid_fills": 0,
+        "ask_fills": 0,
+        "exposure_seconds_per_side": 120.0
+      },
+      {
+        "distance_ticks": 6,
+        "seed": 1200,
+        "bid_fills": 0,
+        "ask_fills": 0,
+        "exposure_seconds_per_side": 120.0
+      },
+      {
+        "distance_ticks": 6,
+        "seed": 1201,
+        "bid_fills": 0,
+        "ask_fills": 0,
+        "exposure_seconds_per_side": 120.0
+      },
+      {
+        "distance_ticks": 6,
+        "seed": 1202,
+        "bid_fills": 0,
+        "ask_fills": 0,
+        "exposure_seconds_per_side": 120.0
+      },
+      {
+        "distance_ticks": 6,
+        "seed": 1203,
+        "bid_fills": 0,
+        "ask_fills": 0,
+        "exposure_seconds_per_side": 120.0
+      },
+      {
+        "distance_ticks": 6,
+        "seed": 1204,
+        "bid_fills": 0,
+        "ask_fills": 0,
+        "exposure_seconds_per_side": 120.0
+      },
+      {
+        "distance_ticks": 6,
+        "seed": 1205,
+        "bid_fills": 1,
+        "ask_fills": 0,
+        "exposure_seconds_per_side": 120.0
+      },
+      {
+        "distance_ticks": 6,
+        "seed": 1206,
+        "bid_fills": 0,
+        "ask_fills": 0,
+        "exposure_seconds_per_side": 120.0
+      },
+      {
+        "distance_ticks": 6,
+        "seed": 1207,
+        "bid_fills": 1,
+        "ask_fills": 0,
+        "exposure_seconds_per_side": 120.0
+      },
+      {
+        "distance_ticks": 6,
+        "seed": 1208,
+        "bid_fills": 0,
+        "ask_fills": 0,
+        "exposure_seconds_per_side": 120.0
+      },
+      {
+        "distance_ticks": 6,
+        "seed": 1209,
+        "bid_fills": 0,
+        "ask_fills": 0,
+        "exposure_seconds_per_side": 120.0
+      },
+      {
+        "distance_ticks": 6,
+        "seed": 1210,
+        "bid_fills": 0,
+        "ask_fills": 0,
+        "exposure_seconds_per_side": 120.0
+      },
+      {
+        "distance_ticks": 6,
+        "seed": 1211,
+        "bid_fills": 0,
+        "ask_fills": 0,
+        "exposure_seconds_per_side": 120.0
+      }
+    ],
+    "fit": {
+      "A": 13.602958366015187,
+      "kappa": 179.4438204145867,
+      "log_A_standard_error": 0.030010613153423373,
+      "kappa_standard_error": 2.3177838968663655,
+      "A_confidence_interval": [
+        12.8259129673944,
+        14.427080300478117
+      ],
+      "kappa_confidence_interval": [
+        174.9010474527817,
+        183.98659337639168
+      ],
+      "deviance": 2.215190005162283,
+      "residual_degrees_of_freedom": 4.0,
+      "predicted_rates": [
+        2.261094734623431,
+        0.37584099439094726,
+        0.06247259387311845,
+        0.010384245049053643,
+        0.0017260776054505212,
+        0.00028691001473519053
+      ]
+    }
+  },
+  "comparison": {
+    "protocol": {
+      "replications": 50,
+      "common_random_number_seeds": [
+        5000,
+        5001,
+        5002,
+        5003,
+        5004,
+        5005,
+        5006,
+        5007,
+        5008,
+        5009,
+        5010,
+        5011,
+        5012,
+        5013,
+        5014,
+        5015,
+        5016,
+        5017,
+        5018,
+        5019,
+        5020,
+        5021,
+        5022,
+        5023,
+        5024,
+        5025,
+        5026,
+        5027,
+        5028,
+        5029,
+        5030,
+        5031,
+        5032,
+        5033,
+        5034,
+        5035,
+        5036,
+        5037,
+        5038,
+        5039,
+        5040,
+        5041,
+        5042,
+        5043,
+        5044,
+        5045,
+        5046,
+        5047,
+        5048,
+        5049
+      ],
+      "duration_seconds": 120.0,
+      "quote_interval_seconds": 0.5,
+      "quote_quantity": 3,
+      "markout_seconds": 1.0,
+      "bootstrap_samples": 20000,
+      "bootstrap_seed": 88731,
+      "primary_metrics": [
+        "marked_pnl",
+        "rms_inventory"
+      ],
+      "paired_test": "two-sided paired t-test with Holm family-wise correction"
+    },
+    "flow_config": {
+      "limit_arrival_rate": 30.0,
+      "market_arrival_rate": 8.0,
+      "cancel_rate": 16.0,
+      "price_offset_dist": "exponential",
+      "price_offset_scale": 3.0,
+      "toxic_burst_prob": 0.0,
+      "toxic_burst_size": 20,
+      "seed": 1,
+      "tick_size": "0.01",
+      "initial_mid_price": "100.00",
+      "baseline_mid_move_rate": 2.0,
+      "baseline_mid_move_ticks": 1,
+      "toxic_mid_move_ticks": 1,
+      "toxic_burst_spacing_seconds": 0.0001,
+      "limit_qty_min": 1,
+      "limit_qty_max": 3,
+      "market_qty_min": 1,
+      "market_qty_max": 5
+    },
+    "parameters": {
+      "risk_aversion": 0.1,
+      "sigma": 0.0141578403877302,
+      "A": 13.602958366015187,
+      "kappa": 179.4438204145867,
+      "liquidity_spread": 0.011142445166699103,
+      "time_average_flat_spread": 0.01234511183336577,
+      "control_half_spread": 0.006172555916682885,
+      "naive_skew_per_unit": 0.0005
+    },
+    "summaries": {
+      "avellaneda_stoikov": {
+        "marked_pnl": {
+          "mean": 5.818199999999999,
+          "standard_deviation": 2.6889393174746847,
+          "median": 5.365,
+          "bootstrap_95pct_mean": [
+            5.131780000000001,
+            6.596044999999997
+          ]
+        },
+        "rms_inventory": {
+          "mean": 11.762305384321595,
+          "standard_deviation": 4.640419536236345,
+          "median": 10.350241360757849,
+          "bootstrap_95pct_mean": [
+            10.553079855338144,
+            13.071289059334578
+          ]
+        },
+        "abs_terminal_inventory": {
+          "mean": 25.4,
+          "standard_deviation": 18.86038933093073,
+          "median": 19.5,
+          "bootstrap_95pct_mean": [
+            20.42,
+            30.84
+          ]
+        },
+        "max_abs_inventory": {
+          "mean": 35.92,
+          "standard_deviation": 15.554827323413928,
+          "median": 35.0,
+          "bootstrap_95pct_mean": [
+            31.86,
+            40.28
+          ]
+        },
+        "filled_quantity": {
+          "mean": 510.48,
+          "standard_deviation": 46.586430537272136,
+          "median": 511.5,
+          "bootstrap_95pct_mean": [
+            497.9595,
+            523.44
+          ]
+        },
+        "mean_inventory_direction_markout": {
+          "mean": -0.00011438513461306283,
+          "standard_deviation": 0.001055388556603849,
+          "median": -7.462686567164179e-05,
+          "bootstrap_95pct_mean": [
+            -0.00041009496097232467,
+            0.0001678706167774269
+          ]
+        }
+      },
+      "fixed_spread": {
+        "marked_pnl": {
+          "mean": 5.505200000000001,
+          "standard_deviation": 5.6376048757157395,
+          "median": 3.5999999999999996,
+          "bootstrap_95pct_mean": [
+            4.04776,
+            7.145405
+          ]
+        },
+        "rms_inventory": {
+          "mean": 35.25778626546486,
+          "standard_deviation": 19.943476836249765,
+          "median": 30.015102375771068,
+          "bootstrap_95pct_mean": [
+            30.117191204219132,
+            40.98302038159347
+          ]
+        },
+        "abs_terminal_inventory": {
+          "mean": 51.02,
+          "standard_deviation": 44.0118212320652,
+          "median": 37.0,
+          "bootstrap_95pct_mean": [
+            39.26,
+            63.48049999999996
+          ]
+        },
+        "max_abs_inventory": {
+          "mean": 75.52,
+          "standard_deviation": 36.98109831593785,
+          "median": 61.0,
+          "bootstrap_95pct_mean": [
+            65.92,
+            85.98
+          ]
+        },
+        "filled_quantity": {
+          "mean": 529.98,
+          "standard_deviation": 41.78540415025323,
+          "median": 530.5,
+          "bootstrap_95pct_mean": [
+            518.5,
+            541.66
+          ]
+        },
+        "mean_inventory_direction_markout": {
+          "mean": -0.00015773627262719982,
+          "standard_deviation": 0.0011720601844497744,
+          "median": 3.873566218587317e-05,
+          "bootstrap_95pct_mean": [
+            -0.000485566548257447,
+            0.00015875582627984794
+          ]
+        }
+      },
+      "linear_inventory_skew": {
+        "marked_pnl": {
+          "mean": 5.929200000000001,
+          "standard_deviation": 2.307705672174802,
+          "median": 5.775,
+          "bootstrap_95pct_mean": [
+            5.315974999999999,
+            6.58421
+          ]
+        },
+        "rms_inventory": {
+          "mean": 12.595207615128913,
+          "standard_deviation": 3.9412971828570296,
+          "median": 11.989877886237597,
+          "bootstrap_95pct_mean": [
+            11.522507339845008,
+            13.663263615752163
+          ]
+        },
+        "abs_terminal_inventory": {
+          "mean": 13.86,
+          "standard_deviation": 12.217434848842627,
+          "median": 11.0,
+          "bootstrap_95pct_mean": [
+            10.72,
+            17.34
+          ]
+        },
+        "max_abs_inventory": {
+          "mean": 33.1,
+          "standard_deviation": 12.395275597696774,
+          "median": 31.5,
+          "bootstrap_95pct_mean": [
+            29.779500000000002,
+            36.56
+          ]
+        },
+        "filled_quantity": {
+          "mean": 493.58,
+          "standard_deviation": 43.45726965323852,
+          "median": 490.5,
+          "bootstrap_95pct_mean": [
+            481.42,
+            505.3
+          ]
+        },
+        "mean_inventory_direction_markout": {
+          "mean": -0.00017357300968845075,
+          "standard_deviation": 0.0010416999183456217,
+          "median": -0.00014194193265402525,
+          "bootstrap_95pct_mean": [
+            -0.00046118320984552295,
+            0.00011499847393488953
+          ]
+        }
+      }
+    },
+    "primary_paired_comparisons": [
+      {
+        "comparison": "avellaneda_stoikov-minus-fixed_spread",
+        "metric": "marked_pnl",
+        "mean_paired_difference": 0.31300000000000006,
+        "bootstrap_95pct_paired_difference": [
+          -0.8928200000000002,
+          1.4
+        ],
+        "paired_t_statistic": 0.5270729120120302,
+        "paired_t_pvalue_two_sided": 0.6005212437371231,
+        "holm_adjusted_pvalue": 0.892792908477993
+      },
+      {
+        "comparison": "avellaneda_stoikov-minus-fixed_spread",
+        "metric": "rms_inventory",
+        "mean_paired_difference": -23.495480881143266,
+        "bootstrap_95pct_paired_difference": [
+          -29.02674456628077,
+          -18.66860868478231
+        ],
+        "paired_t_statistic": -8.798011993289412,
+        "paired_t_pvalue_two_sided": 1.181580165708432e-11,
+        "holm_adjusted_pvalue": 4.726320662833728e-11
+      },
+      {
+        "comparison": "avellaneda_stoikov-minus-linear_inventory_skew",
+        "metric": "marked_pnl",
+        "mean_paired_difference": -0.11100000000000002,
+        "bootstrap_95pct_paired_difference": [
+          -0.3868000000000001,
+          0.1742049999999995
+        ],
+        "paired_t_statistic": -0.7676198104379778,
+        "paired_t_pvalue_two_sided": 0.4463964542389965,
+        "holm_adjusted_pvalue": 0.892792908477993
+      },
+      {
+        "comparison": "avellaneda_stoikov-minus-linear_inventory_skew",
+        "metric": "rms_inventory",
+        "mean_paired_difference": -0.8329022308073177,
+        "bootstrap_95pct_paired_difference": [
+          -1.4393628730577417,
+          -0.21416166994172386
+        ],
+        "paired_t_statistic": -2.62403141084545,
+        "paired_t_pvalue_two_sided": 0.011553704669841498,
+        "holm_adjusted_pvalue": 0.03466111400952449
+      }
+    ],
+    "runs": {
+      "avellaneda_stoikov": [
+        {
+          "strategy": "avellaneda_stoikov",
+          "seed": 5000,
+          "cash_ticks": -159411,
+          "terminal_inventory": 16,
+          "marked_pnl": 5.41,
+          "filled_quantity": 538,
+          "fill_count": 280,
+          "bid_filled_quantity": 277,
+          "ask_filled_quantity": 261,
+          "rms_inventory": 6.459175908667489,
+          "max_abs_inventory": 17,
+          "mean_inventory_direction_markout": -0.0011524163568773233,
+          "quote_updates": 240,
+          "final_mid_ticks": 9997
+        },
+        {
+          "strategy": "avellaneda_stoikov",
+          "seed": 5001,
+          "cash_ticks": 909752,
+          "terminal_inventory": -91,
+          "marked_pnl": 16.63,
+          "filled_quantity": 529,
+          "fill_count": 271,
+          "bid_filled_quantity": 219,
+          "ask_filled_quantity": 310,
+          "rms_inventory": 27.865219673224793,
+          "max_abs_inventory": 91,
+          "mean_inventory_direction_markout": 0.0010964083175803402,
+          "quote_updates": 240,
+          "final_mid_ticks": 9979
+        },
+        {
+          "strategy": "avellaneda_stoikov",
+          "seed": 5002,
+          "cash_ticks": -259266,
+          "terminal_inventory": 26,
+          "marked_pnl": 9.16,
+          "filled_quantity": 542,
+          "fill_count": 286,
+          "bid_filled_quantity": 284,
+          "ask_filled_quantity": 258,
+          "rms_inventory": 10.257219005077607,
+          "max_abs_inventory": 26,
+          "mean_inventory_direction_markout": 0.0007564575645756458,
+          "quote_updates": 240,
+          "final_mid_ticks": 10007
+        },
+        {
+          "strategy": "avellaneda_stoikov",
+          "seed": 5003,
+          "cash_ticks": 190557,
+          "terminal_inventory": -19,
+          "marked_pnl": 6.5200000000000005,
+          "filled_quantity": 483,
+          "fill_count": 255,
+          "bid_filled_quantity": 232,
+          "ask_filled_quantity": 251,
+          "rms_inventory": 8.70438179383513,
+          "max_abs_inventory": 21,
+          "mean_inventory_direction_markout": -0.00018633540372670805,
+          "quote_updates": 240,
+          "final_mid_ticks": 9995
+        },
+        {
+          "strategy": "avellaneda_stoikov",
+          "seed": 5004,
+          "cash_ticks": 460566,
+          "terminal_inventory": -46,
+          "marked_pnl": 6.12,
+          "filled_quantity": 576,
+          "fill_count": 298,
+          "bid_filled_quantity": 265,
+          "ask_filled_quantity": 311,
+          "rms_inventory": 11.936888879058737,
+          "max_abs_inventory": 46,
+          "mean_inventory_direction_markout": 0.0003993055555555556,
+          "quote_updates": 240,
+          "final_mid_ticks": 9999
+        },
+        {
+          "strategy": "avellaneda_stoikov",
+          "seed": 5005,
+          "cash_ticks": -659043,
+          "terminal_inventory": 66,
+          "marked_pnl": 12.870000000000001,
+          "filled_quantity": 502,
+          "fill_count": 250,
+          "bid_filled_quantity": 284,
+          "ask_filled_quantity": 218,
+          "rms_inventory": 20.3131416905003,
+          "max_abs_inventory": 66,
+          "mean_inventory_direction_markout": 0.0018725099601593627,
+          "quote_updates": 240,
+          "final_mid_ticks": 10005
+        },
+        {
+          "strategy": "avellaneda_stoikov",
+          "seed": 5006,
+          "cash_ticks": 150685,
+          "terminal_inventory": -15,
+          "marked_pnl": 6.7,
+          "filled_quantity": 511,
+          "fill_count": 254,
+          "bid_filled_quantity": 248,
+          "ask_filled_quantity": 263,
+          "rms_inventory": 15.52100948342636,
+          "max_abs_inventory": 48,
+          "mean_inventory_direction_markout": -0.00027397260273972606,
+          "quote_updates": 240,
+          "final_mid_ticks": 10001
+        },
+        {
+          "strategy": "avellaneda_stoikov",
+          "seed": 5007,
+          "cash_ticks": 80210,
+          "terminal_inventory": -8,
+          "marked_pnl": 2.66,
+          "filled_quantity": 468,
+          "fill_count": 230,
+          "bid_filled_quantity": 230,
+          "ask_filled_quantity": 238,
+          "rms_inventory": 6.907500115251419,
+          "max_abs_inventory": 20,
+          "mean_inventory_direction_markout": -0.0009188034188034187,
+          "quote_updates": 240,
+          "final_mid_ticks": 9993
+        },
+        {
+          "strategy": "avellaneda_stoikov",
+          "seed": 5008,
+          "cash_ticks": 160213,
+          "terminal_inventory": -16,
+          "marked_pnl": 2.29,
+          "filled_quantity": 474,
+          "fill_count": 249,
+          "bid_filled_quantity": 229,
+          "ask_filled_quantity": 245,
+          "rms_inventory": 7.715374346224088,
+          "max_abs_inventory": 23,
+          "mean_inventory_direction_markout": -0.0013713080168776372,
+          "quote_updates": 240,
+          "final_mid_ticks": 9999
+        },
+        {
+          "strategy": "avellaneda_stoikov",
+          "seed": 5009,
+          "cash_ticks": 60717,
+          "terminal_inventory": -6,
+          "marked_pnl": 6.87,
+          "filled_quantity": 552,
+          "fill_count": 280,
+          "bid_filled_quantity": 273,
+          "ask_filled_quantity": 279,
+          "rms_inventory": 12.596481424449694,
+          "max_abs_inventory": 35,
+          "mean_inventory_direction_markout": -0.002028985507246377,
+          "quote_updates": 240,
+          "final_mid_ticks": 10005
+        },
+        {
+          "strategy": "avellaneda_stoikov",
+          "seed": 5010,
+          "cash_ticks": 230779,
+          "terminal_inventory": -23,
+          "marked_pnl": 5.72,
+          "filled_quantity": 529,
+          "fill_count": 273,
+          "bid_filled_quantity": 253,
+          "ask_filled_quantity": 276,
+          "rms_inventory": 10.297690199260245,
+          "max_abs_inventory": 28,
+          "mean_inventory_direction_markout": 0.0007939508506616256,
+          "quote_updates": 240,
+          "final_mid_ticks": 10009
+        },
+        {
+          "strategy": "avellaneda_stoikov",
+          "seed": 5011,
+          "cash_ticks": -269734,
+          "terminal_inventory": 27,
+          "marked_pnl": 4.55,
+          "filled_quantity": 519,
+          "fill_count": 275,
+          "bid_filled_quantity": 273,
+          "ask_filled_quantity": 246,
+          "rms_inventory": 9.03733825894896,
+          "max_abs_inventory": 27,
+          "mean_inventory_direction_markout": 0.001695568400770713,
+          "quote_updates": 240,
+          "final_mid_ticks": 10007
+        },
+        {
+          "strategy": "avellaneda_stoikov",
+          "seed": 5012,
+          "cash_ticks": 270332,
+          "terminal_inventory": -27,
+          "marked_pnl": 8.18,
+          "filled_quantity": 549,
+          "fill_count": 265,
+          "bid_filled_quantity": 261,
+          "ask_filled_quantity": 288,
+          "rms_inventory": 14.607136693931142,
+          "max_abs_inventory": 34,
+          "mean_inventory_direction_markout": 0.0005646630236794171,
+          "quote_updates": 240,
+          "final_mid_ticks": 9982
+        },
+        {
+          "strategy": "avellaneda_stoikov",
+          "seed": 5013,
+          "cash_ticks": -199175,
+          "terminal_inventory": 20,
+          "marked_pnl": 6.8500000000000005,
+          "filled_quantity": 494,
+          "fill_count": 257,
+          "bid_filled_quantity": 257,
+          "ask_filled_quantity": 237,
+          "rms_inventory": 11.413259682334726,
+          "max_abs_inventory": 36,
+          "mean_inventory_direction_markout": -0.0025303643724696357,
+          "quote_updates": 240,
+          "final_mid_ticks": 9993
+        },
+        {
+          "strategy": "avellaneda_stoikov",
+          "seed": 5014,
+          "cash_ticks": 130517,
+          "terminal_inventory": -13,
+          "marked_pnl": 4.5200000000000005,
+          "filled_quantity": 537,
+          "fill_count": 271,
+          "bid_filled_quantity": 262,
+          "ask_filled_quantity": 275,
+          "rms_inventory": 9.154625933954327,
+          "max_abs_inventory": 24,
+          "mean_inventory_direction_markout": -0.0015828677839851025,
+          "quote_updates": 240,
+          "final_mid_ticks": 10005
+        },
+        {
+          "strategy": "avellaneda_stoikov",
+          "seed": 5015,
+          "cash_ticks": -459815,
+          "terminal_inventory": 46,
+          "marked_pnl": 10.13,
+          "filled_quantity": 556,
+          "fill_count": 287,
+          "bid_filled_quantity": 301,
+          "ask_filled_quantity": 255,
+          "rms_inventory": 14.578675825840644,
+          "max_abs_inventory": 46,
+          "mean_inventory_direction_markout": 0.0008093525179856115,
+          "quote_updates": 240,
+          "final_mid_ticks": 10018
+        },
+        {
+          "strategy": "avellaneda_stoikov",
+          "seed": 5016,
+          "cash_ticks": -139736,
+          "terminal_inventory": 14,
+          "marked_pnl": 3.34,
+          "filled_quantity": 462,
+          "fill_count": 236,
+          "bid_filled_quantity": 238,
+          "ask_filled_quantity": 224,
+          "rms_inventory": 6.729069067226158,
+          "max_abs_inventory": 17,
+          "mean_inventory_direction_markout": -0.0006277056277056277,
+          "quote_updates": 240,
+          "final_mid_ticks": 10005
+        },
+        {
+          "strategy": "avellaneda_stoikov",
+          "seed": 5017,
+          "cash_ticks": -529823,
+          "terminal_inventory": 53,
+          "marked_pnl": 4.95,
+          "filled_quantity": 389,
+          "fill_count": 190,
+          "bid_filled_quantity": 221,
+          "ask_filled_quantity": 168,
+          "rms_inventory": 14.319076840507977,
+          "max_abs_inventory": 53,
+          "mean_inventory_direction_markout": -0.0012853470437017994,
+          "quote_updates": 240,
+          "final_mid_ticks": 10006
+        },
+        {
+          "strategy": "avellaneda_stoikov",
+          "seed": 5018,
+          "cash_ticks": 80380,
+          "terminal_inventory": -8,
+          "marked_pnl": 3.8000000000000003,
+          "filled_quantity": 402,
+          "fill_count": 204,
+          "bid_filled_quantity": 197,
+          "ask_filled_quantity": 205,
+          "rms_inventory": 9.210988570293479,
+          "max_abs_inventory": 21,
+          "mean_inventory_direction_markout": -0.00014925373134328358,
+          "quote_updates": 240,
+          "final_mid_ticks": 10000
+        },
+        {
+          "strategy": "avellaneda_stoikov",
+          "seed": 5019,
+          "cash_ticks": -399513,
+          "terminal_inventory": 40,
+          "marked_pnl": 8.47,
+          "filled_quantity": 540,
+          "fill_count": 264,
+          "bid_filled_quantity": 290,
+          "ask_filled_quantity": 250,
+          "rms_inventory": 17.003050234811248,
+          "max_abs_inventory": 51,
+          "mean_inventory_direction_markout": 9.25925925925926e-05,
+          "quote_updates": 240,
+          "final_mid_ticks": 10009
+        },
+        {
+          "strategy": "avellaneda_stoikov",
+          "seed": 5020,
+          "cash_ticks": -259594,
+          "terminal_inventory": 26,
+          "marked_pnl": 5.36,
+          "filled_quantity": 544,
+          "fill_count": 270,
+          "bid_filled_quantity": 285,
+          "ask_filled_quantity": 259,
+          "rms_inventory": 18.264066408846816,
+          "max_abs_inventory": 45,
+          "mean_inventory_direction_markout": 0.00016544117647058823,
+          "quote_updates": 240,
+          "final_mid_ticks": 10005
+        },
+        {
+          "strategy": "avellaneda_stoikov",
+          "seed": 5021,
+          "cash_ticks": -239630,
+          "terminal_inventory": 24,
+          "marked_pnl": 5.14,
+          "filled_quantity": 490,
+          "fill_count": 233,
+          "bid_filled_quantity": 257,
+          "ask_filled_quantity": 233,
+          "rms_inventory": 11.126842755204304,
+          "max_abs_inventory": 37,
+          "mean_inventory_direction_markout": 0.0004489795918367347,
+          "quote_updates": 240,
+          "final_mid_ticks": 10006
+        },
+        {
+          "strategy": "avellaneda_stoikov",
+          "seed": 5022,
+          "cash_ticks": -109556,
+          "terminal_inventory": 11,
+          "marked_pnl": 3.56,
+          "filled_quantity": 485,
+          "fill_count": 250,
+          "bid_filled_quantity": 248,
+          "ask_filled_quantity": 237,
+          "rms_inventory": 10.364972492415907,
+          "max_abs_inventory": 38,
+          "mean_inventory_direction_markout": 0.0018144329896907217,
+          "quote_updates": 240,
+          "final_mid_ticks": 9992
+        },
+        {
+          "strategy": "avellaneda_stoikov",
+          "seed": 5023,
+          "cash_ticks": 340574,
+          "terminal_inventory": -34,
+          "marked_pnl": 6.08,
+          "filled_quantity": 480,
+          "fill_count": 227,
+          "bid_filled_quantity": 223,
+          "ask_filled_quantity": 257,
+          "rms_inventory": 12.259237666060528,
+          "max_abs_inventory": 38,
+          "mean_inventory_direction_markout": 0.00075,
+          "quote_updates": 240,
+          "final_mid_ticks": 9999
+        },
+        {
+          "strategy": "avellaneda_stoikov",
+          "seed": 5024,
+          "cash_ticks": 10302,
+          "terminal_inventory": -1,
+          "marked_pnl": 3.22,
+          "filled_quantity": 523,
+          "fill_count": 255,
+          "bid_filled_quantity": 261,
+          "ask_filled_quantity": 262,
+          "rms_inventory": 7.971903839490824,
+          "max_abs_inventory": 22,
+          "mean_inventory_direction_markout": -0.001739961759082218,
+          "quote_updates": 240,
+          "final_mid_ticks": 9980
+        },
+        {
+          "strategy": "avellaneda_stoikov",
+          "seed": 5025,
+          "cash_ticks": 100290,
+          "terminal_inventory": -10,
+          "marked_pnl": 4.1,
+          "filled_quantity": 514,
+          "fill_count": 250,
+          "bid_filled_quantity": 252,
+          "ask_filled_quantity": 262,
+          "rms_inventory": 5.434298780401488,
+          "max_abs_inventory": 17,
+          "mean_inventory_direction_markout": -0.00035019455252918285,
+          "quote_updates": 240,
+          "final_mid_ticks": 9988
+        },
+        {
+          "strategy": "avellaneda_stoikov",
+          "seed": 5026,
+          "cash_ticks": -119711,
+          "terminal_inventory": 12,
+          "marked_pnl": 3.13,
+          "filled_quantity": 508,
+          "fill_count": 245,
+          "bid_filled_quantity": 260,
+          "ask_filled_quantity": 248,
+          "rms_inventory": 8.331354479080726,
+          "max_abs_inventory": 23,
+          "mean_inventory_direction_markout": -0.0006496062992125984,
+          "quote_updates": 240,
+          "final_mid_ticks": 10002
+        },
+        {
+          "strategy": "avellaneda_stoikov",
+          "seed": 5027,
+          "cash_ticks": -129237,
+          "terminal_inventory": 13,
+          "marked_pnl": 5.16,
+          "filled_quantity": 473,
+          "fill_count": 243,
+          "bid_filled_quantity": 243,
+          "ask_filled_quantity": 230,
+          "rms_inventory": 12.526149849871574,
+          "max_abs_inventory": 35,
+          "mean_inventory_direction_markout": 0.0012684989429175475,
+          "quote_updates": 240,
+          "final_mid_ticks": 9981
+        },
+        {
+          "strategy": "avellaneda_stoikov",
+          "seed": 5028,
+          "cash_ticks": 90465,
+          "terminal_inventory": -9,
+          "marked_pnl": 5.37,
+          "filled_quantity": 521,
+          "fill_count": 268,
+          "bid_filled_quantity": 256,
+          "ask_filled_quantity": 265,
+          "rms_inventory": 13.389404786326095,
+          "max_abs_inventory": 47,
+          "mean_inventory_direction_markout": -0.0014203454894433781,
+          "quote_updates": 240,
+          "final_mid_ticks": 9992
+        },
+        {
+          "strategy": "avellaneda_stoikov",
+          "seed": 5029,
+          "cash_ticks": -368982,
+          "terminal_inventory": 37,
+          "marked_pnl": 5.74,
+          "filled_quantity": 529,
+          "fill_count": 254,
+          "bid_filled_quantity": 283,
+          "ask_filled_quantity": 246,
+          "rms_inventory": 9.844711414009552,
+          "max_abs_inventory": 37,
+          "mean_inventory_direction_markout": -0.0007939508506616256,
+          "quote_updates": 240,
+          "final_mid_ticks": 9988
+        },
+        {
+          "strategy": "avellaneda_stoikov",
+          "seed": 5030,
+          "cash_ticks": -139539,
+          "terminal_inventory": 14,
+          "marked_pnl": 3.91,
+          "filled_quantity": 560,
+          "fill_count": 295,
+          "bid_filled_quantity": 287,
+          "ask_filled_quantity": 273,
+          "rms_inventory": 8.645152549955807,
+          "max_abs_inventory": 28,
+          "mean_inventory_direction_markout": -0.0015,
+          "quote_updates": 240,
+          "final_mid_ticks": 9995
+        },
+        {
+          "strategy": "avellaneda_stoikov",
+          "seed": 5031,
+          "cash_ticks": -289669,
+          "terminal_inventory": 29,
+          "marked_pnl": 3.6,
+          "filled_quantity": 475,
+          "fill_count": 251,
+          "bid_filled_quantity": 252,
+          "ask_filled_quantity": 223,
+          "rms_inventory": 10.335510229099793,
+          "max_abs_inventory": 35,
+          "mean_inventory_direction_markout": -0.0012421052631578946,
+          "quote_updates": 240,
+          "final_mid_ticks": 10001
+        },
+        {
+          "strategy": "avellaneda_stoikov",
+          "seed": 5032,
+          "cash_ticks": -339785,
+          "terminal_inventory": 34,
+          "marked_pnl": 4.87,
+          "filled_quantity": 504,
+          "fill_count": 261,
+          "bid_filled_quantity": 269,
+          "ask_filled_quantity": 235,
+          "rms_inventory": 9.20955617832154,
+          "max_abs_inventory": 34,
+          "mean_inventory_direction_markout": 5.9523809523809524e-05,
+          "quote_updates": 240,
+          "final_mid_ticks": 10008
+        },
+        {
+          "strategy": "avellaneda_stoikov",
+          "seed": 5033,
+          "cash_ticks": 479719,
+          "terminal_inventory": -48,
+          "marked_pnl": 6.79,
+          "filled_quantity": 492,
+          "fill_count": 240,
+          "bid_filled_quantity": 222,
+          "ask_filled_quantity": 270,
+          "rms_inventory": 15.420176062142382,
+          "max_abs_inventory": 48,
+          "mean_inventory_direction_markout": 0.0012601626016260162,
+          "quote_updates": 240,
+          "final_mid_ticks": 9980
+        },
+        {
+          "strategy": "avellaneda_stoikov",
+          "seed": 5034,
+          "cash_ticks": -159618,
+          "terminal_inventory": 16,
+          "marked_pnl": 2.86,
+          "filled_quantity": 474,
+          "fill_count": 249,
+          "bid_filled_quantity": 245,
+          "ask_filled_quantity": 229,
+          "rms_inventory": 7.510213591850221,
+          "max_abs_inventory": 20,
+          "mean_inventory_direction_markout": -0.0007805907172995781,
+          "quote_updates": 240,
+          "final_mid_ticks": 9994
+        },
+        {
+          "strategy": "avellaneda_stoikov",
+          "seed": 5035,
+          "cash_ticks": 380453,
+          "terminal_inventory": -38,
+          "marked_pnl": 5.29,
+          "filled_quantity": 512,
+          "fill_count": 251,
+          "bid_filled_quantity": 237,
+          "ask_filled_quantity": 275,
+          "rms_inventory": 15.782894030949349,
+          "max_abs_inventory": 44,
+          "mean_inventory_direction_markout": 0.0003125,
+          "quote_updates": 240,
+          "final_mid_ticks": 9998
+        },
+        {
+          "strategy": "avellaneda_stoikov",
+          "seed": 5036,
+          "cash_ticks": 20577,
+          "terminal_inventory": -2,
+          "marked_pnl": 5.87,
+          "filled_quantity": 596,
+          "fill_count": 303,
+          "bid_filled_quantity": 297,
+          "ask_filled_quantity": 299,
+          "rms_inventory": 7.997385649176796,
+          "max_abs_inventory": 19,
+          "mean_inventory_direction_markout": 0.0002852348993288591,
+          "quote_updates": 240,
+          "final_mid_ticks": 9995
+        },
+        {
+          "strategy": "avellaneda_stoikov",
+          "seed": 5037,
+          "cash_ticks": 180595,
+          "terminal_inventory": -18,
+          "marked_pnl": 5.41,
+          "filled_quantity": 538,
+          "fill_count": 256,
+          "bid_filled_quantity": 260,
+          "ask_filled_quantity": 278,
+          "rms_inventory": 21.549239900169216,
+          "max_abs_inventory": 57,
+          "mean_inventory_direction_markout": 0.0006877323420074349,
+          "quote_updates": 240,
+          "final_mid_ticks": 10003
+        },
+        {
+          "strategy": "avellaneda_stoikov",
+          "seed": 5038,
+          "cash_ticks": -399715,
+          "terminal_inventory": 40,
+          "marked_pnl": 7.25,
+          "filled_quantity": 494,
+          "fill_count": 257,
+          "bid_filled_quantity": 267,
+          "ask_filled_quantity": 227,
+          "rms_inventory": 12.387898379396624,
+          "max_abs_inventory": 40,
+          "mean_inventory_direction_markout": -0.00048582995951417,
+          "quote_updates": 240,
+          "final_mid_ticks": 10011
+        },
+        {
+          "strategy": "avellaneda_stoikov",
+          "seed": 5039,
+          "cash_ticks": 290565,
+          "terminal_inventory": -29,
+          "marked_pnl": 4.2,
+          "filled_quantity": 479,
+          "fill_count": 246,
+          "bid_filled_quantity": 225,
+          "ask_filled_quantity": 254,
+          "rms_inventory": 9.91774875828123,
+          "max_abs_inventory": 33,
+          "mean_inventory_direction_markout": 0.0015866388308977035,
+          "quote_updates": 240,
+          "final_mid_ticks": 10005
+        },
+        {
+          "strategy": "avellaneda_stoikov",
+          "seed": 5040,
+          "cash_ticks": 320294,
+          "terminal_inventory": -32,
+          "marked_pnl": 7.42,
+          "filled_quantity": 674,
+          "fill_count": 327,
+          "bid_filled_quantity": 321,
+          "ask_filled_quantity": 353,
+          "rms_inventory": 11.23324050960813,
+          "max_abs_inventory": 37,
+          "mean_inventory_direction_markout": 0.00019287833827893175,
+          "quote_updates": 240,
+          "final_mid_ticks": 9986
+        },
+        {
+          "strategy": "avellaneda_stoikov",
+          "seed": 5041,
+          "cash_ticks": -690468,
+          "terminal_inventory": 69,
+          "marked_pnl": 10.5,
+          "filled_quantity": 505,
+          "fill_count": 249,
+          "bid_filled_quantity": 287,
+          "ask_filled_quantity": 218,
+          "rms_inventory": 14.892199625205544,
+          "max_abs_inventory": 69,
+          "mean_inventory_direction_markout": 0.0007524752475247525,
+          "quote_updates": 240,
+          "final_mid_ticks": 10022
+        },
+        {
+          "strategy": "avellaneda_stoikov",
+          "seed": 5042,
+          "cash_ticks": 150878,
+          "terminal_inventory": -15,
+          "marked_pnl": 5.48,
+          "filled_quantity": 521,
+          "fill_count": 259,
+          "bid_filled_quantity": 253,
+          "ask_filled_quantity": 268,
+          "rms_inventory": 6.174769029937373,
+          "max_abs_inventory": 16,
+          "mean_inventory_direction_markout": 0.0004606525911708253,
+          "quote_updates": 240,
+          "final_mid_ticks": 10022
+        },
+        {
+          "strategy": "avellaneda_stoikov",
+          "seed": 5043,
+          "cash_ticks": 30333,
+          "terminal_inventory": -3,
+          "marked_pnl": 3.18,
+          "filled_quantity": 535,
+          "fill_count": 277,
+          "bid_filled_quantity": 266,
+          "ask_filled_quantity": 269,
+          "rms_inventory": 7.689994300175633,
+          "max_abs_inventory": 25,
+          "mean_inventory_direction_markout": -0.0010093457943925234,
+          "quote_updates": 240,
+          "final_mid_ticks": 10005
+        },
+        {
+          "strategy": "avellaneda_stoikov",
+          "seed": 5044,
+          "cash_ticks": -119610,
+          "terminal_inventory": 12,
+          "marked_pnl": 6.42,
+          "filled_quantity": 438,
+          "fill_count": 216,
+          "bid_filled_quantity": 225,
+          "ask_filled_quantity": 213,
+          "rms_inventory": 18.235718449088605,
+          "max_abs_inventory": 50,
+          "mean_inventory_direction_markout": -0.0004337899543378995,
+          "quote_updates": 240,
+          "final_mid_ticks": 10021
+        },
+        {
+          "strategy": "avellaneda_stoikov",
+          "seed": 5045,
+          "cash_ticks": -119919,
+          "terminal_inventory": 12,
+          "marked_pnl": 2.25,
+          "filled_quantity": 526,
+          "fill_count": 271,
+          "bid_filled_quantity": 269,
+          "ask_filled_quantity": 257,
+          "rms_inventory": 13.790396917885166,
+          "max_abs_inventory": 47,
+          "mean_inventory_direction_markout": -0.0006653992395437263,
+          "quote_updates": 240,
+          "final_mid_ticks": 10012
+        },
+        {
+          "strategy": "avellaneda_stoikov",
+          "seed": 5046,
+          "cash_ticks": 100503,
+          "terminal_inventory": -10,
+          "marked_pnl": 4.53,
+          "filled_quantity": 506,
+          "fill_count": 268,
+          "bid_filled_quantity": 248,
+          "ask_filled_quantity": 258,
+          "rms_inventory": 4.8791772748977,
+          "max_abs_inventory": 15,
+          "mean_inventory_direction_markout": 0.0009090909090909091,
+          "quote_updates": 240,
+          "final_mid_ticks": 10005
+        },
+        {
+          "strategy": "avellaneda_stoikov",
+          "seed": 5047,
+          "cash_ticks": -349469,
+          "terminal_inventory": 35,
+          "marked_pnl": 4.61,
+          "filled_quantity": 477,
+          "fill_count": 241,
+          "bid_filled_quantity": 256,
+          "ask_filled_quantity": 221,
+          "rms_inventory": 9.78812775583945,
+          "max_abs_inventory": 35,
+          "mean_inventory_direction_markout": 0.0,
+          "quote_updates": 240,
+          "final_mid_ticks": 9998
+        },
+        {
+          "strategy": "avellaneda_stoikov",
+          "seed": 5048,
+          "cash_ticks": 519424,
+          "terminal_inventory": -52,
+          "marked_pnl": 8.8,
+          "filled_quantity": 448,
+          "fill_count": 216,
+          "bid_filled_quantity": 198,
+          "ask_filled_quantity": 250,
+          "rms_inventory": 19.945651087048287,
+          "max_abs_inventory": 53,
+          "mean_inventory_direction_markout": -0.00046875,
+          "quote_updates": 240,
+          "final_mid_ticks": 9972
+        },
+        {
+          "strategy": "avellaneda_stoikov",
+          "seed": 5049,
+          "cash_ticks": -49528,
+          "terminal_inventory": 5,
+          "marked_pnl": 5.07,
+          "filled_quantity": 551,
+          "fill_count": 291,
+          "bid_filled_quantity": 278,
+          "ask_filled_quantity": 273,
+          "rms_inventory": 8.589972838518545,
+          "max_abs_inventory": 22,
+          "mean_inventory_direction_markout": -0.0011070780399274048,
+          "quote_updates": 240,
+          "final_mid_ticks": 10007
+        }
+      ],
+      "fixed_spread": [
+        {
+          "strategy": "fixed_spread",
+          "seed": 5000,
+          "cash_ticks": -9747,
+          "terminal_inventory": 1,
+          "marked_pnl": 2.5,
+          "filled_quantity": 565,
+          "fill_count": 283,
+          "bid_filled_quantity": 283,
+          "ask_filled_quantity": 282,
+          "rms_inventory": 20.478237572867773,
+          "max_abs_inventory": 40,
+          "mean_inventory_direction_markout": -0.00023008849557522125,
+          "quote_updates": 240,
+          "final_mid_ticks": 9997
+        },
+        {
+          "strategy": "fixed_spread",
+          "seed": 5001,
+          "cash_ticks": 1139529,
+          "terminal_inventory": -114,
+          "marked_pnl": 19.23,
+          "filled_quantity": 544,
+          "fill_count": 288,
+          "bid_filled_quantity": 215,
+          "ask_filled_quantity": 329,
+          "rms_inventory": 39.04725287432763,
+          "max_abs_inventory": 114,
+          "mean_inventory_direction_markout": 0.0006617647058823529,
+          "quote_updates": 240,
+          "final_mid_ticks": 9979
+        },
+        {
+          "strategy": "fixed_spread",
+          "seed": 5002,
+          "cash_ticks": 691084,
+          "terminal_inventory": -69,
+          "marked_pnl": 6.01,
+          "filled_quantity": 541,
+          "fill_count": 275,
+          "bid_filled_quantity": 236,
+          "ask_filled_quantity": 305,
+          "rms_inventory": 62.88472494241047,
+          "max_abs_inventory": 111,
+          "mean_inventory_direction_markout": 0.0011829944547134936,
+          "quote_updates": 240,
+          "final_mid_ticks": 10007
+        },
+        {
+          "strategy": "fixed_spread",
+          "seed": 5003,
+          "cash_ticks": 40515,
+          "terminal_inventory": -4,
+          "marked_pnl": 5.3500000000000005,
+          "filled_quantity": 502,
+          "fill_count": 267,
+          "bid_filled_quantity": 249,
+          "ask_filled_quantity": 253,
+          "rms_inventory": 25.34712798042457,
+          "max_abs_inventory": 53,
+          "mean_inventory_direction_markout": 0.0008366533864541832,
+          "quote_updates": 240,
+          "final_mid_ticks": 9995
+        },
+        {
+          "strategy": "fixed_spread",
+          "seed": 5004,
+          "cash_ticks": 140339,
+          "terminal_inventory": -14,
+          "marked_pnl": 3.5300000000000002,
+          "filled_quantity": 568,
+          "fill_count": 283,
+          "bid_filled_quantity": 277,
+          "ask_filled_quantity": 291,
+          "rms_inventory": 29.129389433379963,
+          "max_abs_inventory": 55,
+          "mean_inventory_direction_markout": 0.0010915492957746479,
+          "quote_updates": 240,
+          "final_mid_ticks": 9999
+        },
+        {
+          "strategy": "fixed_spread",
+          "seed": 5005,
+          "cash_ticks": -1009011,
+          "terminal_inventory": 101,
+          "marked_pnl": 14.94,
+          "filled_quantity": 523,
+          "fill_count": 261,
+          "bid_filled_quantity": 312,
+          "ask_filled_quantity": 211,
+          "rms_inventory": 32.90951218464901,
+          "max_abs_inventory": 101,
+          "mean_inventory_direction_markout": 0.0017782026768642448,
+          "quote_updates": 240,
+          "final_mid_ticks": 10005
+        },
+        {
+          "strategy": "fixed_spread",
+          "seed": 5006,
+          "cash_ticks": -279963,
+          "terminal_inventory": 28,
+          "marked_pnl": 0.65,
+          "filled_quantity": 498,
+          "fill_count": 243,
+          "bid_filled_quantity": 263,
+          "ask_filled_quantity": 235,
+          "rms_inventory": 30.900815318162174,
+          "max_abs_inventory": 73,
+          "mean_inventory_direction_markout": 0.0005220883534136547,
+          "quote_updates": 240,
+          "final_mid_ticks": 10001
+        },
+        {
+          "strategy": "fixed_spread",
+          "seed": 5007,
+          "cash_ticks": -289814,
+          "terminal_inventory": 29,
+          "marked_pnl": -0.17,
+          "filled_quantity": 511,
+          "fill_count": 244,
+          "bid_filled_quantity": 270,
+          "ask_filled_quantity": 241,
+          "rms_inventory": 22.766390566575414,
+          "max_abs_inventory": 48,
+          "mean_inventory_direction_markout": -0.002446183953033268,
+          "quote_updates": 240,
+          "final_mid_ticks": 9993
+        },
+        {
+          "strategy": "fixed_spread",
+          "seed": 5008,
+          "cash_ticks": 500082,
+          "terminal_inventory": -50,
+          "marked_pnl": 1.32,
+          "filled_quantity": 518,
+          "fill_count": 268,
+          "bid_filled_quantity": 234,
+          "ask_filled_quantity": 284,
+          "rms_inventory": 31.204980362821964,
+          "max_abs_inventory": 57,
+          "mean_inventory_direction_markout": -0.0016216216216216215,
+          "quote_updates": 240,
+          "final_mid_ticks": 9999
+        },
+        {
+          "strategy": "fixed_spread",
+          "seed": 5009,
+          "cash_ticks": -429969,
+          "terminal_inventory": 43,
+          "marked_pnl": 2.46,
+          "filled_quantity": 547,
+          "fill_count": 282,
+          "bid_filled_quantity": 295,
+          "ask_filled_quantity": 252,
+          "rms_inventory": 42.92779158001869,
+          "max_abs_inventory": 89,
+          "mean_inventory_direction_markout": 0.00010968921389396709,
+          "quote_updates": 240,
+          "final_mid_ticks": 10005
+        },
+        {
+          "strategy": "fixed_spread",
+          "seed": 5010,
+          "cash_ticks": -350305,
+          "terminal_inventory": 35,
+          "marked_pnl": 0.1,
+          "filled_quantity": 553,
+          "fill_count": 271,
+          "bid_filled_quantity": 294,
+          "ask_filled_quantity": 259,
+          "rms_inventory": 52.48317584861924,
+          "max_abs_inventory": 90,
+          "mean_inventory_direction_markout": -0.0009403254972875227,
+          "quote_updates": 240,
+          "final_mid_ticks": 10009
+        },
+        {
+          "strategy": "fixed_spread",
+          "seed": 5011,
+          "cash_ticks": -549853,
+          "terminal_inventory": 55,
+          "marked_pnl": 5.32,
+          "filled_quantity": 539,
+          "fill_count": 274,
+          "bid_filled_quantity": 297,
+          "ask_filled_quantity": 242,
+          "rms_inventory": 31.11531440253194,
+          "max_abs_inventory": 56,
+          "mean_inventory_direction_markout": 0.00012987012987012987,
+          "quote_updates": 240,
+          "final_mid_ticks": 10007
+        },
+        {
+          "strategy": "fixed_spread",
+          "seed": 5012,
+          "cash_ticks": 839180,
+          "terminal_inventory": -84,
+          "marked_pnl": 6.92,
+          "filled_quantity": 552,
+          "fill_count": 267,
+          "bid_filled_quantity": 234,
+          "ask_filled_quantity": 318,
+          "rms_inventory": 36.86927932500763,
+          "max_abs_inventory": 87,
+          "mean_inventory_direction_markout": 0.0012318840579710146,
+          "quote_updates": 240,
+          "final_mid_ticks": 9982
+        },
+        {
+          "strategy": "fixed_spread",
+          "seed": 5013,
+          "cash_ticks": -269450,
+          "terminal_inventory": 27,
+          "marked_pnl": 3.61,
+          "filled_quantity": 479,
+          "fill_count": 240,
+          "bid_filled_quantity": 253,
+          "ask_filled_quantity": 226,
+          "rms_inventory": 39.09155188358006,
+          "max_abs_inventory": 72,
+          "mean_inventory_direction_markout": -0.001732776617954071,
+          "quote_updates": 240,
+          "final_mid_ticks": 9993
+        },
+        {
+          "strategy": "fixed_spread",
+          "seed": 5014,
+          "cash_ticks": 30455,
+          "terminal_inventory": -3,
+          "marked_pnl": 4.4,
+          "filled_quantity": 545,
+          "fill_count": 269,
+          "bid_filled_quantity": 271,
+          "ask_filled_quantity": 274,
+          "rms_inventory": 21.731573986735107,
+          "max_abs_inventory": 50,
+          "mean_inventory_direction_markout": -0.0010091743119266057,
+          "quote_updates": 240,
+          "final_mid_ticks": 10005
+        },
+        {
+          "strategy": "fixed_spread",
+          "seed": 5015,
+          "cash_ticks": -900325,
+          "terminal_inventory": 90,
+          "marked_pnl": 12.950000000000001,
+          "filled_quantity": 566,
+          "fill_count": 293,
+          "bid_filled_quantity": 328,
+          "ask_filled_quantity": 238,
+          "rms_inventory": 33.09884379436564,
+          "max_abs_inventory": 90,
+          "mean_inventory_direction_markout": 0.0006007067137809188,
+          "quote_updates": 240,
+          "final_mid_ticks": 10018
+        },
+        {
+          "strategy": "fixed_spread",
+          "seed": 5016,
+          "cash_ticks": -309876,
+          "terminal_inventory": 31,
+          "marked_pnl": 2.79,
+          "filled_quantity": 485,
+          "fill_count": 247,
+          "bid_filled_quantity": 258,
+          "ask_filled_quantity": 227,
+          "rms_inventory": 25.42363092813526,
+          "max_abs_inventory": 52,
+          "mean_inventory_direction_markout": -0.0017731958762886597,
+          "quote_updates": 240,
+          "final_mid_ticks": 10005
+        },
+        {
+          "strategy": "fixed_spread",
+          "seed": 5017,
+          "cash_ticks": -520015,
+          "terminal_inventory": 52,
+          "marked_pnl": 2.97,
+          "filled_quantity": 414,
+          "fill_count": 203,
+          "bid_filled_quantity": 233,
+          "ask_filled_quantity": 181,
+          "rms_inventory": 18.91370479602374,
+          "max_abs_inventory": 52,
+          "mean_inventory_direction_markout": -0.0008212560386473431,
+          "quote_updates": 240,
+          "final_mid_ticks": 10006
+        },
+        {
+          "strategy": "fixed_spread",
+          "seed": 5018,
+          "cash_ticks": 350015,
+          "terminal_inventory": -35,
+          "marked_pnl": 0.15,
+          "filled_quantity": 433,
+          "fill_count": 225,
+          "bid_filled_quantity": 199,
+          "ask_filled_quantity": 234,
+          "rms_inventory": 26.857443674077317,
+          "max_abs_inventory": 57,
+          "mean_inventory_direction_markout": -0.00013856812933025404,
+          "quote_updates": 240,
+          "final_mid_ticks": 10000
+        },
+        {
+          "strategy": "fixed_spread",
+          "seed": 5019,
+          "cash_ticks": -1099629,
+          "terminal_inventory": 110,
+          "marked_pnl": 13.61,
+          "filled_quantity": 550,
+          "fill_count": 270,
+          "bid_filled_quantity": 330,
+          "ask_filled_quantity": 220,
+          "rms_inventory": 42.51963090762867,
+          "max_abs_inventory": 110,
+          "mean_inventory_direction_markout": -0.00032727272727272726,
+          "quote_updates": 240,
+          "final_mid_ticks": 10009
+        },
+        {
+          "strategy": "fixed_spread",
+          "seed": 5020,
+          "cash_ticks": -1189737,
+          "terminal_inventory": 119,
+          "marked_pnl": 8.58,
+          "filled_quantity": 555,
+          "fill_count": 270,
+          "bid_filled_quantity": 337,
+          "ask_filled_quantity": 218,
+          "rms_inventory": 62.92203190667901,
+          "max_abs_inventory": 131,
+          "mean_inventory_direction_markout": -0.0006666666666666666,
+          "quote_updates": 240,
+          "final_mid_ticks": 10005
+        },
+        {
+          "strategy": "fixed_spread",
+          "seed": 5021,
+          "cash_ticks": -359712,
+          "terminal_inventory": 36,
+          "marked_pnl": 5.04,
+          "filled_quantity": 498,
+          "fill_count": 248,
+          "bid_filled_quantity": 267,
+          "ask_filled_quantity": 231,
+          "rms_inventory": 33.857229228956136,
+          "max_abs_inventory": 65,
+          "mean_inventory_direction_markout": 0.0009437751004016065,
+          "quote_updates": 240,
+          "final_mid_ticks": 10006
+        },
+        {
+          "strategy": "fixed_spread",
+          "seed": 5022,
+          "cash_ticks": -209730,
+          "terminal_inventory": 21,
+          "marked_pnl": 1.02,
+          "filled_quantity": 533,
+          "fill_count": 272,
+          "bid_filled_quantity": 277,
+          "ask_filled_quantity": 256,
+          "rms_inventory": 14.200892339944065,
+          "max_abs_inventory": 47,
+          "mean_inventory_direction_markout": 0.0007879924953095685,
+          "quote_updates": 240,
+          "final_mid_ticks": 9992
+        },
+        {
+          "strategy": "fixed_spread",
+          "seed": 5023,
+          "cash_ticks": -29627,
+          "terminal_inventory": 3,
+          "marked_pnl": 3.7,
+          "filled_quantity": 509,
+          "fill_count": 256,
+          "bid_filled_quantity": 256,
+          "ask_filled_quantity": 253,
+          "rms_inventory": 29.075778311187335,
+          "max_abs_inventory": 55,
+          "mean_inventory_direction_markout": 0.001532416502946955,
+          "quote_updates": 240,
+          "final_mid_ticks": 9999
+        },
+        {
+          "strategy": "fixed_spread",
+          "seed": 5024,
+          "cash_ticks": 129897,
+          "terminal_inventory": -13,
+          "marked_pnl": 1.57,
+          "filled_quantity": 523,
+          "fill_count": 263,
+          "bid_filled_quantity": 255,
+          "ask_filled_quantity": 268,
+          "rms_inventory": 16.520946789403776,
+          "max_abs_inventory": 35,
+          "mean_inventory_direction_markout": -0.002026768642447419,
+          "quote_updates": 240,
+          "final_mid_ticks": 9980
+        },
+        {
+          "strategy": "fixed_spread",
+          "seed": 5025,
+          "cash_ticks": 340146,
+          "terminal_inventory": -34,
+          "marked_pnl": 5.54,
+          "filled_quantity": 552,
+          "fill_count": 267,
+          "bid_filled_quantity": 259,
+          "ask_filled_quantity": 293,
+          "rms_inventory": 19.603292667651814,
+          "max_abs_inventory": 41,
+          "mean_inventory_direction_markout": 0.00030797101449275366,
+          "quote_updates": 240,
+          "final_mid_ticks": 9988
+        },
+        {
+          "strategy": "fixed_spread",
+          "seed": 5026,
+          "cash_ticks": 120086,
+          "terminal_inventory": -12,
+          "marked_pnl": 0.62,
+          "filled_quantity": 528,
+          "fill_count": 257,
+          "bid_filled_quantity": 258,
+          "ask_filled_quantity": 270,
+          "rms_inventory": 24.21418802550842,
+          "max_abs_inventory": 47,
+          "mean_inventory_direction_markout": -0.0014583333333333334,
+          "quote_updates": 240,
+          "final_mid_ticks": 10002
+        },
+        {
+          "strategy": "fixed_spread",
+          "seed": 5027,
+          "cash_ticks": 1018760,
+          "terminal_inventory": -102,
+          "marked_pnl": 6.98,
+          "filled_quantity": 498,
+          "fill_count": 250,
+          "bid_filled_quantity": 198,
+          "ask_filled_quantity": 300,
+          "rms_inventory": 70.68394249048961,
+          "max_abs_inventory": 142,
+          "mean_inventory_direction_markout": 0.001465863453815261,
+          "quote_updates": 240,
+          "final_mid_ticks": 9981
+        },
+        {
+          "strategy": "fixed_spread",
+          "seed": 5028,
+          "cash_ticks": 629970,
+          "terminal_inventory": -63,
+          "marked_pnl": 4.74,
+          "filled_quantity": 539,
+          "fill_count": 269,
+          "bid_filled_quantity": 238,
+          "ask_filled_quantity": 301,
+          "rms_inventory": 34.64946895831678,
+          "max_abs_inventory": 80,
+          "mean_inventory_direction_markout": -0.0023562152133580704,
+          "quote_updates": 240,
+          "final_mid_ticks": 9992
+        },
+        {
+          "strategy": "fixed_spread",
+          "seed": 5029,
+          "cash_ticks": 272,
+          "terminal_inventory": 0,
+          "marked_pnl": 2.72,
+          "filled_quantity": 584,
+          "fill_count": 279,
+          "bid_filled_quantity": 292,
+          "ask_filled_quantity": 292,
+          "rms_inventory": 25.51438220285322,
+          "max_abs_inventory": 54,
+          "mean_inventory_direction_markout": -0.00017123287671232877,
+          "quote_updates": 240,
+          "final_mid_ticks": 9988
+        },
+        {
+          "strategy": "fixed_spread",
+          "seed": 5030,
+          "cash_ticks": -89663,
+          "terminal_inventory": 9,
+          "marked_pnl": 2.92,
+          "filled_quantity": 581,
+          "fill_count": 297,
+          "bid_filled_quantity": 295,
+          "ask_filled_quantity": 286,
+          "rms_inventory": 13.683131722034844,
+          "max_abs_inventory": 33,
+          "mean_inventory_direction_markout": -0.001376936316695353,
+          "quote_updates": 240,
+          "final_mid_ticks": 9995
+        },
+        {
+          "strategy": "fixed_spread",
+          "seed": 5031,
+          "cash_ticks": -509601,
+          "terminal_inventory": 51,
+          "marked_pnl": 4.5,
+          "filled_quantity": 513,
+          "fill_count": 267,
+          "bid_filled_quantity": 282,
+          "ask_filled_quantity": 231,
+          "rms_inventory": 23.99143890678063,
+          "max_abs_inventory": 59,
+          "mean_inventory_direction_markout": -0.002553606237816764,
+          "quote_updates": 240,
+          "final_mid_ticks": 10001
+        },
+        {
+          "strategy": "fixed_spread",
+          "seed": 5032,
+          "cash_ticks": -490082,
+          "terminal_inventory": 49,
+          "marked_pnl": 3.1,
+          "filled_quantity": 501,
+          "fill_count": 262,
+          "bid_filled_quantity": 275,
+          "ask_filled_quantity": 226,
+          "rms_inventory": 15.395956677015999,
+          "max_abs_inventory": 50,
+          "mean_inventory_direction_markout": -0.0003792415169660679,
+          "quote_updates": 240,
+          "final_mid_ticks": 10008
+        },
+        {
+          "strategy": "fixed_spread",
+          "seed": 5033,
+          "cash_ticks": 1538622,
+          "terminal_inventory": -154,
+          "marked_pnl": 17.02,
+          "filled_quantity": 518,
+          "fill_count": 252,
+          "bid_filled_quantity": 182,
+          "ask_filled_quantity": 336,
+          "rms_inventory": 71.41672310121443,
+          "max_abs_inventory": 154,
+          "mean_inventory_direction_markout": 0.0016795366795366795,
+          "quote_updates": 240,
+          "final_mid_ticks": 9980
+        },
+        {
+          "strategy": "fixed_spread",
+          "seed": 5034,
+          "cash_ticks": 190207,
+          "terminal_inventory": -19,
+          "marked_pnl": 3.21,
+          "filled_quantity": 485,
+          "fill_count": 263,
+          "bid_filled_quantity": 233,
+          "ask_filled_quantity": 252,
+          "rms_inventory": 31.09809769407012,
+          "max_abs_inventory": 63,
+          "mean_inventory_direction_markout": -0.0010309278350515464,
+          "quote_updates": 240,
+          "final_mid_ticks": 9994
+        },
+        {
+          "strategy": "fixed_spread",
+          "seed": 5035,
+          "cash_ticks": 570245,
+          "terminal_inventory": -57,
+          "marked_pnl": 3.59,
+          "filled_quantity": 537,
+          "fill_count": 262,
+          "bid_filled_quantity": 240,
+          "ask_filled_quantity": 297,
+          "rms_inventory": 27.805864906240696,
+          "max_abs_inventory": 63,
+          "mean_inventory_direction_markout": -0.0008752327746741155,
+          "quote_updates": 240,
+          "final_mid_ticks": 9998
+        },
+        {
+          "strategy": "fixed_spread",
+          "seed": 5036,
+          "cash_ticks": -339539,
+          "terminal_inventory": 34,
+          "marked_pnl": 2.91,
+          "filled_quantity": 610,
+          "fill_count": 312,
+          "bid_filled_quantity": 322,
+          "ask_filled_quantity": 288,
+          "rms_inventory": 26.15978193966213,
+          "max_abs_inventory": 57,
+          "mean_inventory_direction_markout": 0.0006393442622950819,
+          "quote_updates": 240,
+          "final_mid_ticks": 9995
+        },
+        {
+          "strategy": "fixed_spread",
+          "seed": 5037,
+          "cash_ticks": 380269,
+          "terminal_inventory": -38,
+          "marked_pnl": 1.55,
+          "filled_quantity": 582,
+          "fill_count": 275,
+          "bid_filled_quantity": 272,
+          "ask_filled_quantity": 310,
+          "rms_inventory": 46.83553420795758,
+          "max_abs_inventory": 83,
+          "mean_inventory_direction_markout": 0.00015463917525773195,
+          "quote_updates": 240,
+          "final_mid_ticks": 10003
+        },
+        {
+          "strategy": "fixed_spread",
+          "seed": 5038,
+          "cash_ticks": 150062,
+          "terminal_inventory": -15,
+          "marked_pnl": -1.03,
+          "filled_quantity": 527,
+          "fill_count": 260,
+          "bid_filled_quantity": 256,
+          "ask_filled_quantity": 271,
+          "rms_inventory": 35.640407926004606,
+          "max_abs_inventory": 92,
+          "mean_inventory_direction_markout": 0.0002846299810246679,
+          "quote_updates": 240,
+          "final_mid_ticks": 10011
+        },
+        {
+          "strategy": "fixed_spread",
+          "seed": 5039,
+          "cash_ticks": -19576,
+          "terminal_inventory": 2,
+          "marked_pnl": 4.34,
+          "filled_quantity": 508,
+          "fill_count": 279,
+          "bid_filled_quantity": 255,
+          "ask_filled_quantity": 253,
+          "rms_inventory": 19.53986780869842,
+          "max_abs_inventory": 37,
+          "mean_inventory_direction_markout": 5.905511811023622e-05,
+          "quote_updates": 240,
+          "final_mid_ticks": 10005
+        },
+        {
+          "strategy": "fixed_spread",
+          "seed": 5040,
+          "cash_ticks": 579750,
+          "terminal_inventory": -58,
+          "marked_pnl": 5.62,
+          "filled_quantity": 666,
+          "fill_count": 340,
+          "bid_filled_quantity": 304,
+          "ask_filled_quantity": 362,
+          "rms_inventory": 25.185839979336603,
+          "max_abs_inventory": 63,
+          "mean_inventory_direction_markout": 0.0012012012012012014,
+          "quote_updates": 240,
+          "final_mid_ticks": 9986
+        },
+        {
+          "strategy": "fixed_spread",
+          "seed": 5041,
+          "cash_ticks": -1671089,
+          "terminal_inventory": 167,
+          "marked_pnl": 25.85,
+          "filled_quantity": 511,
+          "fill_count": 252,
+          "bid_filled_quantity": 339,
+          "ask_filled_quantity": 172,
+          "rms_inventory": 73.77584585500627,
+          "max_abs_inventory": 167,
+          "mean_inventory_direction_markout": 0.0006262230919765167,
+          "quote_updates": 240,
+          "final_mid_ticks": 10022
+        },
+        {
+          "strategy": "fixed_spread",
+          "seed": 5042,
+          "cash_ticks": -1331349,
+          "terminal_inventory": 133,
+          "marked_pnl": 15.77,
+          "filled_quantity": 543,
+          "fill_count": 277,
+          "bid_filled_quantity": 338,
+          "ask_filled_quantity": 205,
+          "rms_inventory": 107.3253708152778,
+          "max_abs_inventory": 155,
+          "mean_inventory_direction_markout": 1.8416206261510128e-05,
+          "quote_updates": 240,
+          "final_mid_ticks": 10022
+        },
+        {
+          "strategy": "fixed_spread",
+          "seed": 5043,
+          "cash_ticks": -209876,
+          "terminal_inventory": 21,
+          "marked_pnl": 2.29,
+          "filled_quantity": 547,
+          "fill_count": 279,
+          "bid_filled_quantity": 284,
+          "ask_filled_quantity": 263,
+          "rms_inventory": 20.229524711390923,
+          "max_abs_inventory": 40,
+          "mean_inventory_direction_markout": -0.0012431444241316272,
+          "quote_updates": 240,
+          "final_mid_ticks": 10005
+        },
+        {
+          "strategy": "fixed_spread",
+          "seed": 5044,
+          "cash_ticks": -1431968,
+          "terminal_inventory": 143,
+          "marked_pnl": 10.35,
+          "filled_quantity": 465,
+          "fill_count": 242,
+          "bid_filled_quantity": 304,
+          "ask_filled_quantity": 161,
+          "rms_inventory": 89.72932009098957,
+          "max_abs_inventory": 179,
+          "mean_inventory_direction_markout": 0.0013978494623655914,
+          "quote_updates": 240,
+          "final_mid_ticks": 10021
+        },
+        {
+          "strategy": "fixed_spread",
+          "seed": 5045,
+          "cash_ticks": -520348,
+          "terminal_inventory": 52,
+          "marked_pnl": 2.7600000000000002,
+          "filled_quantity": 568,
+          "fill_count": 294,
+          "bid_filled_quantity": 310,
+          "ask_filled_quantity": 258,
+          "rms_inventory": 34.778133851154735,
+          "max_abs_inventory": 87,
+          "mean_inventory_direction_markout": -0.0011971830985915493,
+          "quote_updates": 240,
+          "final_mid_ticks": 10012
+        },
+        {
+          "strategy": "fixed_spread",
+          "seed": 5046,
+          "cash_ticks": -149688,
+          "terminal_inventory": 15,
+          "marked_pnl": 3.87,
+          "filled_quantity": 527,
+          "fill_count": 279,
+          "bid_filled_quantity": 271,
+          "ask_filled_quantity": 256,
+          "rms_inventory": 26.606843115902485,
+          "max_abs_inventory": 56,
+          "mean_inventory_direction_markout": 0.0010246679316888046,
+          "quote_updates": 240,
+          "final_mid_ticks": 10005
+        },
+        {
+          "strategy": "fixed_spread",
+          "seed": 5047,
+          "cash_ticks": -439835,
+          "terminal_inventory": 44,
+          "marked_pnl": 0.77,
+          "filled_quantity": 508,
+          "fill_count": 254,
+          "bid_filled_quantity": 276,
+          "ask_filled_quantity": 232,
+          "rms_inventory": 18.356939452193263,
+          "max_abs_inventory": 44,
+          "mean_inventory_direction_markout": -0.0010629921259842521,
+          "quote_updates": 240,
+          "final_mid_ticks": 9998
+        },
+        {
+          "strategy": "fixed_spread",
+          "seed": 5048,
+          "cash_ticks": 1098381,
+          "terminal_inventory": -110,
+          "marked_pnl": 14.61,
+          "filled_quantity": 496,
+          "fill_count": 250,
+          "bid_filled_quantity": 193,
+          "ask_filled_quantity": 303,
+          "rms_inventory": 45.647830938716055,
+          "max_abs_inventory": 110,
+          "mean_inventory_direction_markout": 0.0002217741935483871,
+          "quote_updates": 240,
+          "final_mid_ticks": 9972
+        },
+        {
+          "strategy": "fixed_spread",
+          "seed": 5049,
+          "cash_ticks": -19803,
+          "terminal_inventory": 2,
+          "marked_pnl": 2.11,
+          "filled_quantity": 554,
+          "fill_count": 294,
+          "bid_filled_quantity": 278,
+          "ask_filled_quantity": 276,
+          "rms_inventory": 12.744334290263485,
+          "max_abs_inventory": 30,
+          "mean_inventory_direction_markout": -0.0009386281588447654,
+          "quote_updates": 240,
+          "final_mid_ticks": 10007
+        }
+      ],
+      "linear_inventory_skew": [
+        {
+          "strategy": "linear_inventory_skew",
+          "seed": 5000,
+          "cash_ticks": -119410,
+          "terminal_inventory": 12,
+          "marked_pnl": 5.54,
+          "filled_quantity": 512,
+          "fill_count": 262,
+          "bid_filled_quantity": 262,
+          "ask_filled_quantity": 250,
+          "rms_inventory": 8.819308786889954,
+          "max_abs_inventory": 18,
+          "mean_inventory_direction_markout": -0.000390625,
+          "quote_updates": 240,
+          "final_mid_ticks": 9997
+        },
+        {
+          "strategy": "linear_inventory_skew",
+          "seed": 5001,
+          "cash_ticks": 410425,
+          "terminal_inventory": -41,
+          "marked_pnl": 12.86,
+          "filled_quantity": 489,
+          "fill_count": 261,
+          "bid_filled_quantity": 224,
+          "ask_filled_quantity": 265,
+          "rms_inventory": 20.815868231968206,
+          "max_abs_inventory": 65,
+          "mean_inventory_direction_markout": 0.0007770961145194274,
+          "quote_updates": 240,
+          "final_mid_ticks": 9979
+        },
+        {
+          "strategy": "linear_inventory_skew",
+          "seed": 5002,
+          "cash_ticks": -119152,
+          "terminal_inventory": 12,
+          "marked_pnl": 9.32,
+          "filled_quantity": 524,
+          "fill_count": 270,
+          "bid_filled_quantity": 268,
+          "ask_filled_quantity": 256,
+          "rms_inventory": 14.534469560093601,
+          "max_abs_inventory": 40,
+          "mean_inventory_direction_markout": 0.0011450381679389313,
+          "quote_updates": 240,
+          "final_mid_ticks": 10007
+        },
+        {
+          "strategy": "linear_inventory_skew",
+          "seed": 5003,
+          "cash_ticks": 140683,
+          "terminal_inventory": -14,
+          "marked_pnl": 7.53,
+          "filled_quantity": 454,
+          "fill_count": 236,
+          "bid_filled_quantity": 220,
+          "ask_filled_quantity": 234,
+          "rms_inventory": 13.552802911904218,
+          "max_abs_inventory": 33,
+          "mean_inventory_direction_markout": -4.405286343612335e-05,
+          "quote_updates": 240,
+          "final_mid_ticks": 9995
+        },
+        {
+          "strategy": "linear_inventory_skew",
+          "seed": 5004,
+          "cash_ticks": 250597,
+          "terminal_inventory": -25,
+          "marked_pnl": 6.22,
+          "filled_quantity": 549,
+          "fill_count": 280,
+          "bid_filled_quantity": 262,
+          "ask_filled_quantity": 287,
+          "rms_inventory": 14.233619646569153,
+          "max_abs_inventory": 34,
+          "mean_inventory_direction_markout": 0.00023679417122040073,
+          "quote_updates": 240,
+          "final_mid_ticks": 9999
+        },
+        {
+          "strategy": "linear_inventory_skew",
+          "seed": 5005,
+          "cash_ticks": -349012,
+          "terminal_inventory": 35,
+          "marked_pnl": 11.63,
+          "filled_quantity": 481,
+          "fill_count": 242,
+          "bid_filled_quantity": 258,
+          "ask_filled_quantity": 223,
+          "rms_inventory": 19.78418979540712,
+          "max_abs_inventory": 55,
+          "mean_inventory_direction_markout": 0.0016216216216216218,
+          "quote_updates": 240,
+          "final_mid_ticks": 10005
+        },
+        {
+          "strategy": "linear_inventory_skew",
+          "seed": 5006,
+          "cash_ticks": 40644,
+          "terminal_inventory": -4,
+          "marked_pnl": 6.4,
+          "filled_quantity": 464,
+          "fill_count": 239,
+          "bid_filled_quantity": 230,
+          "ask_filled_quantity": 234,
+          "rms_inventory": 16.775290398914244,
+          "max_abs_inventory": 53,
+          "mean_inventory_direction_markout": -0.00010775862068965518,
+          "quote_updates": 240,
+          "final_mid_ticks": 10001
+        },
+        {
+          "strategy": "linear_inventory_skew",
+          "seed": 5007,
+          "cash_ticks": 80200,
+          "terminal_inventory": -8,
+          "marked_pnl": 2.56,
+          "filled_quantity": 500,
+          "fill_count": 245,
+          "bid_filled_quantity": 246,
+          "ask_filled_quantity": 254,
+          "rms_inventory": 7.639047190922093,
+          "max_abs_inventory": 21,
+          "mean_inventory_direction_markout": -0.00146,
+          "quote_updates": 240,
+          "final_mid_ticks": 9993
+        },
+        {
+          "strategy": "linear_inventory_skew",
+          "seed": 5008,
+          "cash_ticks": 20241,
+          "terminal_inventory": -2,
+          "marked_pnl": 2.43,
+          "filled_quantity": 454,
+          "fill_count": 238,
+          "bid_filled_quantity": 226,
+          "ask_filled_quantity": 228,
+          "rms_inventory": 7.971435198947466,
+          "max_abs_inventory": 22,
+          "mean_inventory_direction_markout": -0.00046255506607929516,
+          "quote_updates": 240,
+          "final_mid_ticks": 9999
+        },
+        {
+          "strategy": "linear_inventory_skew",
+          "seed": 5009,
+          "cash_ticks": -39359,
+          "terminal_inventory": 4,
+          "marked_pnl": 6.61,
+          "filled_quantity": 516,
+          "fill_count": 261,
+          "bid_filled_quantity": 260,
+          "ask_filled_quantity": 256,
+          "rms_inventory": 13.215368489499852,
+          "max_abs_inventory": 31,
+          "mean_inventory_direction_markout": -0.0017635658914728683,
+          "quote_updates": 240,
+          "final_mid_ticks": 10005
+        },
+        {
+          "strategy": "linear_inventory_skew",
+          "seed": 5010,
+          "cash_ticks": 120711,
+          "terminal_inventory": -12,
+          "marked_pnl": 6.03,
+          "filled_quantity": 528,
+          "fill_count": 265,
+          "bid_filled_quantity": 258,
+          "ask_filled_quantity": 270,
+          "rms_inventory": 12.454231098881865,
+          "max_abs_inventory": 31,
+          "mean_inventory_direction_markout": 5.681818181818182e-05,
+          "quote_updates": 240,
+          "final_mid_ticks": 10009
+        },
+        {
+          "strategy": "linear_inventory_skew",
+          "seed": 5011,
+          "cash_ticks": -219696,
+          "terminal_inventory": 22,
+          "marked_pnl": 4.58,
+          "filled_quantity": 510,
+          "fill_count": 264,
+          "bid_filled_quantity": 266,
+          "ask_filled_quantity": 244,
+          "rms_inventory": 11.38857304626232,
+          "max_abs_inventory": 31,
+          "mean_inventory_direction_markout": 0.001627450980392157,
+          "quote_updates": 240,
+          "final_mid_ticks": 10007
+        },
+        {
+          "strategy": "linear_inventory_skew",
+          "seed": 5012,
+          "cash_ticks": 100553,
+          "terminal_inventory": -10,
+          "marked_pnl": 7.33,
+          "filled_quantity": 520,
+          "fill_count": 250,
+          "bid_filled_quantity": 255,
+          "ask_filled_quantity": 265,
+          "rms_inventory": 14.017187423861646,
+          "max_abs_inventory": 34,
+          "mean_inventory_direction_markout": 0.0005192307692307692,
+          "quote_updates": 240,
+          "final_mid_ticks": 9982
+        },
+        {
+          "strategy": "linear_inventory_skew",
+          "seed": 5013,
+          "cash_ticks": -99103,
+          "terminal_inventory": 10,
+          "marked_pnl": 8.27,
+          "filled_quantity": 488,
+          "fill_count": 243,
+          "bid_filled_quantity": 249,
+          "ask_filled_quantity": 239,
+          "rms_inventory": 13.47210766140744,
+          "max_abs_inventory": 37,
+          "mean_inventory_direction_markout": -0.0021311475409836068,
+          "quote_updates": 240,
+          "final_mid_ticks": 9993
+        },
+        {
+          "strategy": "linear_inventory_skew",
+          "seed": 5014,
+          "cash_ticks": 110658,
+          "terminal_inventory": -11,
+          "marked_pnl": 6.03,
+          "filled_quantity": 505,
+          "fill_count": 252,
+          "bid_filled_quantity": 247,
+          "ask_filled_quantity": 258,
+          "rms_inventory": 11.158770615014435,
+          "max_abs_inventory": 24,
+          "mean_inventory_direction_markout": -0.0024752475247524753,
+          "quote_updates": 240,
+          "final_mid_ticks": 10005
+        },
+        {
+          "strategy": "linear_inventory_skew",
+          "seed": 5015,
+          "cash_ticks": -329666,
+          "terminal_inventory": 33,
+          "marked_pnl": 9.28,
+          "filled_quantity": 561,
+          "fill_count": 290,
+          "bid_filled_quantity": 297,
+          "ask_filled_quantity": 264,
+          "rms_inventory": 15.707875359945376,
+          "max_abs_inventory": 39,
+          "mean_inventory_direction_markout": -0.00028520499108734403,
+          "quote_updates": 240,
+          "final_mid_ticks": 10018
+        },
+        {
+          "strategy": "linear_inventory_skew",
+          "seed": 5016,
+          "cash_ticks": -99690,
+          "terminal_inventory": 10,
+          "marked_pnl": 3.6,
+          "filled_quantity": 488,
+          "fill_count": 243,
+          "bid_filled_quantity": 249,
+          "ask_filled_quantity": 239,
+          "rms_inventory": 8.424988318079508,
+          "max_abs_inventory": 24,
+          "mean_inventory_direction_markout": -0.00125,
+          "quote_updates": 240,
+          "final_mid_ticks": 10005
+        },
+        {
+          "strategy": "linear_inventory_skew",
+          "seed": 5017,
+          "cash_ticks": -439739,
+          "terminal_inventory": 44,
+          "marked_pnl": 5.25,
+          "filled_quantity": 356,
+          "fill_count": 166,
+          "bid_filled_quantity": 200,
+          "ask_filled_quantity": 156,
+          "rms_inventory": 15.624335439330821,
+          "max_abs_inventory": 49,
+          "mean_inventory_direction_markout": -0.0015730337078651688,
+          "quote_updates": 240,
+          "final_mid_ticks": 10006
+        },
+        {
+          "strategy": "linear_inventory_skew",
+          "seed": 5018,
+          "cash_ticks": 150367,
+          "terminal_inventory": -15,
+          "marked_pnl": 3.67,
+          "filled_quantity": 373,
+          "fill_count": 187,
+          "bid_filled_quantity": 179,
+          "ask_filled_quantity": 194,
+          "rms_inventory": 9.197391687408237,
+          "max_abs_inventory": 20,
+          "mean_inventory_direction_markout": 0.00010723860589812333,
+          "quote_updates": 240,
+          "final_mid_ticks": 10000
+        },
+        {
+          "strategy": "linear_inventory_skew",
+          "seed": 5019,
+          "cash_ticks": -239422,
+          "terminal_inventory": 24,
+          "marked_pnl": 7.94,
+          "filled_quantity": 528,
+          "fill_count": 258,
+          "bid_filled_quantity": 276,
+          "ask_filled_quantity": 252,
+          "rms_inventory": 17.026997180545045,
+          "max_abs_inventory": 52,
+          "mean_inventory_direction_markout": -0.0005303030303030304,
+          "quote_updates": 240,
+          "final_mid_ticks": 10009
+        },
+        {
+          "strategy": "linear_inventory_skew",
+          "seed": 5020,
+          "cash_ticks": 10676,
+          "terminal_inventory": -1,
+          "marked_pnl": 6.71,
+          "filled_quantity": 511,
+          "fill_count": 256,
+          "bid_filled_quantity": 255,
+          "ask_filled_quantity": 256,
+          "rms_inventory": 17.583015843938743,
+          "max_abs_inventory": 43,
+          "mean_inventory_direction_markout": -0.0001761252446183953,
+          "quote_updates": 240,
+          "final_mid_ticks": 10005
+        },
+        {
+          "strategy": "linear_inventory_skew",
+          "seed": 5021,
+          "cash_ticks": -79447,
+          "terminal_inventory": 8,
+          "marked_pnl": 6.01,
+          "filled_quantity": 492,
+          "fill_count": 233,
+          "bid_filled_quantity": 250,
+          "ask_filled_quantity": 242,
+          "rms_inventory": 11.80882554325063,
+          "max_abs_inventory": 33,
+          "mean_inventory_direction_markout": 0.0008739837398373983,
+          "quote_updates": 240,
+          "final_mid_ticks": 10006
+        },
+        {
+          "strategy": "linear_inventory_skew",
+          "seed": 5022,
+          "cash_ticks": 10349,
+          "terminal_inventory": -1,
+          "marked_pnl": 3.5700000000000003,
+          "filled_quantity": 493,
+          "fill_count": 253,
+          "bid_filled_quantity": 246,
+          "ask_filled_quantity": 247,
+          "rms_inventory": 8.867175186465449,
+          "max_abs_inventory": 26,
+          "mean_inventory_direction_markout": 0.001845841784989858,
+          "quote_updates": 240,
+          "final_mid_ticks": 9992
+        },
+        {
+          "strategy": "linear_inventory_skew",
+          "seed": 5023,
+          "cash_ticks": 150814,
+          "terminal_inventory": -15,
+          "marked_pnl": 8.290000000000001,
+          "filled_quantity": 467,
+          "fill_count": 224,
+          "bid_filled_quantity": 226,
+          "ask_filled_quantity": 241,
+          "rms_inventory": 15.704613136461008,
+          "max_abs_inventory": 32,
+          "mean_inventory_direction_markout": 0.0017558886509635976,
+          "quote_updates": 240,
+          "final_mid_ticks": 9999
+        },
+        {
+          "strategy": "linear_inventory_skew",
+          "seed": 5024,
+          "cash_ticks": 110214,
+          "terminal_inventory": -11,
+          "marked_pnl": 4.34,
+          "filled_quantity": 527,
+          "fill_count": 259,
+          "bid_filled_quantity": 258,
+          "ask_filled_quantity": 269,
+          "rms_inventory": 9.586580754377609,
+          "max_abs_inventory": 23,
+          "mean_inventory_direction_markout": -0.001157495256166983,
+          "quote_updates": 240,
+          "final_mid_ticks": 9980
+        },
+        {
+          "strategy": "linear_inventory_skew",
+          "seed": 5025,
+          "cash_ticks": 100337,
+          "terminal_inventory": -10,
+          "marked_pnl": 4.57,
+          "filled_quantity": 474,
+          "fill_count": 220,
+          "bid_filled_quantity": 232,
+          "ask_filled_quantity": 242,
+          "rms_inventory": 6.756422610841198,
+          "max_abs_inventory": 14,
+          "mean_inventory_direction_markout": -0.000569620253164557,
+          "quote_updates": 240,
+          "final_mid_ticks": 9988
+        },
+        {
+          "strategy": "linear_inventory_skew",
+          "seed": 5026,
+          "cash_ticks": -99718,
+          "terminal_inventory": 10,
+          "marked_pnl": 3.02,
+          "filled_quantity": 470,
+          "fill_count": 238,
+          "bid_filled_quantity": 240,
+          "ask_filled_quantity": 230,
+          "rms_inventory": 12.170930229224565,
+          "max_abs_inventory": 33,
+          "mean_inventory_direction_markout": -0.0009361702127659575,
+          "quote_updates": 240,
+          "final_mid_ticks": 10002
+        },
+        {
+          "strategy": "linear_inventory_skew",
+          "seed": 5027,
+          "cash_ticks": -159049,
+          "terminal_inventory": 16,
+          "marked_pnl": 6.47,
+          "filled_quantity": 480,
+          "fill_count": 244,
+          "bid_filled_quantity": 248,
+          "ask_filled_quantity": 232,
+          "rms_inventory": 18.38900402575134,
+          "max_abs_inventory": 36,
+          "mean_inventory_direction_markout": 0.000875,
+          "quote_updates": 240,
+          "final_mid_ticks": 9981
+        },
+        {
+          "strategy": "linear_inventory_skew",
+          "seed": 5028,
+          "cash_ticks": 507,
+          "terminal_inventory": 0,
+          "marked_pnl": 5.07,
+          "filled_quantity": 508,
+          "fill_count": 254,
+          "bid_filled_quantity": 254,
+          "ask_filled_quantity": 254,
+          "rms_inventory": 14.716982787401058,
+          "max_abs_inventory": 50,
+          "mean_inventory_direction_markout": -0.0012007874015748032,
+          "quote_updates": 240,
+          "final_mid_ticks": 9992
+        },
+        {
+          "strategy": "linear_inventory_skew",
+          "seed": 5029,
+          "cash_ticks": -199253,
+          "terminal_inventory": 20,
+          "marked_pnl": 5.07,
+          "filled_quantity": 514,
+          "fill_count": 244,
+          "bid_filled_quantity": 267,
+          "ask_filled_quantity": 247,
+          "rms_inventory": 10.498336877323641,
+          "max_abs_inventory": 26,
+          "mean_inventory_direction_markout": -0.0007392996108949416,
+          "quote_updates": 240,
+          "final_mid_ticks": 9988
+        },
+        {
+          "strategy": "linear_inventory_skew",
+          "seed": 5030,
+          "cash_ticks": 409,
+          "terminal_inventory": 0,
+          "marked_pnl": 4.09,
+          "filled_quantity": 546,
+          "fill_count": 278,
+          "bid_filled_quantity": 273,
+          "ask_filled_quantity": 273,
+          "rms_inventory": 8.565887289612302,
+          "max_abs_inventory": 19,
+          "mean_inventory_direction_markout": -0.001117216117216117,
+          "quote_updates": 240,
+          "final_mid_ticks": 9995
+        },
+        {
+          "strategy": "linear_inventory_skew",
+          "seed": 5031,
+          "cash_ticks": -59655,
+          "terminal_inventory": 6,
+          "marked_pnl": 3.5100000000000002,
+          "filled_quantity": 468,
+          "fill_count": 240,
+          "bid_filled_quantity": 237,
+          "ask_filled_quantity": 231,
+          "rms_inventory": 7.588292334127249,
+          "max_abs_inventory": 16,
+          "mean_inventory_direction_markout": -0.0019230769230769232,
+          "quote_updates": 240,
+          "final_mid_ticks": 10001
+        },
+        {
+          "strategy": "linear_inventory_skew",
+          "seed": 5032,
+          "cash_ticks": -79682,
+          "terminal_inventory": 8,
+          "marked_pnl": 3.8200000000000003,
+          "filled_quantity": 482,
+          "fill_count": 251,
+          "bid_filled_quantity": 245,
+          "ask_filled_quantity": 237,
+          "rms_inventory": 8.41980551121519,
+          "max_abs_inventory": 27,
+          "mean_inventory_direction_markout": 0.00033195020746887966,
+          "quote_updates": 240,
+          "final_mid_ticks": 10008
+        },
+        {
+          "strategy": "linear_inventory_skew",
+          "seed": 5033,
+          "cash_ticks": 310056,
+          "terminal_inventory": -31,
+          "marked_pnl": 6.76,
+          "filled_quantity": 485,
+          "fill_count": 231,
+          "bid_filled_quantity": 227,
+          "ask_filled_quantity": 258,
+          "rms_inventory": 16.422140145171703,
+          "max_abs_inventory": 37,
+          "mean_inventory_direction_markout": 0.00039175257731958763,
+          "quote_updates": 240,
+          "final_mid_ticks": 9980
+        },
+        {
+          "strategy": "linear_inventory_skew",
+          "seed": 5034,
+          "cash_ticks": -49681,
+          "terminal_inventory": 5,
+          "marked_pnl": 2.89,
+          "filled_quantity": 455,
+          "fill_count": 236,
+          "bid_filled_quantity": 230,
+          "ask_filled_quantity": 225,
+          "rms_inventory": 7.098925380252786,
+          "max_abs_inventory": 15,
+          "mean_inventory_direction_markout": -0.0006593406593406593,
+          "quote_updates": 240,
+          "final_mid_ticks": 9994
+        },
+        {
+          "strategy": "linear_inventory_skew",
+          "seed": 5035,
+          "cash_ticks": 140493,
+          "terminal_inventory": -14,
+          "marked_pnl": 5.21,
+          "filled_quantity": 520,
+          "fill_count": 257,
+          "bid_filled_quantity": 253,
+          "ask_filled_quantity": 267,
+          "rms_inventory": 15.292768288897594,
+          "max_abs_inventory": 34,
+          "mean_inventory_direction_markout": 0.0003653846153846154,
+          "quote_updates": 240,
+          "final_mid_ticks": 9998
+        },
+        {
+          "strategy": "linear_inventory_skew",
+          "seed": 5036,
+          "cash_ticks": 50498,
+          "terminal_inventory": -5,
+          "marked_pnl": 5.23,
+          "filled_quantity": 553,
+          "fill_count": 289,
+          "bid_filled_quantity": 274,
+          "ask_filled_quantity": 279,
+          "rms_inventory": 9.65755584777169,
+          "max_abs_inventory": 29,
+          "mean_inventory_direction_markout": 0.00019891500904159132,
+          "quote_updates": 240,
+          "final_mid_ticks": 9995
+        },
+        {
+          "strategy": "linear_inventory_skew",
+          "seed": 5037,
+          "cash_ticks": -9222,
+          "terminal_inventory": 1,
+          "marked_pnl": 7.8100000000000005,
+          "filled_quantity": 507,
+          "fill_count": 241,
+          "bid_filled_quantity": 254,
+          "ask_filled_quantity": 253,
+          "rms_inventory": 20.59003252425021,
+          "max_abs_inventory": 53,
+          "mean_inventory_direction_markout": 7.889546351084813e-05,
+          "quote_updates": 240,
+          "final_mid_ticks": 10003
+        },
+        {
+          "strategy": "linear_inventory_skew",
+          "seed": 5038,
+          "cash_ticks": -129436,
+          "terminal_inventory": 13,
+          "marked_pnl": 7.07,
+          "filled_quantity": 481,
+          "fill_count": 242,
+          "bid_filled_quantity": 247,
+          "ask_filled_quantity": 234,
+          "rms_inventory": 11.582526386021307,
+          "max_abs_inventory": 28,
+          "mean_inventory_direction_markout": -4.158004158004158e-05,
+          "quote_updates": 240,
+          "final_mid_ticks": 10011
+        },
+        {
+          "strategy": "linear_inventory_skew",
+          "seed": 5039,
+          "cash_ticks": 60391,
+          "terminal_inventory": -6,
+          "marked_pnl": 3.61,
+          "filled_quantity": 480,
+          "fill_count": 257,
+          "bid_filled_quantity": 237,
+          "ask_filled_quantity": 243,
+          "rms_inventory": 7.467179649523263,
+          "max_abs_inventory": 21,
+          "mean_inventory_direction_markout": 0.000625,
+          "quote_updates": 240,
+          "final_mid_ticks": 10005
+        },
+        {
+          "strategy": "linear_inventory_skew",
+          "seed": 5040,
+          "cash_ticks": 60593,
+          "terminal_inventory": -6,
+          "marked_pnl": 6.7700000000000005,
+          "filled_quantity": 626,
+          "fill_count": 312,
+          "bid_filled_quantity": 310,
+          "ask_filled_quantity": 316,
+          "rms_inventory": 9.979808329238123,
+          "max_abs_inventory": 25,
+          "mean_inventory_direction_markout": 0.0014696485623003196,
+          "quote_updates": 240,
+          "final_mid_ticks": 9986
+        },
+        {
+          "strategy": "linear_inventory_skew",
+          "seed": 5041,
+          "cash_ticks": -560236,
+          "terminal_inventory": 56,
+          "marked_pnl": 9.96,
+          "filled_quantity": 482,
+          "fill_count": 236,
+          "bid_filled_quantity": 269,
+          "ask_filled_quantity": 213,
+          "rms_inventory": 16.190074994378996,
+          "max_abs_inventory": 58,
+          "mean_inventory_direction_markout": 0.001037344398340249,
+          "quote_updates": 240,
+          "final_mid_ticks": 10022
+        },
+        {
+          "strategy": "linear_inventory_skew",
+          "seed": 5042,
+          "cash_ticks": 130897,
+          "terminal_inventory": -13,
+          "marked_pnl": 6.11,
+          "filled_quantity": 485,
+          "fill_count": 249,
+          "bid_filled_quantity": 236,
+          "ask_filled_quantity": 249,
+          "rms_inventory": 10.251582800708242,
+          "max_abs_inventory": 22,
+          "mean_inventory_direction_markout": -0.0005567010309278351,
+          "quote_updates": 240,
+          "final_mid_ticks": 10022
+        },
+        {
+          "strategy": "linear_inventory_skew",
+          "seed": 5043,
+          "cash_ticks": 30372,
+          "terminal_inventory": -3,
+          "marked_pnl": 3.5700000000000003,
+          "filled_quantity": 513,
+          "fill_count": 262,
+          "bid_filled_quantity": 255,
+          "ask_filled_quantity": 258,
+          "rms_inventory": 9.825321153115565,
+          "max_abs_inventory": 30,
+          "mean_inventory_direction_markout": -0.0005653021442495127,
+          "quote_updates": 240,
+          "final_mid_ticks": 10005
+        },
+        {
+          "strategy": "linear_inventory_skew",
+          "seed": 5044,
+          "cash_ticks": 10880,
+          "terminal_inventory": -1,
+          "marked_pnl": 8.59,
+          "filled_quantity": 413,
+          "fill_count": 198,
+          "bid_filled_quantity": 206,
+          "ask_filled_quantity": 207,
+          "rms_inventory": 18.746883211427054,
+          "max_abs_inventory": 53,
+          "mean_inventory_direction_markout": -0.0008716707021791767,
+          "quote_updates": 240,
+          "final_mid_ticks": 10021
+        },
+        {
+          "strategy": "linear_inventory_skew",
+          "seed": 5045,
+          "cash_ticks": 80462,
+          "terminal_inventory": -8,
+          "marked_pnl": 3.66,
+          "filled_quantity": 520,
+          "fill_count": 265,
+          "bid_filled_quantity": 256,
+          "ask_filled_quantity": 264,
+          "rms_inventory": 11.083081872330808,
+          "max_abs_inventory": 36,
+          "mean_inventory_direction_markout": -0.0008461538461538462,
+          "quote_updates": 240,
+          "final_mid_ticks": 10012
+        },
+        {
+          "strategy": "linear_inventory_skew",
+          "seed": 5046,
+          "cash_ticks": 120541,
+          "terminal_inventory": -12,
+          "marked_pnl": 4.8100000000000005,
+          "filled_quantity": 484,
+          "fill_count": 256,
+          "bid_filled_quantity": 236,
+          "ask_filled_quantity": 248,
+          "rms_inventory": 7.680414012539026,
+          "max_abs_inventory": 21,
+          "mean_inventory_direction_markout": 0.0009297520661157025,
+          "quote_updates": 240,
+          "final_mid_ticks": 10005
+        },
+        {
+          "strategy": "linear_inventory_skew",
+          "seed": 5047,
+          "cash_ticks": -309562,
+          "terminal_inventory": 31,
+          "marked_pnl": 3.7600000000000002,
+          "filled_quantity": 457,
+          "fill_count": 227,
+          "bid_filled_quantity": 244,
+          "ask_filled_quantity": 213,
+          "rms_inventory": 13.845176673351988,
+          "max_abs_inventory": 34,
+          "mean_inventory_direction_markout": -2.188183807439825e-05,
+          "quote_updates": 240,
+          "final_mid_ticks": 9998
+        },
+        {
+          "strategy": "linear_inventory_skew",
+          "seed": 5048,
+          "cash_ticks": 220171,
+          "terminal_inventory": -22,
+          "marked_pnl": 7.87,
+          "filled_quantity": 466,
+          "fill_count": 235,
+          "bid_filled_quantity": 222,
+          "ask_filled_quantity": 244,
+          "rms_inventory": 18.001017095166475,
+          "max_abs_inventory": 46,
+          "mean_inventory_direction_markout": -0.0007510729613733906,
+          "quote_updates": 240,
+          "final_mid_ticks": 9972
+        },
+        {
+          "strategy": "linear_inventory_skew",
+          "seed": 5049,
+          "cash_ticks": -119568,
+          "terminal_inventory": 12,
+          "marked_pnl": 5.16,
+          "filled_quantity": 520,
+          "fill_count": 269,
+          "bid_filled_quantity": 266,
+          "ask_filled_quantity": 254,
+          "rms_inventory": 9.576162220458198,
+          "max_abs_inventory": 22,
+          "mean_inventory_direction_markout": -0.0009423076923076923,
+          "quote_updates": 240,
+          "final_mid_ticks": 10007
+        }
+      ]
+    },
+    "representative_inventory_paths": {
+      "avellaneda_stoikov": [
+        [
+          0.0,
+          0
+        ],
+        [
+          0.07311365397464507,
+          2
+        ],
+        [
+          0.11707406006465851,
+          1
+        ],
+        [
+          0.1279909121429677,
+          2
+        ],
+        [
+          0.8805461019001373,
+          5
+        ],
+        [
+          0.9370964494724325,
+          3
+        ],
+        [
+          1.138303296439084,
+          6
+        ],
+        [
+          1.3270180119602466,
+          3
+        ],
+        [
+          1.727908770536916,
+          6
+        ],
+        [
+          2.1210366308103574,
+          3
+        ],
+        [
+          2.207637883876563,
+          4
+        ],
+        [
+          2.3027877843509104,
+          6
+        ],
+        [
+          2.5556507314946293,
+          9
+        ],
+        [
+          2.836575090373874,
+          7
+        ],
+        [
+          2.8862666121437868,
+          6
+        ],
+        [
+          3.1808496223313014,
+          3
+        ],
+        [
+          3.5484834427311944,
+          5
+        ],
+        [
+          3.7446825768666954,
+          6
+        ],
+        [
+          3.774086786497437,
+          5
+        ],
+        [
+          3.9471397546195774,
+          3
+        ],
+        [
+          4.111583410503242,
+          2
+        ],
+        [
+          4.127241020563407,
+          0
+        ],
+        [
+          4.478311547604613,
+          2
+        ],
+        [
+          4.523653103125506,
+          -1
+        ],
+        [
+          5.0756848179281215,
+          2
+        ],
+        [
+          5.513737011260585,
+          0
+        ],
+        [
+          5.75996423573282,
+          -1
+        ],
+        [
+          6.057224043916335,
+          -3
+        ],
+        [
+          6.155406858679359,
+          -1
+        ],
+        [
+          6.25461806307102,
+          -2
+        ],
+        [
+          6.459157808772838,
+          -1
+        ],
+        [
+          6.564496475124807,
+          1
+        ],
+        [
+          6.6591551846233035,
+          2
+        ],
+        [
+          7.390505241189424,
+          5
+        ],
+        [
+          7.6140627379733115,
+          6
+        ],
+        [
+          7.979744999670072,
+          8
+        ],
+        [
+          8.256406366303285,
+          5
+        ],
+        [
+          8.553774921090522,
+          2
+        ],
+        [
+          8.598515968765966,
+          5
+        ],
+        [
+          9.023656702944738,
+          2
+        ],
+        [
+          9.114380098286613,
+          3
+        ],
+        [
+          9.677572662998694,
+          6
+        ],
+        [
+          9.78097927671045,
+          4
+        ],
+        [
+          9.887352451285244,
+          3
+        ],
+        [
+          10.338143229152918,
+          5
+        ],
+        [
+          10.396780090361258,
+          6
+        ],
+        [
+          10.629800698271117,
+          3
+        ],
+        [
+          11.120566307939521,
+          6
+        ],
+        [
+          11.57543266052745,
+          3
+        ],
+        [
+          11.583959170405583,
+          6
+        ],
+        [
+          12.156202930413226,
+          7
+        ],
+        [
+          12.178643102209064,
+          9
+        ],
+        [
+          12.344879418583199,
+          8
+        ],
+        [
+          12.487513469873052,
+          6
+        ],
+        [
+          12.694183581012616,
+          7
+        ],
+        [
+          12.788533853009422,
+          8
+        ],
+        [
+          12.79814640601834,
+          9
+        ],
+        [
+          12.800438683798868,
+          7
+        ],
+        [
+          12.94584290410491,
+          6
+        ],
+        [
+          13.12389730937202,
+          9
+        ],
+        [
+          13.406579495324053,
+          7
+        ],
+        [
+          13.575385560676406,
+          5
+        ],
+        [
+          13.745137735841226,
+          4
+        ],
+        [
+          14.086132735789949,
+          1
+        ],
+        [
+          15.597785605365459,
+          3
+        ],
+        [
+          15.805419609359875,
+          4
+        ],
+        [
+          16.073742839244332,
+          3
+        ],
+        [
+          16.183956577566445,
+          1
+        ],
+        [
+          16.479372228159257,
+          2
+        ],
+        [
+          16.57888084650091,
+          5
+        ],
+        [
+          17.010480904762552,
+          6
+        ],
+        [
+          17.040505363774567,
+          3
+        ],
+        [
+          17.514289070671246,
+          2
+        ],
+        [
+          17.650733988736356,
+          0
+        ],
+        [
+          18.30718838317786,
+          1
+        ],
+        [
+          18.347357703042363,
+          3
+        ],
+        [
+          18.441403137814294,
+          1
+        ],
+        [
+          18.516024282714483,
+          4
+        ],
+        [
+          18.56516161711193,
+          1
+        ],
+        [
+          19.258466738516045,
+          -1
+        ],
+        [
+          19.369280792716516,
+          -2
+        ],
+        [
+          19.578016293157013,
+          1
+        ],
+        [
+          20.154062408742057,
+          2
+        ],
+        [
+          20.173143329115398,
+          4
+        ],
+        [
+          21.038244257709827,
+          1
+        ],
+        [
+          21.65561917055691,
+          -1
+        ],
+        [
+          22.53894451995651,
+          -4
+        ],
+        [
+          23.46063485759568,
+          -6
+        ],
+        [
+          23.463279656604875,
+          -7
+        ],
+        [
+          23.537435131904846,
+          -4
+        ],
+        [
+          24.0684505683166,
+          -1
+        ],
+        [
+          24.47404299315068,
+          -3
+        ],
+        [
+          24.603174599017553,
+          -2
+        ],
+        [
+          24.68538198598139,
+          -5
+        ],
+        [
+          24.688522581577228,
+          -3
+        ],
+        [
+          25.263309697879187,
+          -4
+        ],
+        [
+          25.46410710634499,
+          -5
+        ],
+        [
+          25.580584480294284,
+          -4
+        ],
+        [
+          26.261966925033363,
+          -1
+        ],
+        [
+          26.926141271499397,
+          -4
+        ],
+        [
+          27.089774986703787,
+          -6
+        ],
+        [
+          27.358409845856887,
+          -3
+        ],
+        [
+          27.623717972430548,
+          -4
+        ],
+        [
+          27.832449567214862,
+          -5
+        ],
+        [
+          27.989150094581582,
+          -2
+        ],
+        [
+          28.83583257894063,
+          0
+        ],
+        [
+          28.970384390960522,
+          1
+        ],
+        [
+          29.250886579473825,
+          3
+        ],
+        [
+          29.260293549059497,
+          4
+        ],
+        [
+          30.107509770683556,
+          1
+        ],
+        [
+          30.68035019008385,
+          4
+        ],
+        [
+          31.074386353919742,
+          7
+        ],
+        [
+          31.445203184998924,
+          4
+        ],
+        [
+          32.39721550971638,
+          1
+        ],
+        [
+          33.08521699599135,
+          -2
+        ],
+        [
+          33.542038815611285,
+          -5
+        ],
+        [
+          34.18680979816898,
+          -6
+        ],
+        [
+          36.97399167325421,
+          -4
+        ],
+        [
+          37.198172584063215,
+          -7
+        ],
+        [
+          37.50571622468724,
+          -10
+        ],
+        [
+          37.774354578468596,
+          -8
+        ],
+        [
+          37.91234005506911,
+          -7
+        ],
+        [
+          39.83561702219809,
+          -9
+        ],
+        [
+          39.84083404699001,
+          -10
+        ],
+        [
+          40.20628701878134,
+          -7
+        ],
+        [
+          41.07325215842164,
+          -4
+        ],
+        [
+          41.64083004471844,
+          -5
+        ],
+        [
+          42.11458342185938,
+          -8
+        ],
+        [
+          43.79345991761665,
+          -5
+        ],
+        [
+          45.05078318580373,
+          -6
+        ],
+        [
+          45.26856958118702,
+          -8
+        ],
+        [
+          45.68844452352924,
+          -7
+        ],
+        [
+          46.08675666363293,
+          -4
+        ],
+        [
+          48.71969181445002,
+          -3
+        ],
+        [
+          48.94580513980954,
+          -2
+        ],
+        [
+          49.040310330057586,
+          -5
+        ],
+        [
+          50.63371929618539,
+          -6
+        ],
+        [
+          50.87365058132194,
+          -8
+        ],
+        [
+          50.915311673553234,
+          -7
+        ],
+        [
+          50.94330453670776,
+          -5
+        ],
+        [
+          51.0755052850009,
+          -4
+        ],
+        [
+          51.086064064427745,
+          -2
+        ],
+        [
+          51.108243812276626,
+          -3
+        ],
+        [
+          51.150450878720996,
+          -5
+        ],
+        [
+          51.506991934100284,
+          -7
+        ],
+        [
+          51.52184967116241,
+          -8
+        ],
+        [
+          51.599096946220264,
+          -7
+        ],
+        [
+          51.82530636048136,
+          -5
+        ],
+        [
+          52.195738360577515,
+          -4
+        ],
+        [
+          52.36960144947633,
+          -2
+        ],
+        [
+          52.64681314353324,
+          1
+        ],
+        [
+          53.09161565720289,
+          4
+        ],
+        [
+          54.28404318490622,
+          1
+        ],
+        [
+          54.54496098206939,
+          -2
+        ],
+        [
+          56.38183094582207,
+          -5
+        ],
+        [
+          56.9879431960555,
+          -2
+        ],
+        [
+          57.2922319829964,
+          1
+        ],
+        [
+          57.76039904888637,
+          2
+        ],
+        [
+          57.95287279777052,
+          4
+        ],
+        [
+          58.96470923957261,
+          2
+        ],
+        [
+          59.327277712153965,
+          -1
+        ],
+        [
+          59.76680938304057,
+          -3
+        ],
+        [
+          59.9001719697471,
+          -4
+        ],
+        [
+          61.319982699923095,
+          -3
+        ],
+        [
+          61.550987082034865,
+          -2
+        ],
+        [
+          61.71032325880102,
+          0
+        ],
+        [
+          62.430370891564486,
+          2
+        ],
+        [
+          63.28775641978947,
+          5
+        ],
+        [
+          63.72030780830246,
+          7
+        ],
+        [
+          64.10317184482874,
+          8
+        ],
+        [
+          64.35275571072223,
+          10
+        ],
+        [
+          64.58443705649967,
+          11
+        ],
+        [
+          64.85747541351581,
+          9
+        ],
+        [
+          64.9961954474878,
+          8
+        ],
+        [
+          65.12897575543347,
+          10
+        ],
+        [
+          65.34339591519844,
+          11
+        ],
+        [
+          66.05585107622409,
+          14
+        ],
+        [
+          68.58478106478975,
+          11
+        ],
+        [
+          69.3234674057861,
+          8
+        ],
+        [
+          69.56734537423002,
+          5
+        ],
+        [
+          70.34350934368182,
+          4
+        ],
+        [
+          70.44322603124174,
+          3
+        ],
+        [
+          71.17617571218041,
+          4
+        ],
+        [
+          71.21372594626862,
+          6
+        ],
+        [
+          71.40687028787133,
+          5
+        ],
+        [
+          71.57106585692604,
+          2
+        ],
+        [
+          72.45806933707317,
+          3
+        ],
+        [
+          72.60433755764043,
+          1
+        ],
+        [
+          72.91938843387139,
+          0
+        ],
+        [
+          73.09718698842951,
+          3
+        ],
+        [
+          73.76453444619764,
+          5
+        ],
+        [
+          73.77081731432462,
+          6
+        ],
+        [
+          74.21108729278005,
+          7
+        ],
+        [
+          74.21869399236678,
+          9
+        ],
+        [
+          75.24863390561875,
+          6
+        ],
+        [
+          75.55510945826975,
+          5
+        ],
+        [
+          76.6152608910741,
+          4
+        ],
+        [
+          76.94295469647986,
+          2
+        ],
+        [
+          77.16906850115043,
+          0
+        ],
+        [
+          77.39162116477902,
+          -1
+        ],
+        [
+          77.5052990963975,
+          -3
+        ],
+        [
+          77.7425809895043,
+          -4
+        ],
+        [
+          78.33053323252066,
+          -6
+        ],
+        [
+          79.01735945872086,
+          -5
+        ],
+        [
+          79.35180602705239,
+          -3
+        ],
+        [
+          79.54920894490304,
+          -6
+        ],
+        [
+          82.65397828957511,
+          -5
+        ],
+        [
+          82.79069647436455,
+          -3
+        ],
+        [
+          83.088639775311,
+          0
+        ],
+        [
+          83.76709884228018,
+          2
+        ],
+        [
+          83.79462249799037,
+          3
+        ],
+        [
+          84.01186604020329,
+          6
+        ],
+        [
+          85.12179853842281,
+          8
+        ],
+        [
+          85.22352021921968,
+          9
+        ],
+        [
+          85.5780115857748,
+          12
+        ],
+        [
+          87.41566397316123,
+          15
+        ],
+        [
+          88.46893122691904,
+          16
+        ],
+        [
+          90.2933305455874,
+          17
+        ],
+        [
+          91.8890089507742,
+          14
+        ],
+        [
+          92.08748984659213,
+          13
+        ],
+        [
+          92.15998237337693,
+          11
+        ],
+        [
+          92.55791053291804,
+          8
+        ],
+        [
+          93.33223193588985,
+          10
+        ],
+        [
+          93.49327890782543,
+          11
+        ],
+        [
+          93.61561039252977,
+          13
+        ],
+        [
+          93.7202483192623,
+          12
+        ],
+        [
+          93.77428621486207,
+          11
+        ],
+        [
+          93.84937692719691,
+          10
+        ],
+        [
+          93.91581301249354,
+          11
+        ],
+        [
+          94.13929421693743,
+          8
+        ],
+        [
+          94.50701017141485,
+          7
+        ],
+        [
+          94.51413720898127,
+          5
+        ],
+        [
+          95.09277641667215,
+          4
+        ],
+        [
+          95.32665125160484,
+          2
+        ],
+        [
+          96.87101444971569,
+          1
+        ],
+        [
+          98.38145323659639,
+          4
+        ],
+        [
+          98.77982967138624,
+          7
+        ],
+        [
+          99.26807522154101,
+          4
+        ],
+        [
+          99.57795207990921,
+          5
+        ],
+        [
+          101.1419911440048,
+          7
+        ],
+        [
+          101.22014794428024,
+          8
+        ],
+        [
+          101.89437342829781,
+          9
+        ],
+        [
+          102.31523613965646,
+          6
+        ],
+        [
+          102.67737938000629,
+          5
+        ],
+        [
+          102.80735933511765,
+          3
+        ],
+        [
+          103.73908127457061,
+          6
+        ],
+        [
+          104.81394303799877,
+          7
+        ],
+        [
+          104.8799735916622,
+          9
+        ],
+        [
+          105.32193109904333,
+          7
+        ],
+        [
+          105.49070158726957,
+          10
+        ],
+        [
+          105.5477967397911,
+          12
+        ],
+        [
+          106.67941537162076,
+          11
+        ],
+        [
+          106.69641238803146,
+          10
+        ],
+        [
+          106.80617952783314,
+          9
+        ],
+        [
+          107.1241522869012,
+          8
+        ],
+        [
+          107.24383500409077,
+          6
+        ],
+        [
+          107.58826856351523,
+          3
+        ],
+        [
+          108.06627702119442,
+          1
+        ],
+        [
+          108.2353845429758,
+          0
+        ],
+        [
+          108.63274537794103,
+          -1
+        ],
+        [
+          108.7515106011064,
+          -2
+        ],
+        [
+          108.95315262975336,
+          -3
+        ],
+        [
+          109.15838042166504,
+          -1
+        ],
+        [
+          109.24367207729338,
+          0
+        ],
+        [
+          109.46910789125828,
+          -3
+        ],
+        [
+          110.49879087860029,
+          -1
+        ],
+        [
+          112.02200273442631,
+          0
+        ],
+        [
+          112.07474629852501,
+          -3
+        ],
+        [
+          112.30685874078294,
+          -1
+        ],
+        [
+          112.89682260192717,
+          -2
+        ],
+        [
+          113.64139892299279,
+          1
+        ],
+        [
+          114.6669053864252,
+          -1
+        ],
+        [
+          116.5607955454892,
+          1
+        ],
+        [
+          116.61926990760941,
+          2
+        ],
+        [
+          117.44472269484892,
+          4
+        ],
+        [
+          118.24540102964293,
+          5
+        ],
+        [
+          118.32417493249424,
+          7
+        ],
+        [
+          118.7837877458937,
+          10
+        ],
+        [
+          119.20750309359777,
+          11
+        ],
+        [
+          119.41415399000809,
+          13
+        ],
+        [
+          119.96794885138549,
+          16
+        ]
+      ],
+      "fixed_spread": [
+        [
+          0.0,
+          0
+        ],
+        [
+          0.07311365397464507,
+          2
+        ],
+        [
+          0.11707406006465851,
+          1
+        ],
+        [
+          0.1279909121429677,
+          2
+        ],
+        [
+          0.8805461019001373,
+          5
+        ],
+        [
+          0.9370964494724325,
+          3
+        ],
+        [
+          1.138303296439084,
+          6
+        ],
+        [
+          1.3270180119602466,
+          3
+        ],
+        [
+          1.5213550560218627,
+          4
+        ],
+        [
+          1.727908770536916,
+          6
+        ],
+        [
+          2.0545391163684537,
+          9
+        ],
+        [
+          2.1210366308103574,
+          6
+        ],
+        [
+          2.5505796109033634,
+          7
+        ],
+        [
+          2.5556507314946293,
+          9
+        ],
+        [
+          2.836575090373874,
+          7
+        ],
+        [
+          2.8862666121437868,
+          6
+        ],
+        [
+          3.1808496223313014,
+          3
+        ],
+        [
+          3.5484834427311944,
+          5
+        ],
+        [
+          3.7446825768666954,
+          6
+        ],
+        [
+          3.774086786497437,
+          5
+        ],
+        [
+          3.9471397546195774,
+          3
+        ],
+        [
+          4.291813442266032,
+          5
+        ],
+        [
+          4.419809384786071,
+          6
+        ],
+        [
+          4.430656753249243,
+          3
+        ],
+        [
+          4.523653103125506,
+          0
+        ],
+        [
+          4.681799583379282,
+          3
+        ],
+        [
+          5.049955781143438,
+          0
+        ],
+        [
+          5.0756848179281215,
+          3
+        ],
+        [
+          5.513737011260585,
+          1
+        ],
+        [
+          5.75996423573282,
+          0
+        ],
+        [
+          5.948668216656572,
+          3
+        ],
+        [
+          6.057224043916335,
+          1
+        ],
+        [
+          6.25461806307102,
+          0
+        ],
+        [
+          6.459157808772838,
+          3
+        ],
+        [
+          6.564496475124807,
+          5
+        ],
+        [
+          6.6591551846233035,
+          6
+        ],
+        [
+          7.390505241189424,
+          9
+        ],
+        [
+          7.6140627379733115,
+          10
+        ],
+        [
+          7.979744999670072,
+          12
+        ],
+        [
+          8.424649312628448,
+          14
+        ],
+        [
+          8.43130960182029,
+          15
+        ],
+        [
+          8.598515968765966,
+          18
+        ],
+        [
+          9.029706070745938,
+          19
+        ],
+        [
+          9.114380098286613,
+          21
+        ],
+        [
+          9.549187923223437,
+          23
+        ],
+        [
+          9.677572662998694,
+          24
+        ],
+        [
+          9.78097927671045,
+          21
+        ],
+        [
+          10.338143229152918,
+          24
+        ],
+        [
+          10.76698108701038,
+          21
+        ],
+        [
+          10.916640181577632,
+          22
+        ],
+        [
+          11.087247325733808,
+          24
+        ],
+        [
+          11.120566307939521,
+          25
+        ],
+        [
+          11.583959170405583,
+          28
+        ],
+        [
+          11.646482400782975,
+          27
+        ],
+        [
+          11.890657427488335,
+          25
+        ],
+        [
+          12.156202930413226,
+          28
+        ],
+        [
+          12.487513469873052,
+          27
+        ],
+        [
+          12.694183581012616,
+          30
+        ],
+        [
+          12.800438683798868,
+          28
+        ],
+        [
+          12.94584290410491,
+          27
+        ],
+        [
+          13.12389730937202,
+          30
+        ],
+        [
+          13.516498099219715,
+          31
+        ],
+        [
+          13.767622614633257,
+          33
+        ],
+        [
+          13.919123925997837,
+          30
+        ],
+        [
+          14.086132735789949,
+          29
+        ],
+        [
+          14.425955436044736,
+          31
+        ],
+        [
+          14.840975456922614,
+          30
+        ],
+        [
+          14.942082547824684,
+          28
+        ],
+        [
+          15.597785605365459,
+          30
+        ],
+        [
+          15.805419609359875,
+          31
+        ],
+        [
+          16.272904240193803,
+          32
+        ],
+        [
+          16.479372228159257,
+          33
+        ],
+        [
+          16.57888084650091,
+          36
+        ],
+        [
+          17.010480904762552,
+          38
+        ],
+        [
+          17.119967637875206,
+          39
+        ],
+        [
+          17.650733988736356,
+          38
+        ],
+        [
+          17.750852987787546,
+          36
+        ],
+        [
+          18.30718838317786,
+          37
+        ],
+        [
+          18.347357703042363,
+          39
+        ],
+        [
+          18.441403137814294,
+          37
+        ],
+        [
+          18.516024282714483,
+          40
+        ],
+        [
+          18.56516161711193,
+          37
+        ],
+        [
+          19.258466738516045,
+          34
+        ],
+        [
+          19.578016293157013,
+          37
+        ],
+        [
+          20.154062408742057,
+          39
+        ],
+        [
+          20.173143329115398,
+          40
+        ],
+        [
+          20.85455628898329,
+          37
+        ],
+        [
+          21.038244257709827,
+          34
+        ],
+        [
+          21.65561917055691,
+          31
+        ],
+        [
+          22.53894451995651,
+          28
+        ],
+        [
+          23.46063485759568,
+          25
+        ],
+        [
+          23.855062701506757,
+          23
+        ],
+        [
+          23.882496767583238,
+          22
+        ],
+        [
+          24.176024052400287,
+          19
+        ],
+        [
+          24.68538198598139,
+          16
+        ],
+        [
+          25.263309697879187,
+          13
+        ],
+        [
+          26.261966925033363,
+          16
+        ],
+        [
+          26.79932424943486,
+          15
+        ],
+        [
+          26.926141271499397,
+          13
+        ],
+        [
+          27.089774986703787,
+          11
+        ],
+        [
+          27.623717972430548,
+          8
+        ],
+        [
+          27.989150094581582,
+          11
+        ],
+        [
+          28.75516330678893,
+          9
+        ],
+        [
+          28.83583257894063,
+          11
+        ],
+        [
+          28.897361487943634,
+          10
+        ],
+        [
+          28.970384390960522,
+          11
+        ],
+        [
+          29.250886579473825,
+          13
+        ],
+        [
+          29.260293549059497,
+          14
+        ],
+        [
+          29.782544740885594,
+          16
+        ],
+        [
+          29.89919141864768,
+          17
+        ],
+        [
+          30.158099185400157,
+          19
+        ],
+        [
+          30.35016726605495,
+          18
+        ],
+        [
+          30.435197020687692,
+          16
+        ],
+        [
+          30.68035019008385,
+          19
+        ],
+        [
+          31.074386353919742,
+          22
+        ],
+        [
+          33.08521699599135,
+          19
+        ],
+        [
+          33.542038815611285,
+          16
+        ],
+        [
+          34.18680979816898,
+          13
+        ],
+        [
+          34.509239289329166,
+          12
+        ],
+        [
+          36.52844670811705,
+          11
+        ],
+        [
+          37.198172584063215,
+          9
+        ],
+        [
+          37.372758878989536,
+          8
+        ],
+        [
+          37.50571622468724,
+          5
+        ],
+        [
+          38.72692851682682,
+          2
+        ],
+        [
+          39.30289167158676,
+          -1
+        ],
+        [
+          39.63677729658424,
+          -4
+        ],
+        [
+          40.43130143411867,
+          -5
+        ],
+        [
+          40.856691659286234,
+          -7
+        ],
+        [
+          40.99007107524002,
+          -8
+        ],
+        [
+          41.083966067654345,
+          -10
+        ],
+        [
+          41.4336844036465,
+          -11
+        ],
+        [
+          41.64083004471844,
+          -14
+        ],
+        [
+          42.11458342185938,
+          -16
+        ],
+        [
+          43.48720193571426,
+          -19
+        ],
+        [
+          43.8678160033713,
+          -20
+        ],
+        [
+          44.339492045082885,
+          -23
+        ],
+        [
+          44.897810403071574,
+          -24
+        ],
+        [
+          45.05078318580373,
+          -25
+        ],
+        [
+          45.26856958118702,
+          -27
+        ],
+        [
+          45.57794553376371,
+          -26
+        ],
+        [
+          45.5831720185104,
+          -24
+        ],
+        [
+          46.08675666363293,
+          -21
+        ],
+        [
+          49.040310330057586,
+          -24
+        ],
+        [
+          50.22809783137314,
+          -27
+        ],
+        [
+          50.87365058132194,
+          -30
+        ],
+        [
+          51.05755946471737,
+          -31
+        ],
+        [
+          51.108243812276626,
+          -33
+        ],
+        [
+          51.506991934100284,
+          -35
+        ],
+        [
+          51.52184967116241,
+          -36
+        ],
+        [
+          51.995964998021805,
+          -33
+        ],
+        [
+          52.195738360577515,
+          -32
+        ],
+        [
+          52.36960144947633,
+          -30
+        ],
+        [
+          52.64681314353324,
+          -27
+        ],
+        [
+          53.09161565720289,
+          -24
+        ],
+        [
+          54.28404318490622,
+          -27
+        ],
+        [
+          54.54496098206939,
+          -30
+        ],
+        [
+          56.38183094582207,
+          -33
+        ],
+        [
+          56.9879431960555,
+          -30
+        ],
+        [
+          57.2922319829964,
+          -27
+        ],
+        [
+          57.74785778657894,
+          -28
+        ],
+        [
+          57.76039904888637,
+          -27
+        ],
+        [
+          57.95287279777052,
+          -25
+        ],
+        [
+          58.72954378704868,
+          -23
+        ],
+        [
+          58.96470923957261,
+          -25
+        ],
+        [
+          59.327277712153965,
+          -28
+        ],
+        [
+          59.76680938304057,
+          -30
+        ],
+        [
+          59.9001719697471,
+          -31
+        ],
+        [
+          60.41949115440678,
+          -32
+        ],
+        [
+          60.885326813808966,
+          -35
+        ],
+        [
+          61.5508368805725,
+          -34
+        ],
+        [
+          61.550987082034865,
+          -32
+        ],
+        [
+          63.109994577250625,
+          -31
+        ],
+        [
+          63.28775641978947,
+          -29
+        ],
+        [
+          63.72030780830246,
+          -26
+        ],
+        [
+          64.10317184482874,
+          -24
+        ],
+        [
+          64.35275571072223,
+          -23
+        ],
+        [
+          64.58443705649967,
+          -20
+        ],
+        [
+          65.12897575543347,
+          -18
+        ],
+        [
+          65.34339591519844,
+          -17
+        ],
+        [
+          65.69458377549468,
+          -14
+        ],
+        [
+          66.05585107622409,
+          -11
+        ],
+        [
+          68.58478106478975,
+          -14
+        ],
+        [
+          69.4052365768526,
+          -17
+        ],
+        [
+          70.34350934368182,
+          -18
+        ],
+        [
+          70.44322603124174,
+          -19
+        ],
+        [
+          71.15088193039121,
+          -20
+        ],
+        [
+          71.21372594626862,
+          -18
+        ],
+        [
+          71.26927331847523,
+          -17
+        ],
+        [
+          71.37753951271611,
+          -19
+        ],
+        [
+          71.57106585692604,
+          -22
+        ],
+        [
+          72.20030907972793,
+          -23
+        ],
+        [
+          72.60433755764043,
+          -26
+        ],
+        [
+          73.09718698842951,
+          -23
+        ],
+        [
+          73.76453444619764,
+          -21
+        ],
+        [
+          73.77081731432462,
+          -20
+        ],
+        [
+          74.21108729278005,
+          -17
+        ],
+        [
+          74.60374080911879,
+          -16
+        ],
+        [
+          74.7600060880401,
+          -14
+        ],
+        [
+          75.24863390561875,
+          -17
+        ],
+        [
+          75.55510945826975,
+          -19
+        ],
+        [
+          76.6152608910741,
+          -20
+        ],
+        [
+          76.94295469647986,
+          -22
+        ],
+        [
+          77.16906850115043,
+          -24
+        ],
+        [
+          77.39162116477902,
+          -25
+        ],
+        [
+          77.5052990963975,
+          -27
+        ],
+        [
+          77.7425809895043,
+          -28
+        ],
+        [
+          78.33053323252066,
+          -30
+        ],
+        [
+          78.86438895477552,
+          -33
+        ],
+        [
+          79.01735945872086,
+          -32
+        ],
+        [
+          79.35180602705239,
+          -30
+        ],
+        [
+          79.54920894490304,
+          -33
+        ],
+        [
+          81.35517357811797,
+          -36
+        ],
+        [
+          82.65397828957511,
+          -35
+        ],
+        [
+          82.79069647436455,
+          -33
+        ],
+        [
+          83.088639775311,
+          -30
+        ],
+        [
+          83.76709884228018,
+          -28
+        ],
+        [
+          83.79462249799037,
+          -27
+        ],
+        [
+          84.01186604020329,
+          -24
+        ],
+        [
+          85.10143605506047,
+          -21
+        ],
+        [
+          85.5780115857748,
+          -18
+        ],
+        [
+          86.63433071109881,
+          -15
+        ],
+        [
+          87.41566397316123,
+          -12
+        ],
+        [
+          87.94618599243073,
+          -10
+        ],
+        [
+          90.2933305455874,
+          -8
+        ],
+        [
+          91.03890806400901,
+          -6
+        ],
+        [
+          91.25298440253114,
+          -5
+        ],
+        [
+          91.74415667982348,
+          -3
+        ],
+        [
+          92.35387337574522,
+          -1
+        ],
+        [
+          93.15791817423111,
+          2
+        ],
+        [
+          93.60468049801754,
+          5
+        ],
+        [
+          94.13929421693743,
+          2
+        ],
+        [
+          94.50701017141485,
+          1
+        ],
+        [
+          94.51413720898127,
+          -1
+        ],
+        [
+          95.09277641667215,
+          -2
+        ],
+        [
+          95.32665125160484,
+          -4
+        ],
+        [
+          95.69343093364841,
+          -5
+        ],
+        [
+          96.29919346444348,
+          -6
+        ],
+        [
+          96.46334781053571,
+          -7
+        ],
+        [
+          96.87101444971569,
+          -8
+        ],
+        [
+          99.26807522154101,
+          -11
+        ],
+        [
+          99.57795207990921,
+          -10
+        ],
+        [
+          101.1419911440048,
+          -8
+        ],
+        [
+          101.22014794428024,
+          -7
+        ],
+        [
+          101.89437342829781,
+          -6
+        ],
+        [
+          102.31523613965646,
+          -9
+        ],
+        [
+          102.67737938000629,
+          -10
+        ],
+        [
+          102.80735933511765,
+          -12
+        ],
+        [
+          103.69198337476844,
+          -11
+        ],
+        [
+          103.73908127457061,
+          -9
+        ],
+        [
+          104.81394303799877,
+          -8
+        ],
+        [
+          104.8799735916622,
+          -6
+        ],
+        [
+          105.32193109904333,
+          -7
+        ],
+        [
+          105.49070158726957,
+          -4
+        ],
+        [
+          105.5477967397911,
+          -2
+        ],
+        [
+          106.67941537162076,
+          -3
+        ],
+        [
+          106.69641238803146,
+          -4
+        ],
+        [
+          106.80617952783314,
+          -5
+        ],
+        [
+          107.1241522869012,
+          -6
+        ],
+        [
+          107.24383500409077,
+          -8
+        ],
+        [
+          107.58826856351523,
+          -11
+        ],
+        [
+          108.06627702119442,
+          -13
+        ],
+        [
+          108.2353845429758,
+          -14
+        ],
+        [
+          108.63274537794103,
+          -15
+        ],
+        [
+          108.7515106011064,
+          -16
+        ],
+        [
+          108.95315262975336,
+          -17
+        ],
+        [
+          109.15838042166504,
+          -15
+        ],
+        [
+          109.24367207729338,
+          -14
+        ],
+        [
+          109.46910789125828,
+          -17
+        ],
+        [
+          110.49879087860029,
+          -15
+        ],
+        [
+          112.02200273442631,
+          -14
+        ],
+        [
+          112.07474629852501,
+          -17
+        ],
+        [
+          112.30685874078294,
+          -15
+        ],
+        [
+          112.89682260192717,
+          -16
+        ],
+        [
+          113.64139892299279,
+          -13
+        ],
+        [
+          114.6669053864252,
+          -16
+        ],
+        [
+          116.5607955454892,
+          -14
+        ],
+        [
+          116.61926990760941,
+          -13
+        ],
+        [
+          117.44472269484892,
+          -11
+        ],
+        [
+          118.24540102964293,
+          -10
+        ],
+        [
+          118.32417493249424,
+          -8
+        ],
+        [
+          118.7837877458937,
+          -5
+        ],
+        [
+          119.20750309359777,
+          -4
+        ],
+        [
+          119.41415399000809,
+          -2
+        ],
+        [
+          119.96794885138549,
+          1
+        ]
+      ],
+      "linear_inventory_skew": [
+        [
+          0.0,
+          0
+        ],
+        [
+          0.07311365397464507,
+          2
+        ],
+        [
+          0.11707406006465851,
+          1
+        ],
+        [
+          0.1279909121429677,
+          2
+        ],
+        [
+          0.8805461019001373,
+          5
+        ],
+        [
+          0.9370964494724325,
+          3
+        ],
+        [
+          1.138303296439084,
+          6
+        ],
+        [
+          1.3270180119602466,
+          3
+        ],
+        [
+          1.5213550560218627,
+          4
+        ],
+        [
+          1.727908770536916,
+          6
+        ],
+        [
+          2.0545391163684537,
+          9
+        ],
+        [
+          2.1210366308103574,
+          6
+        ],
+        [
+          2.5505796109033634,
+          7
+        ],
+        [
+          2.5556507314946293,
+          9
+        ],
+        [
+          2.836575090373874,
+          7
+        ],
+        [
+          2.8862666121437868,
+          6
+        ],
+        [
+          3.1808496223313014,
+          3
+        ],
+        [
+          3.5484834427311944,
+          5
+        ],
+        [
+          3.7446825768666954,
+          6
+        ],
+        [
+          3.774086786497437,
+          5
+        ],
+        [
+          3.9471397546195774,
+          3
+        ],
+        [
+          4.291813442266032,
+          5
+        ],
+        [
+          4.419809384786071,
+          6
+        ],
+        [
+          4.430656753249243,
+          3
+        ],
+        [
+          4.523653103125506,
+          0
+        ],
+        [
+          4.681799583379282,
+          3
+        ],
+        [
+          5.049955781143438,
+          0
+        ],
+        [
+          5.0756848179281215,
+          3
+        ],
+        [
+          5.513737011260585,
+          1
+        ],
+        [
+          5.75996423573282,
+          0
+        ],
+        [
+          5.948668216656572,
+          3
+        ],
+        [
+          6.057224043916335,
+          1
+        ],
+        [
+          6.25461806307102,
+          0
+        ],
+        [
+          6.459157808772838,
+          3
+        ],
+        [
+          6.564496475124807,
+          5
+        ],
+        [
+          6.6591551846233035,
+          6
+        ],
+        [
+          7.390505241189424,
+          9
+        ],
+        [
+          8.43130960182029,
+          11
+        ],
+        [
+          9.66035620202942,
+          8
+        ],
+        [
+          9.677572662998694,
+          10
+        ],
+        [
+          9.8837832423404,
+          11
+        ],
+        [
+          10.338143229152918,
+          13
+        ],
+        [
+          10.396780090361258,
+          14
+        ],
+        [
+          10.629800698271117,
+          11
+        ],
+        [
+          11.120566307939521,
+          14
+        ],
+        [
+          11.57543266052745,
+          11
+        ],
+        [
+          11.583959170405583,
+          14
+        ],
+        [
+          12.156202930413226,
+          15
+        ],
+        [
+          12.178643102209064,
+          17
+        ],
+        [
+          12.344879418583199,
+          16
+        ],
+        [
+          12.487513469873052,
+          14
+        ],
+        [
+          12.694183581012616,
+          15
+        ],
+        [
+          12.788533853009422,
+          16
+        ],
+        [
+          12.79814640601834,
+          17
+        ],
+        [
+          12.800438683798868,
+          15
+        ],
+        [
+          12.94584290410491,
+          14
+        ],
+        [
+          13.12389730937202,
+          17
+        ],
+        [
+          13.406579495324053,
+          15
+        ],
+        [
+          13.516498099219715,
+          16
+        ],
+        [
+          13.575385560676406,
+          14
+        ],
+        [
+          13.745137735841226,
+          13
+        ],
+        [
+          13.767622614633257,
+          14
+        ],
+        [
+          14.086132735789949,
+          11
+        ],
+        [
+          15.805419609359875,
+          12
+        ],
+        [
+          16.57888084650091,
+          14
+        ],
+        [
+          16.737643294684492,
+          15
+        ],
+        [
+          17.040505363774567,
+          12
+        ],
+        [
+          17.514289070671246,
+          11
+        ],
+        [
+          17.650733988736356,
+          9
+        ],
+        [
+          18.441403137814294,
+          7
+        ],
+        [
+          18.516024282714483,
+          10
+        ],
+        [
+          18.56516161711193,
+          7
+        ],
+        [
+          19.258466738516045,
+          5
+        ],
+        [
+          19.369280792716516,
+          4
+        ],
+        [
+          19.578016293157013,
+          7
+        ],
+        [
+          20.154062408742057,
+          8
+        ],
+        [
+          20.173143329115398,
+          10
+        ],
+        [
+          20.85455628898329,
+          9
+        ],
+        [
+          21.038244257709827,
+          6
+        ],
+        [
+          21.65561917055691,
+          4
+        ],
+        [
+          22.53894451995651,
+          1
+        ],
+        [
+          23.46063485759568,
+          -2
+        ],
+        [
+          23.855062701506757,
+          -4
+        ],
+        [
+          23.882496767583238,
+          -5
+        ],
+        [
+          24.176024052400287,
+          -8
+        ],
+        [
+          24.68538198598139,
+          -11
+        ],
+        [
+          25.263309697879187,
+          -14
+        ],
+        [
+          25.580584480294284,
+          -13
+        ],
+        [
+          26.261966925033363,
+          -10
+        ],
+        [
+          26.926141271499397,
+          -11
+        ],
+        [
+          26.92960959962448,
+          -13
+        ],
+        [
+          27.089774986703787,
+          -15
+        ],
+        [
+          27.358409845856887,
+          -12
+        ],
+        [
+          27.623717972430548,
+          -15
+        ],
+        [
+          27.989150094581582,
+          -12
+        ],
+        [
+          28.83583257894063,
+          -10
+        ],
+        [
+          28.970384390960522,
+          -9
+        ],
+        [
+          29.250886579473825,
+          -7
+        ],
+        [
+          29.260293549059497,
+          -6
+        ],
+        [
+          29.782544740885594,
+          -4
+        ],
+        [
+          29.89919141864768,
+          -3
+        ],
+        [
+          30.158099185400157,
+          -1
+        ],
+        [
+          30.35016726605495,
+          -2
+        ],
+        [
+          30.435197020687692,
+          -4
+        ],
+        [
+          30.68035019008385,
+          -1
+        ],
+        [
+          31.074386353919742,
+          2
+        ],
+        [
+          31.48499468545134,
+          -1
+        ],
+        [
+          33.08521699599135,
+          -4
+        ],
+        [
+          33.542038815611285,
+          -7
+        ],
+        [
+          34.18680979816898,
+          -10
+        ],
+        [
+          37.198172584063215,
+          -13
+        ],
+        [
+          37.50571622468724,
+          -16
+        ],
+        [
+          37.91234005506911,
+          -14
+        ],
+        [
+          37.99381279799872,
+          -13
+        ],
+        [
+          39.193117604785876,
+          -10
+        ],
+        [
+          39.83561702219809,
+          -12
+        ],
+        [
+          39.84083404699001,
+          -13
+        ],
+        [
+          40.20628701878134,
+          -10
+        ],
+        [
+          41.64083004471844,
+          -11
+        ],
+        [
+          42.11458342185938,
+          -14
+        ],
+        [
+          43.79345991761665,
+          -13
+        ],
+        [
+          45.05078318580373,
+          -14
+        ],
+        [
+          45.26856958118702,
+          -16
+        ],
+        [
+          45.5831720185104,
+          -15
+        ],
+        [
+          45.58705996332309,
+          -13
+        ],
+        [
+          46.08675666363293,
+          -10
+        ],
+        [
+          48.94580513980954,
+          -9
+        ],
+        [
+          49.040310330057586,
+          -12
+        ],
+        [
+          50.63371929618539,
+          -13
+        ],
+        [
+          50.87365058132194,
+          -15
+        ],
+        [
+          51.086064064427745,
+          -14
+        ],
+        [
+          51.108243812276626,
+          -15
+        ],
+        [
+          51.11909534001671,
+          -13
+        ],
+        [
+          51.150450878720996,
+          -15
+        ],
+        [
+          51.506991934100284,
+          -17
+        ],
+        [
+          51.52184967116241,
+          -18
+        ],
+        [
+          51.599096946220264,
+          -17
+        ],
+        [
+          51.82530636048136,
+          -15
+        ],
+        [
+          52.195738360577515,
+          -14
+        ],
+        [
+          52.36960144947633,
+          -12
+        ],
+        [
+          52.64681314353324,
+          -9
+        ],
+        [
+          53.09161565720289,
+          -6
+        ],
+        [
+          54.28404318490622,
+          -9
+        ],
+        [
+          54.54496098206939,
+          -12
+        ],
+        [
+          56.680747198556986,
+          -10
+        ],
+        [
+          56.88541920479835,
+          -9
+        ],
+        [
+          57.2922319829964,
+          -6
+        ],
+        [
+          57.76039904888637,
+          -5
+        ],
+        [
+          57.95287279777052,
+          -3
+        ],
+        [
+          58.72954378704868,
+          -1
+        ],
+        [
+          58.96470923957261,
+          -3
+        ],
+        [
+          59.327277712153965,
+          -6
+        ],
+        [
+          59.76680938304057,
+          -8
+        ],
+        [
+          59.9001719697471,
+          -9
+        ],
+        [
+          61.319982699923095,
+          -8
+        ],
+        [
+          61.550987082034865,
+          -7
+        ],
+        [
+          61.71032325880102,
+          -5
+        ],
+        [
+          62.430370891564486,
+          -3
+        ],
+        [
+          63.28775641978947,
+          0
+        ],
+        [
+          63.72030780830246,
+          2
+        ],
+        [
+          64.10317184482874,
+          3
+        ],
+        [
+          64.35275571072223,
+          5
+        ],
+        [
+          64.58443705649967,
+          8
+        ],
+        [
+          65.34339591519844,
+          9
+        ],
+        [
+          66.05585107622409,
+          12
+        ],
+        [
+          68.58478106478975,
+          9
+        ],
+        [
+          69.4052365768526,
+          6
+        ],
+        [
+          70.34350934368182,
+          5
+        ],
+        [
+          70.44322603124174,
+          4
+        ],
+        [
+          71.26927331847523,
+          7
+        ],
+        [
+          71.40687028787133,
+          5
+        ],
+        [
+          71.57106585692604,
+          2
+        ],
+        [
+          72.45806933707317,
+          3
+        ],
+        [
+          72.60433755764043,
+          1
+        ],
+        [
+          72.91938843387139,
+          0
+        ],
+        [
+          73.09718698842951,
+          3
+        ],
+        [
+          73.76453444619764,
+          5
+        ],
+        [
+          73.77081731432462,
+          6
+        ],
+        [
+          74.21108729278005,
+          9
+        ],
+        [
+          75.24863390561875,
+          6
+        ],
+        [
+          75.55510945826975,
+          5
+        ],
+        [
+          76.6152608910741,
+          4
+        ],
+        [
+          76.94295469647986,
+          2
+        ],
+        [
+          77.16906850115043,
+          0
+        ],
+        [
+          77.39162116477902,
+          -1
+        ],
+        [
+          77.5052990963975,
+          -3
+        ],
+        [
+          77.7425809895043,
+          -4
+        ],
+        [
+          78.33053323252066,
+          -6
+        ],
+        [
+          78.86438895477552,
+          -9
+        ],
+        [
+          79.01735945872086,
+          -8
+        ],
+        [
+          79.35180602705239,
+          -6
+        ],
+        [
+          79.54920894490304,
+          -9
+        ],
+        [
+          82.79069647436455,
+          -6
+        ],
+        [
+          83.088639775311,
+          -3
+        ],
+        [
+          83.76709884228018,
+          -1
+        ],
+        [
+          83.79462249799037,
+          0
+        ],
+        [
+          84.01186604020329,
+          2
+        ],
+        [
+          84.14436091847826,
+          3
+        ],
+        [
+          85.10143605506047,
+          6
+        ],
+        [
+          85.5780115857748,
+          9
+        ],
+        [
+          86.63433071109881,
+          12
+        ],
+        [
+          87.41566397316123,
+          15
+        ],
+        [
+          87.87173553344037,
+          14
+        ],
+        [
+          87.98554753055446,
+          13
+        ],
+        [
+          89.8621616478773,
+          14
+        ],
+        [
+          90.2933305455874,
+          15
+        ],
+        [
+          91.66295539185414,
+          12
+        ],
+        [
+          91.74415667982348,
+          14
+        ],
+        [
+          92.08748984659213,
+          13
+        ],
+        [
+          92.15998237337693,
+          11
+        ],
+        [
+          92.55791053291804,
+          8
+        ],
+        [
+          93.33223193588985,
+          10
+        ],
+        [
+          93.49327890782543,
+          11
+        ],
+        [
+          93.61561039252977,
+          13
+        ],
+        [
+          93.91581301249354,
+          14
+        ],
+        [
+          94.13929421693743,
+          11
+        ],
+        [
+          94.50701017141485,
+          10
+        ],
+        [
+          94.51413720898127,
+          8
+        ],
+        [
+          95.09277641667215,
+          7
+        ],
+        [
+          95.32665125160484,
+          5
+        ],
+        [
+          96.87101444971569,
+          4
+        ],
+        [
+          98.95801684463852,
+          5
+        ],
+        [
+          99.26807522154101,
+          2
+        ],
+        [
+          99.57795207990921,
+          3
+        ],
+        [
+          101.1419911440048,
+          5
+        ],
+        [
+          101.22014794428024,
+          6
+        ],
+        [
+          101.89437342829781,
+          7
+        ],
+        [
+          102.31523613965646,
+          4
+        ],
+        [
+          102.67737938000629,
+          3
+        ],
+        [
+          102.80735933511765,
+          1
+        ],
+        [
+          103.73908127457061,
+          4
+        ],
+        [
+          104.81394303799877,
+          7
+        ],
+        [
+          105.32193109904333,
+          4
+        ],
+        [
+          105.49070158726957,
+          7
+        ],
+        [
+          105.5477967397911,
+          9
+        ],
+        [
+          106.67941537162076,
+          8
+        ],
+        [
+          106.69641238803146,
+          7
+        ],
+        [
+          106.80617952783314,
+          6
+        ],
+        [
+          107.1241522869012,
+          5
+        ],
+        [
+          107.24383500409077,
+          3
+        ],
+        [
+          107.58826856351523,
+          0
+        ],
+        [
+          108.06627702119442,
+          -2
+        ],
+        [
+          108.2353845429758,
+          -3
+        ],
+        [
+          108.63274537794103,
+          -4
+        ],
+        [
+          108.7515106011064,
+          -5
+        ],
+        [
+          108.95315262975336,
+          -6
+        ],
+        [
+          109.15838042166504,
+          -4
+        ],
+        [
+          109.24367207729338,
+          -3
+        ],
+        [
+          109.46910789125828,
+          -6
+        ],
+        [
+          110.49879087860029,
+          -4
+        ],
+        [
+          112.02200273442631,
+          -3
+        ],
+        [
+          112.18375299419606,
+          -5
+        ],
+        [
+          112.19185103583345,
+          -6
+        ],
+        [
+          112.30685874078294,
+          -4
+        ],
+        [
+          113.64139892299279,
+          -1
+        ],
+        [
+          116.5607955454892,
+          1
+        ],
+        [
+          116.61926990760941,
+          2
+        ],
+        [
+          117.44472269484892,
+          4
+        ],
+        [
+          118.24540102964293,
+          5
+        ],
+        [
+          118.32417493249424,
+          6
+        ],
+        [
+          118.45619355961739,
+          7
+        ],
+        [
+          118.7837877458937,
+          10
+        ],
+        [
+          119.96794885138549,
+          12
+        ]
+      ]
+    }
+  }
+}

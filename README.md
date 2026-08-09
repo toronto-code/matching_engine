@@ -4,7 +4,7 @@ This repository is a research and benchmarking simulator for studying limit-orde
 
 ## Current status
 
-Phase 5 adds deterministic synthetic order flow with independent Poisson clocks for limit, market, and cancel commands; exponential or geometric quote placement; engine-aware cancellation; and scheduled toxic bursts that precede same-direction reference-mid moves. Recorded diagnostics validate the arrival processes, the resulting book shape, and the toxic-flow lead–lag effect statistically. Modify/cancel-replace, IOC/FOK, market-making strategies, and real-data replay remain deliberately deferred.
+Phase 6 adds a from-formula Avellaneda--Stoikov market maker, simulator-native volatility and fill-intensity calibration, fixed-spread and naive linear-skew controls, and a 50-path paired comparison with bootstrap confidence intervals. Modify/cancel-replace, IOC/FOK, learned strategies, broader market-making regimes, and real-data replay remain deliberately deferred.
 
 ## Phase 1 semantics
 
@@ -110,6 +110,41 @@ PYTHON=.venv/bin/python scripts/run_order_flow_diagnostics.sh
 
 The recorded 120 post–burn-in snapshots have bid/ask depth correlations of `-0.993` with distance from mid. Across 40 baseline and 40 toxic replications using disjoint seed sets, the observable pre-move signed-flow score changes from `-0.055` to `95.041`; the one-sided Welch p-value is `1.30e-43`, with a bootstrap 95% interval of `[92.554, 97.671]` for the mean difference. These values demonstrate that the mode is mechanically distinct, not that it is calibrated to a particular venue. See the [methodology, plot, raw scores, and limitations](results/experiments/phase5_order_flow_report.md).
 
+## Classical market-making baseline
+
+```python
+from sim.baseline_mm import AvellanedaStoikovAgent
+
+agent = AvellanedaStoikovAgent(
+    risk_aversion=0.1,
+    sigma=0.0142,   # estimate from simulated realized volatility
+    kappa=179.4,    # estimate from simulated quote-fill exposure
+)
+quote = agent.quote(mid_price=100.0, inventory=6, time=30.0, horizon=120.0)
+```
+
+The continuous policy implements the finite-horizon formulas directly;
+tick rounding and passive-book constraints are applied only by the experiment
+runner.  Calibration posts probes at multiple quote distances in the C++ book
+and fits `lambda(delta) = A exp(-kappa * delta)` with an exposure-offset
+Poisson GLM.  The comparison gives every strategy the same generated flow path
+within each seed and reports raw replications, paired bootstrap intervals, and
+Holm-adjusted paired tests.
+
+Reproduce the recorded calibration and 50-path study with:
+
+```bash
+CXX=/opt/homebrew/opt/llvm/bin/clang++ \
+AR=/usr/bin/ar RANLIB=/usr/bin/ranlib \
+PYTHON=.venv/bin/python scripts/run_baseline_mm_diagnostics.sh
+```
+
+The fitted simulator parameters are `sigma=0.01415784`, `A=13.60296/s`, and
+`kappa=179.44382`.  A--S lowered mean time-weighted RMS inventory by `23.495`
+units versus fixed-spread quoting (paired bootstrap 95% interval
+`[18.669, 29.027]` in magnitude), while the paired P&L interval included zero.
+See the full [methodology, results, raw-data links, and limitations](results/experiments/phase6_baseline_mm_report.md).
+
 ## Correctness and fuzzing
 
 The Catch2 suite covers limit and market submissions, exact cancellation, resting-price execution, price-time priority, partial fills, multi-level walks, exact and partial book exhaustion, failed cancellation, snapshots, event tails, and deterministic replay. A separate randomized test compares every event, trade, and full book snapshot against a flat-vector reference model after each of 60,000 operations. Its per-operation checks include the uncrossed-book invariant, aggregate and total resting-quantity conservation, unique active ids, and a bijection between active ids and visible orders.
@@ -147,7 +182,7 @@ The recorded Apple M1 study compares the exact original standard-allocator book 
 - `engine/`: C++ matching-engine library, replay executable, tests, and fuzz target
 - `bindings/`: pybind11 module and independent Python API tests
 - `bench/`: throughput and latency benchmark entry points
-- `sim/`: synthetic order flow now; market-making research remains future work
+- `sim/`: synthetic order flow and classical market-making research layer
 - `scripts/`: repeatable checks and experiment entry points
 - `notebooks/`: results analysis
 - `results/`: benchmark and experiment artifacts
