@@ -4,7 +4,12 @@ This repository is a research and benchmarking simulator for studying limit-orde
 
 ## Current status
 
-Phase 7 adds a four-dimension one-factor-at-a-time regime study with explicit fee and delayed cancel/replace semantics, 30 matched seeds per cell, six predeclared metrics, bootstrap confidence intervals, and paired Wilcoxon inference. Modify/cancel-replace, IOC/FOK, learned strategies, full-factorial interactions, and real-data replay remain deliberately deferred.
+Phase 8 adds one compact, hand-written DQN that learns discrete inventory-skew
+and spread-width corrections on top of Avellaneda--Stoikov.  It is trained,
+validated, and evaluated on disjoint seeds, then compared with the frozen
+classical baseline on the full Phase 7 regime grid.  Modify/cancel-replace,
+IOC/FOK, additional RL algorithms, full-factorial interactions, and real-data
+replay remain deliberately deferred.
 
 ## Phase 1 semantics
 
@@ -167,6 +172,31 @@ from linear skew on P&L, drawdown, inventory variance, reward-to-variance, or
 markout.  See the full [experimental protocol, per-dimension tables and plots,
 statistics, and limitations](results/experiments/phase7_experimental_design_report.md).
 
+## Learned A--S correction
+
+The learned policy observes inventory, time remaining, trailing realized
+volatility, top-level book imbalance, and recent signed own-fill flow.  Its nine
+actions apply a center-skew and total-spread correction to the calibrated A--S
+quote; it never learns quoting from scratch.  The implementation contains its
+own replay buffer, target network, epsilon schedule, and Bellman update, using
+PyTorch only for tensors, automatic differentiation, and Adam.
+
+Reproduce the 720-episode training run and matched 30-seed evaluation with:
+
+```bash
+CXX=/opt/homebrew/opt/llvm/bin/clang++ \
+AR=/usr/bin/ar RANLIB=/usr/bin/ranlib \
+PYTHON=.venv/bin/python scripts/run_learned_study.sh
+```
+
+The selected policy improves P&L under a 5 bp terminal taker fee because its
+lower terminal inventory reduces hedge cost, and it produces a smaller P&L gain
+under high volatility.  It does not improve ordinary zero-fee, added-latency,
+or toxic-flow P&L.  Across all cells it lowers inventory variance, making the
+supported conclusion a regime-dependent risk-control result rather than
+universal learned-policy dominance.  See the full [training protocol, matched
+statistics, policy probes, plots, and limitations](results/experiments/phase8_learned_mm_report.md).
+
 ## Correctness and fuzzing
 
 The Catch2 suite covers limit and market submissions, exact cancellation, resting-price execution, price-time priority, partial fills, multi-level walks, exact and partial book exhaustion, failed cancellation, snapshots, event tails, and deterministic replay. A separate randomized test compares every event, trade, and full book snapshot against a flat-vector reference model after each of 60,000 operations. Its per-operation checks include the uncrossed-book invariant, aggregate and total resting-quantity conservation, unique active ids, and a bijection between active ids and visible orders.
@@ -204,7 +234,7 @@ The recorded Apple M1 study compares the exact original standard-allocator book 
 - `engine/`: C++ matching-engine library, replay executable, tests, and fuzz target
 - `bindings/`: pybind11 module and independent Python API tests
 - `bench/`: throughput and latency benchmark entry points
-- `sim/`: synthetic flow, classical market making, regimes, and statistical evaluation
+- `sim/`: synthetic flow, classical and learned market making, regimes, and statistical evaluation
 - `scripts/`: repeatable checks and experiment entry points
 - `notebooks/`: results analysis
 - `results/`: benchmark and experiment artifacts

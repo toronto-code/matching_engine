@@ -61,6 +61,53 @@ class MarketMakingPolicy(Protocol):
     ) -> Quote: ...
 
 
+@dataclass(frozen=True, slots=True)
+class MarketState:
+    """Causal state observed immediately before a quote decision."""
+
+    inventory: int
+    time_to_horizon: float
+    short_term_volatility: float
+    book_imbalance: float
+    recent_fill_flow: float
+
+    def __post_init__(self) -> None:
+        if isinstance(self.inventory, bool) or not isinstance(self.inventory, int):
+            raise TypeError("inventory must be an integer")
+        remaining = _finite(self.time_to_horizon, "time_to_horizon")
+        volatility = _finite(
+            self.short_term_volatility, "short_term_volatility"
+        )
+        imbalance = _finite(self.book_imbalance, "book_imbalance")
+        fill_flow = _finite(self.recent_fill_flow, "recent_fill_flow")
+        if remaining < 0:
+            raise ValueError("time_to_horizon must be non-negative")
+        if volatility < 0:
+            raise ValueError("short_term_volatility must be non-negative")
+        if imbalance < -1 or imbalance > 1:
+            raise ValueError("book_imbalance must be in [-1, 1]")
+        object.__setattr__(self, "time_to_horizon", remaining)
+        object.__setattr__(self, "short_term_volatility", volatility)
+        object.__setattr__(self, "book_imbalance", imbalance)
+        object.__setattr__(self, "recent_fill_flow", fill_flow)
+
+
+class StateAwareMarketMakingPolicy(MarketMakingPolicy, Protocol):
+    """Optional richer policy surface used by the learned correction agent."""
+
+    def quote_with_state(
+        self,
+        *,
+        mid_price: float,
+        inventory: int,
+        time: float,
+        horizon: float,
+        state: MarketState,
+    ) -> Quote: ...
+
+    def observe_reward(self, reward: float, *, terminal: bool) -> None: ...
+
+
 def _validate_quote_inputs(
     *, mid_price: float, inventory: int, time: float, horizon: float
 ) -> tuple[float, float, float]:

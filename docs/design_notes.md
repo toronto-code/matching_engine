@@ -328,6 +328,87 @@ regime-dependent inventory-risk claim, not general superiority.  Complete
 tables, plots, tests, and limitations are in
 `results/experiments/phase7_experimental_design_report.md`.
 
+## Phase 8 — Learned inventory-aware correction
+
+### Residual-policy boundary
+
+The learned component is deliberately restricted to a correction on top of the
+scenario-calibrated A--S quote.  Its Cartesian action grid contains three
+reservation-price shifts (`-3`, `0`, and `+3` ticks) and three total-spread
+offsets (`-1`, `0`, and `+2` ticks).  The continuous spread is floored at one
+tick before the existing execution adapter.  This preserves an interpretable
+model prior, bounds exploratory quotes, and makes every action auditable.
+
+A compact DQN fits the discrete action surface better than introducing a
+continuous-policy method.  The network is a `5 -> 32 -> 32 -> 9` tanh MLP.
+PyTorch provides tensor operations, autodifferentiation, and Adam only; the
+replay ring buffer, epsilon-greedy action selection, target-network updates,
+Bellman targets, Huber loss, gradient clipping, and checkpoint validation are
+implemented locally.  No second RL algorithm or RL framework is included.
+
+The final layer initially selects the exact neutral correction.  Consequently,
+the episode-zero greedy checkpoint is A--S rather than an arbitrary random
+residual, and held-out validation can honestly retain it if training fails.
+
+### Causal state and reward accounting
+
+At decision time the evaluator constructs inventory, remaining horizon,
+five-second trailing realized volatility, displayed best-level imbalance, and
+five-second trailing signed own-fill rate.  Mid moves and fills enter these
+deques only after their simulator event is processed.  No future markout,
+internal toxic label, burst id, regime name, fee schedule, or latency value is
+part of the state.
+
+Optional reward callbacks partition the existing exact event-time accounting
+between quote decisions.  Each reward is the marked-equity change after maker
+and taker fees minus `0.0001 * integral(q^2 dt)` for that interval.  The terminal
+callback includes the declared terminal hedge fee.  The reward sequence
+therefore telescopes to terminal net P&L minus the full integrated inventory
+penalty; an integration test asserts this identity.  Classical policies do not
+implement the callback and retain identical behavior.
+
+### Training, selection, and evaluation separation
+
+Training uses 720 unique seeds from `200000` through `200719`, balanced over
+the nine unique OFAT scenarios with a fixed shuffled schedule.  Every 120
+episodes, a greedy checkpoint is evaluated on seeds `300000` and `300001` in
+all nine scenarios.  The evaluation seeds remain the frozen Phase 7 set
+`10000` through `10029`.  The three sets are disjoint and written into the
+checkpoint.
+
+Episode 600 maximized the 18-path validation objective at `2.46660`; episode
+720 declined to `2.40267` and was not selected.  The run produced 86,400
+environment decisions and 85,401 gradient updates.  The checkpoint embeds the
+SHA-256 hash of the Phase 7 input, and evaluation rejects a different input.
+
+### Inference family and supported conclusion
+
+The learned-versus-A--S study retains the same 30 matched seeds, six metrics,
+10,000-resample bootstrap intervals, and paired Wilcoxon tests as Phase 7.
+Holm correction spans the three levels within each dimension and metric.
+
+The policy reduces inventory variance in all twelve displayed cells.  Under a
+5 bp terminal taker fee, its mean absolute terminal inventory falls from
+`21.6` to `6.9`, lowering mean hedge fee from `1.0798` to `0.3449`; this explains
+the net P&L improvement of `+0.6429` without an unexplained alpha claim.  Under
+high volatility it changes P&L by `+0.2373` with paired interval
+`[+0.0653, +0.4303]` and within-dimension Holm `p=0.0477`, while also improving
+drawdown, inventory variance, and markout.
+
+Ordinary zero-fee P&L changes by `-0.0920` with interval
+`[-0.3570, +0.1470]`; no latency or toxicity P&L comparison is distinguishable.
+At low volatility, inventory variance drops from `336.6` to `37.7`, but P&L
+changes by `-0.2730` and markout worsens.  The supported result is an
+interpretable, regime-dependent inventory-control adjustment, not general
+learned-policy dominance.
+
+The 30 evaluation seeds condition on one selected training run and therefore
+do not measure optimization uncertainty.  The validation sample is small, all
+regimes share the same synthetic model family, terminal liquidation omits
+spread and impact, and the action grid is coarse.  These limitations are
+retained with the raw runs in
+`results/experiments/phase8_learned_mm_report.md`.
+
 ## Future decision log
 
 Later-phase design choices will be appended here when they are implemented and validated.

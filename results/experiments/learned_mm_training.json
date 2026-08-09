@@ -1,0 +1,1054 @@
+{
+  "versions": {
+    "python": "3.14.6",
+    "platform": "macOS-15.6.1-arm64-arm-64bit-Mach-O",
+    "numpy": "2.5.1",
+    "torch": "2.13.0",
+    "lobsim": "0.1.0"
+  },
+  "algorithm": "hand_written_dqn",
+  "dqn_config": {
+    "hidden_size": 32,
+    "replay_capacity": 50000,
+    "batch_size": 64,
+    "warmup_transitions": 1000,
+    "target_update_interval": 250,
+    "gamma": 0.99,
+    "learning_rate": 0.0003,
+    "epsilon_start": 1.0,
+    "epsilon_end": 0.05,
+    "epsilon_decay_steps": 40000,
+    "gradient_clip_norm": 10.0,
+    "reward_clip": 5.0,
+    "seed": 8128
+  },
+  "normalization": {
+    "inventory_scale": 20.0,
+    "horizon_scale_seconds": 60.0,
+    "volatility_scale": 0.014,
+    "fill_flow_scale": 6.0,
+    "clip": 5.0
+  },
+  "training_metadata": {
+    "training_seed_range": [
+      200000,
+      200719
+    ],
+    "validation_seeds": [
+      300000,
+      300001
+    ],
+    "evaluation_seeds": [
+      10000,
+      10001,
+      10002,
+      10003,
+      10004,
+      10005,
+      10006,
+      10007,
+      10008,
+      10009,
+      10010,
+      10011,
+      10012,
+      10013,
+      10014,
+      10015,
+      10016,
+      10017,
+      10018,
+      10019,
+      10020,
+      10021,
+      10022,
+      10023,
+      10024,
+      10025,
+      10026,
+      10027,
+      10028,
+      10029
+    ],
+    "scenario_schedule_seed": 20260808,
+    "episodes": 720,
+    "best_episode": 600,
+    "best_validation_mean_learning_reward": 2.4665972974120485,
+    "inventory_penalty_rate": 0.0001,
+    "observation_lookback_seconds": 5.0,
+    "duration_seconds": 60.0,
+    "quote_interval_seconds": 0.5,
+    "quote_quantity": 3,
+    "risk_aversion": 0.1,
+    "kappa": 179.4438204145867,
+    "sigma_by_scenario": {
+      "baseline": 0.014267289706021797,
+      "maker_rebate": 0.014267289706021797,
+      "taker_fee": 0.014267289706021797,
+      "latency_5ms": 0.014267289706021797,
+      "latency_50ms": 0.014267289706021797,
+      "volatility_low": 0.007184087354084102,
+      "volatility_high": 0.02832450842958758,
+      "toxicity_moderate": 0.014102797200870787,
+      "toxicity_heavy": 0.014277021164561372
+    },
+    "scenario_names": [
+      "baseline",
+      "maker_rebate",
+      "taker_fee",
+      "latency_5ms",
+      "latency_50ms",
+      "volatility_low",
+      "volatility_high",
+      "toxicity_moderate",
+      "toxicity_heavy"
+    ],
+    "phase7_results_sha256": "8b6164ec1b3fb7146ea1d6f8da933f3d3a97e7fe764d9d39029940a619abc996"
+  },
+  "validation_history": [
+    {
+      "episode": 0,
+      "mean_learning_reward": 1.0428921249621228,
+      "runs": [
+        {
+          "scenario": "baseline",
+          "seed": 300000,
+          "learning_reward": 1.9033130047861369,
+          "net_pnl": 3.6599999999998545,
+          "inventory_variance": 189.73959549596594
+        },
+        {
+          "scenario": "baseline",
+          "seed": 300001,
+          "learning_reward": -0.1332927806336317,
+          "net_pnl": 0.75,
+          "inventory_variance": 144.4462682887606
+        },
+        {
+          "scenario": "maker_rebate",
+          "seed": 300000,
+          "learning_reward": 2.437563404786136,
+          "net_pnl": 4.194250399999854,
+          "inventory_variance": 189.73959549596594
+        },
+        {
+          "scenario": "maker_rebate",
+          "seed": 300001,
+          "learning_reward": 0.33262061936636833,
+          "net_pnl": 1.2159134,
+          "inventory_variance": 144.4462682887606
+        },
+        {
+          "scenario": "taker_fee",
+          "seed": 300000,
+          "learning_reward": -0.549626995213863,
+          "net_pnl": 1.2070599999998546,
+          "inventory_variance": 189.73959549596594
+        },
+        {
+          "scenario": "taker_fee",
+          "seed": 300001,
+          "learning_reward": -1.5835827806336318,
+          "net_pnl": -0.7002900000000001,
+          "inventory_variance": 144.4462682887606
+        },
+        {
+          "scenario": "latency_5ms",
+          "seed": 300000,
+          "learning_reward": 2.1258630123626565,
+          "net_pnl": 3.6400000000003274,
+          "inventory_variance": 167.7958619974556
+        },
+        {
+          "scenario": "latency_5ms",
+          "seed": 300001,
+          "learning_reward": 0.3204729031138428,
+          "net_pnl": 0.9699999999997999,
+          "inventory_variance": 105.82952137163454
+        },
+        {
+          "scenario": "latency_50ms",
+          "seed": 300000,
+          "learning_reward": 1.9675491593795527,
+          "net_pnl": 3.3900000000003274,
+          "inventory_variance": 170.27697042675499
+        },
+        {
+          "scenario": "latency_50ms",
+          "seed": 300001,
+          "learning_reward": 0.1675855122450397,
+          "net_pnl": 1.1399999999998727,
+          "inventory_variance": 159.81293858962528
+        },
+        {
+          "scenario": "volatility_low",
+          "seed": 300000,
+          "learning_reward": -3.9110819850206333,
+          "net_pnl": 0.6700000000000728,
+          "inventory_variance": 241.06143999764947
+        },
+        {
+          "scenario": "volatility_low",
+          "seed": 300001,
+          "learning_reward": 6.697020596124759e-05,
+          "net_pnl": 1.2300000000000182,
+          "inventory_variance": 106.64406145567054
+        },
+        {
+          "scenario": "volatility_high",
+          "seed": 300000,
+          "learning_reward": 3.290180792948154,
+          "net_pnl": 3.509999999999991,
+          "inventory_variance": 28.02728228905788
+        },
+        {
+          "scenario": "volatility_high",
+          "seed": 300001,
+          "learning_reward": 3.0786016909814564,
+          "net_pnl": 3.160000000000025,
+          "inventory_variance": 13.066149271106868
+        },
+        {
+          "scenario": "toxicity_moderate",
+          "seed": 300000,
+          "learning_reward": 2.7521473714165956,
+          "net_pnl": 2.980000000000018,
+          "inventory_variance": 24.49591001581662
+        },
+        {
+          "scenario": "toxicity_moderate",
+          "seed": 300001,
+          "learning_reward": 1.6663704968122353,
+          "net_pnl": 2.560000000000173,
+          "inventory_variance": 89.9033464152742
+        },
+        {
+          "scenario": "toxicity_heavy",
+          "seed": 300000,
+          "learning_reward": 3.9981029876834038,
+          "net_pnl": 4.189999999999998,
+          "inventory_variance": 31.849675392031767
+        },
+        {
+          "scenario": "toxicity_heavy",
+          "seed": 300001,
+          "learning_reward": 0.9092048647324298,
+          "net_pnl": 2.1599999999998545,
+          "inventory_variance": 111.33232318863196
+        }
+      ]
+    },
+    {
+      "episode": 120,
+      "mean_learning_reward": 0.7536735280076416,
+      "runs": [
+        {
+          "scenario": "baseline",
+          "seed": 300000,
+          "learning_reward": -1.4464091359989826,
+          "net_pnl": -0.37000000000000455,
+          "inventory_variance": 122.0221836959886
+        },
+        {
+          "scenario": "baseline",
+          "seed": 300001,
+          "learning_reward": -0.925676434985774,
+          "net_pnl": 0.8000000000000682,
+          "inventory_variance": 155.93498235674252
+        },
+        {
+          "scenario": "maker_rebate",
+          "seed": 300000,
+          "learning_reward": -0.972166935998983,
+          "net_pnl": 0.10424219999999507,
+          "inventory_variance": 122.0221836959886
+        },
+        {
+          "scenario": "maker_rebate",
+          "seed": 300001,
+          "learning_reward": -0.5117380349857739,
+          "net_pnl": 1.2139384000000684,
+          "inventory_variance": 155.93498235674252
+        },
+        {
+          "scenario": "taker_fee",
+          "seed": 300000,
+          "learning_reward": -1.4964691359989826,
+          "net_pnl": -0.42006000000000454,
+          "inventory_variance": 122.0221836959886
+        },
+        {
+          "scenario": "taker_fee",
+          "seed": 300001,
+          "learning_reward": -1.275746434985774,
+          "net_pnl": 0.4499300000000682,
+          "inventory_variance": 155.93498235674252
+        },
+        {
+          "scenario": "latency_5ms",
+          "seed": 300000,
+          "learning_reward": -1.5740157778572013,
+          "net_pnl": -0.39000000000000057,
+          "inventory_variance": 134.7998333903518
+        },
+        {
+          "scenario": "latency_5ms",
+          "seed": 300001,
+          "learning_reward": 0.7372507644546393,
+          "net_pnl": 0.9200000000000159,
+          "inventory_variance": 18.72548698148052
+        },
+        {
+          "scenario": "latency_50ms",
+          "seed": 300000,
+          "learning_reward": -1.565630884937934,
+          "net_pnl": -0.35999999999999943,
+          "inventory_variance": 137.38851266673606
+        },
+        {
+          "scenario": "latency_50ms",
+          "seed": 300001,
+          "learning_reward": 0.8093932389432876,
+          "net_pnl": 1.0,
+          "inventory_variance": 19.987979562283464
+        },
+        {
+          "scenario": "volatility_low",
+          "seed": 300000,
+          "learning_reward": 1.722438775385303,
+          "net_pnl": 2.259999999999991,
+          "inventory_variance": 70.95915479771149
+        },
+        {
+          "scenario": "volatility_low",
+          "seed": 300001,
+          "learning_reward": -1.7490857478672734,
+          "net_pnl": 0.5799999999999841,
+          "inventory_variance": 296.36648599044753
+        },
+        {
+          "scenario": "volatility_high",
+          "seed": 300000,
+          "learning_reward": 3.7866451712155498,
+          "net_pnl": 4.3400000000001455,
+          "inventory_variance": 43.94328780753313
+        },
+        {
+          "scenario": "volatility_high",
+          "seed": 300001,
+          "learning_reward": 3.522710583843531,
+          "net_pnl": 4.2000000000000455,
+          "inventory_variance": 58.877631527309894
+        },
+        {
+          "scenario": "toxicity_moderate",
+          "seed": 300000,
+          "learning_reward": 3.5486312198891845,
+          "net_pnl": 3.67999999999995,
+          "inventory_variance": 21.413758993493893
+        },
+        {
+          "scenario": "toxicity_moderate",
+          "seed": 300001,
+          "learning_reward": 3.604541230114292,
+          "net_pnl": 3.7999999999999545,
+          "inventory_variance": 31.75840231157956
+        },
+        {
+          "scenario": "toxicity_heavy",
+          "seed": 300000,
+          "learning_reward": 5.189208663063148,
+          "net_pnl": 5.919999999999959,
+          "inventory_variance": 96.18315421402909
+        },
+        {
+          "scenario": "toxicity_heavy",
+          "seed": 300001,
+          "learning_reward": 2.162242380845291,
+          "net_pnl": 3.910000000000082,
+          "inventory_variance": 80.01294636849329
+        }
+      ]
+    },
+    {
+      "episode": 240,
+      "mean_learning_reward": 2.339339728002655,
+      "runs": [
+        {
+          "scenario": "baseline",
+          "seed": 300000,
+          "learning_reward": 2.642477826569875,
+          "net_pnl": 2.9700000000000273,
+          "inventory_variance": 54.55804859619267
+        },
+        {
+          "scenario": "baseline",
+          "seed": 300001,
+          "learning_reward": 1.49490406374998,
+          "net_pnl": 1.769999999999996,
+          "inventory_variance": 45.09639168234695
+        },
+        {
+          "scenario": "maker_rebate",
+          "seed": 300000,
+          "learning_reward": 3.184706826569875,
+          "net_pnl": 3.512229000000027,
+          "inventory_variance": 54.55804859619267
+        },
+        {
+          "scenario": "maker_rebate",
+          "seed": 300001,
+          "learning_reward": 1.9848038637499799,
+          "net_pnl": 2.259899799999996,
+          "inventory_variance": 45.09639168234695
+        },
+        {
+          "scenario": "taker_fee",
+          "seed": 300000,
+          "learning_reward": 2.392177826569875,
+          "net_pnl": 2.719700000000027,
+          "inventory_variance": 54.55804859619267
+        },
+        {
+          "scenario": "taker_fee",
+          "seed": 300001,
+          "learning_reward": 1.44489406374998,
+          "net_pnl": 1.7199899999999961,
+          "inventory_variance": 45.09639168234695
+        },
+        {
+          "scenario": "latency_5ms",
+          "seed": 300000,
+          "learning_reward": 2.5952047802205884,
+          "net_pnl": 2.900000000000034,
+          "inventory_variance": 50.682316909279
+        },
+        {
+          "scenario": "latency_5ms",
+          "seed": 300001,
+          "learning_reward": 1.354507530735738,
+          "net_pnl": 1.5699999999999932,
+          "inventory_variance": 35.4436482213483
+        },
+        {
+          "scenario": "latency_50ms",
+          "seed": 300000,
+          "learning_reward": 2.2213128158544775,
+          "net_pnl": 2.5299999999999727,
+          "inventory_variance": 50.74596197581873
+        },
+        {
+          "scenario": "latency_50ms",
+          "seed": 300001,
+          "learning_reward": 1.2959992264040456,
+          "net_pnl": 1.6,
+          "inventory_variance": 49.224237669176915
+        },
+        {
+          "scenario": "volatility_low",
+          "seed": 300000,
+          "learning_reward": 1.5879665581378684,
+          "net_pnl": 2.0599999999999454,
+          "inventory_variance": 75.02589118387812
+        },
+        {
+          "scenario": "volatility_low",
+          "seed": 300001,
+          "learning_reward": 0.9219374566983987,
+          "net_pnl": 1.4399999999999977,
+          "inventory_variance": 73.4758658982056
+        },
+        {
+          "scenario": "volatility_high",
+          "seed": 300000,
+          "learning_reward": 3.417332659458378,
+          "net_pnl": 3.5700000000000074,
+          "inventory_variance": 20.594327076033437
+        },
+        {
+          "scenario": "volatility_high",
+          "seed": 300001,
+          "learning_reward": 2.9000831669663754,
+          "net_pnl": 3.009999999999991,
+          "inventory_variance": 18.312147620470082
+        },
+        {
+          "scenario": "toxicity_moderate",
+          "seed": 300000,
+          "learning_reward": 3.0499155740508277,
+          "net_pnl": 3.1700000000000017,
+          "inventory_variance": 20.014068116619402
+        },
+        {
+          "scenario": "toxicity_moderate",
+          "seed": 300001,
+          "learning_reward": 3.384299719521398,
+          "net_pnl": 3.569999999999993,
+          "inventory_variance": 30.916625106095456
+        },
+        {
+          "scenario": "toxicity_heavy",
+          "seed": 300000,
+          "learning_reward": 3.258116139075608,
+          "net_pnl": 3.42999999999995,
+          "inventory_variance": 27.902041934223274
+        },
+        {
+          "scenario": "toxicity_heavy",
+          "seed": 300001,
+          "learning_reward": 2.977475005964523,
+          "net_pnl": 3.4199999999998454,
+          "inventory_variance": 28.932014411337384
+        }
+      ]
+    },
+    {
+      "episode": 360,
+      "mean_learning_reward": 1.835993026551167,
+      "runs": [
+        {
+          "scenario": "baseline",
+          "seed": 300000,
+          "learning_reward": 1.024711195095941,
+          "net_pnl": 1.3799999999998818,
+          "inventory_variance": 56.48175109730894
+        },
+        {
+          "scenario": "baseline",
+          "seed": 300001,
+          "learning_reward": 0.5497772407142629,
+          "net_pnl": 0.7799999999999727,
+          "inventory_variance": 24.134305705985252
+        },
+        {
+          "scenario": "maker_rebate",
+          "seed": 300000,
+          "learning_reward": 1.484955995095941,
+          "net_pnl": 1.8402447999998817,
+          "inventory_variance": 56.48175109730894
+        },
+        {
+          "scenario": "maker_rebate",
+          "seed": 300001,
+          "learning_reward": 0.891706040714263,
+          "net_pnl": 1.1219287999999727,
+          "inventory_variance": 24.134305705985252
+        },
+        {
+          "scenario": "taker_fee",
+          "seed": 300000,
+          "learning_reward": 0.42399119509594096,
+          "net_pnl": 0.7792799999998817,
+          "inventory_variance": 56.48175109730894
+        },
+        {
+          "scenario": "taker_fee",
+          "seed": 300001,
+          "learning_reward": -0.20037275928573703,
+          "net_pnl": 0.02984999999997273,
+          "inventory_variance": 24.134305705985252
+        },
+        {
+          "scenario": "latency_5ms",
+          "seed": 300000,
+          "learning_reward": 0.9793020144612572,
+          "net_pnl": 1.3500000000000227,
+          "inventory_variance": 58.09506884171624
+        },
+        {
+          "scenario": "latency_5ms",
+          "seed": 300001,
+          "learning_reward": 0.7506810804428339,
+          "net_pnl": 0.9500000000000455,
+          "inventory_variance": 22.68911132895863
+        },
+        {
+          "scenario": "latency_50ms",
+          "seed": 300000,
+          "learning_reward": 1.610268448806886,
+          "net_pnl": 2.019999999999982,
+          "inventory_variance": 64.73983219737698
+        },
+        {
+          "scenario": "latency_50ms",
+          "seed": 300001,
+          "learning_reward": 0.8169182335307889,
+          "net_pnl": 1.0,
+          "inventory_variance": 19.196661198507712
+        },
+        {
+          "scenario": "volatility_low",
+          "seed": 300000,
+          "learning_reward": 1.2601252799016465,
+          "net_pnl": 1.6600000000000819,
+          "inventory_variance": 66.37653396888565
+        },
+        {
+          "scenario": "volatility_low",
+          "seed": 300001,
+          "learning_reward": 0.20995925246582048,
+          "net_pnl": 0.5099999999999909,
+          "inventory_variance": 16.714145464484027
+        },
+        {
+          "scenario": "volatility_high",
+          "seed": 300000,
+          "learning_reward": 3.6442116457703566,
+          "net_pnl": 3.7900000000000773,
+          "inventory_variance": 22.096838483606508
+        },
+        {
+          "scenario": "volatility_high",
+          "seed": 300001,
+          "learning_reward": 4.83811210752655,
+          "net_pnl": 4.96999999999997,
+          "inventory_variance": 21.387866412988355
+        },
+        {
+          "scenario": "toxicity_moderate",
+          "seed": 300000,
+          "learning_reward": 2.933379102011893,
+          "net_pnl": 3.160000000000082,
+          "inventory_variance": 35.294354573535756
+        },
+        {
+          "scenario": "toxicity_moderate",
+          "seed": 300001,
+          "learning_reward": 2.815033753333149,
+          "net_pnl": 3.0800000000001546,
+          "inventory_variance": 38.03380234172445
+        },
+        {
+          "scenario": "toxicity_heavy",
+          "seed": 300000,
+          "learning_reward": 4.583081294595818,
+          "net_pnl": 4.809999999999945,
+          "inventory_variance": 36.04866658891362
+        },
+        {
+          "scenario": "toxicity_heavy",
+          "seed": 300001,
+          "learning_reward": 4.432033357643392,
+          "net_pnl": 4.729999999999791,
+          "inventory_variance": 25.443994750512964
+        }
+      ]
+    },
+    {
+      "episode": 480,
+      "mean_learning_reward": 2.445405070507836,
+      "runs": [
+        {
+          "scenario": "baseline",
+          "seed": 300000,
+          "learning_reward": 2.4882967887139804,
+          "net_pnl": 2.8600000000000136,
+          "inventory_variance": 51.52439345045665
+        },
+        {
+          "scenario": "baseline",
+          "seed": 300001,
+          "learning_reward": 1.6408332966633388,
+          "net_pnl": 1.92999999999995,
+          "inventory_variance": 47.98467559882599
+        },
+        {
+          "scenario": "maker_rebate",
+          "seed": 300000,
+          "learning_reward": 3.05857078871398,
+          "net_pnl": 3.430274000000013,
+          "inventory_variance": 51.52439345045665
+        },
+        {
+          "scenario": "maker_rebate",
+          "seed": 300001,
+          "learning_reward": 2.080751496663339,
+          "net_pnl": 2.36991819999995,
+          "inventory_variance": 47.98467559882599
+        },
+        {
+          "scenario": "taker_fee",
+          "seed": 300000,
+          "learning_reward": 2.2379967887139802,
+          "net_pnl": 2.6097000000000135,
+          "inventory_variance": 51.52439345045665
+        },
+        {
+          "scenario": "taker_fee",
+          "seed": 300001,
+          "learning_reward": 1.4407932966633388,
+          "net_pnl": 1.72995999999995,
+          "inventory_variance": 47.98467559882599
+        },
+        {
+          "scenario": "latency_5ms",
+          "seed": 300000,
+          "learning_reward": 2.546197174803619,
+          "net_pnl": 2.9200000000000728,
+          "inventory_variance": 48.40036891997188
+        },
+        {
+          "scenario": "latency_5ms",
+          "seed": 300001,
+          "learning_reward": 1.3662186316963552,
+          "net_pnl": 1.6899999999999409,
+          "inventory_variance": 53.85738077673029
+        },
+        {
+          "scenario": "latency_50ms",
+          "seed": 300000,
+          "learning_reward": 2.5025234202155233,
+          "net_pnl": 2.8600000000000136,
+          "inventory_variance": 47.913658314236784
+        },
+        {
+          "scenario": "latency_50ms",
+          "seed": 300001,
+          "learning_reward": 1.5823112345668893,
+          "net_pnl": 1.8999999999999773,
+          "inventory_variance": 52.745530466458156
+        },
+        {
+          "scenario": "volatility_low",
+          "seed": 300000,
+          "learning_reward": 1.6605812446437045,
+          "net_pnl": 2.2899999999999636,
+          "inventory_variance": 78.37423109626928
+        },
+        {
+          "scenario": "volatility_low",
+          "seed": 300001,
+          "learning_reward": 1.0094961346551012,
+          "net_pnl": 1.5199999999999818,
+          "inventory_variance": 76.06658651211956
+        },
+        {
+          "scenario": "volatility_high",
+          "seed": 300000,
+          "learning_reward": 3.7580946293445376,
+          "net_pnl": 4.050000000000182,
+          "inventory_variance": 35.75534037228604
+        },
+        {
+          "scenario": "volatility_high",
+          "seed": 300001,
+          "learning_reward": 3.95813913011193,
+          "net_pnl": 4.060000000000002,
+          "inventory_variance": 16.049961111657325
+        },
+        {
+          "scenario": "toxicity_moderate",
+          "seed": 300000,
+          "learning_reward": 3.3677169910298552,
+          "net_pnl": 3.46,
+          "inventory_variance": 15.380497413732627
+        },
+        {
+          "scenario": "toxicity_moderate",
+          "seed": 300001,
+          "learning_reward": 2.6641171470189335,
+          "net_pnl": 2.95,
+          "inventory_variance": 35.00886471911478
+        },
+        {
+          "scenario": "toxicity_heavy",
+          "seed": 300000,
+          "learning_reward": 3.993486869657852,
+          "net_pnl": 4.169999999999959,
+          "inventory_variance": 27.965243902789297
+        },
+        {
+          "scenario": "toxicity_heavy",
+          "seed": 300001,
+          "learning_reward": 2.661166205264792,
+          "net_pnl": 3.130000000000109,
+          "inventory_variance": 30.301596175436792
+        }
+      ]
+    },
+    {
+      "episode": 600,
+      "mean_learning_reward": 2.4665972974120485,
+      "runs": [
+        {
+          "scenario": "baseline",
+          "seed": 300000,
+          "learning_reward": 2.1838098674762545,
+          "net_pnl": 2.400000000000034,
+          "inventory_variance": 32.00296434729753
+        },
+        {
+          "scenario": "baseline",
+          "seed": 300001,
+          "learning_reward": 1.860757661632786,
+          "net_pnl": 2.0900000000000034,
+          "inventory_variance": 38.03506159327023
+        },
+        {
+          "scenario": "maker_rebate",
+          "seed": 300000,
+          "learning_reward": 2.7260698674762542,
+          "net_pnl": 2.942260000000034,
+          "inventory_variance": 32.00296434729753
+        },
+        {
+          "scenario": "maker_rebate",
+          "seed": 300001,
+          "learning_reward": 2.340655861632786,
+          "net_pnl": 2.5698982000000035,
+          "inventory_variance": 38.03506159327023
+        },
+        {
+          "scenario": "taker_fee",
+          "seed": 300000,
+          "learning_reward": 2.0336298674762543,
+          "net_pnl": 2.249820000000034,
+          "inventory_variance": 32.00296434729753
+        },
+        {
+          "scenario": "taker_fee",
+          "seed": 300001,
+          "learning_reward": 1.760737661632786,
+          "net_pnl": 1.9899800000000034,
+          "inventory_variance": 38.03506159327023
+        },
+        {
+          "scenario": "latency_5ms",
+          "seed": 300000,
+          "learning_reward": 2.453917955896289,
+          "net_pnl": 2.7100000000000364,
+          "inventory_variance": 38.88117646685481
+        },
+        {
+          "scenario": "latency_5ms",
+          "seed": 300001,
+          "learning_reward": 1.8430635970329576,
+          "net_pnl": 2.04,
+          "inventory_variance": 31.840241760807142
+        },
+        {
+          "scenario": "latency_50ms",
+          "seed": 300000,
+          "learning_reward": 2.8745772002535515,
+          "net_pnl": 3.1200000000000045,
+          "inventory_variance": 37.735561368548055
+        },
+        {
+          "scenario": "latency_50ms",
+          "seed": 300001,
+          "learning_reward": 1.8384491498019166,
+          "net_pnl": 2.07,
+          "inventory_variance": 38.414847596290976
+        },
+        {
+          "scenario": "volatility_low",
+          "seed": 300000,
+          "learning_reward": 1.6159563310809515,
+          "net_pnl": 1.9099999999998545,
+          "inventory_variance": 34.28451019929557
+        },
+        {
+          "scenario": "volatility_low",
+          "seed": 300001,
+          "learning_reward": 1.085017127087093,
+          "net_pnl": 1.4300000000000068,
+          "inventory_variance": 49.22117533079847
+        },
+        {
+          "scenario": "volatility_high",
+          "seed": 300000,
+          "learning_reward": 3.5068517323716497,
+          "net_pnl": 3.6800000000000637,
+          "inventory_variance": 24.0958568609014
+        },
+        {
+          "scenario": "volatility_high",
+          "seed": 300001,
+          "learning_reward": 3.4097013116679453,
+          "net_pnl": 3.5,
+          "inventory_variance": 14.19395014976266
+        },
+        {
+          "scenario": "toxicity_moderate",
+          "seed": 300000,
+          "learning_reward": 2.8658280192924237,
+          "net_pnl": 2.9599999999999937,
+          "inventory_variance": 10.737399992224315
+        },
+        {
+          "scenario": "toxicity_moderate",
+          "seed": 300001,
+          "learning_reward": 2.9519518248861507,
+          "net_pnl": 3.0799999999999983,
+          "inventory_variance": 19.56241552890259
+        },
+        {
+          "scenario": "toxicity_heavy",
+          "seed": 300000,
+          "learning_reward": 4.029164058096325,
+          "net_pnl": 4.189999999999998,
+          "inventory_variance": 24.013491495859554
+        },
+        {
+          "scenario": "toxicity_heavy",
+          "seed": 300001,
+          "learning_reward": 3.0186122586224977,
+          "net_pnl": 3.3900000000001,
+          "inventory_variance": 24.57922150275723
+        }
+      ]
+    },
+    {
+      "episode": 720,
+      "mean_learning_reward": 2.4026724021420987,
+      "runs": [
+        {
+          "scenario": "baseline",
+          "seed": 300000,
+          "learning_reward": 1.8277304439211703,
+          "net_pnl": 1.95,
+          "inventory_variance": 11.135502716108109
+        },
+        {
+          "scenario": "baseline",
+          "seed": 300001,
+          "learning_reward": 1.5601943375681064,
+          "net_pnl": 1.7300000000000182,
+          "inventory_variance": 14.161485077981983
+        },
+        {
+          "scenario": "maker_rebate",
+          "seed": 300000,
+          "learning_reward": 2.23995344392117,
+          "net_pnl": 2.3622229999999997,
+          "inventory_variance": 11.135502716108109
+        },
+        {
+          "scenario": "maker_rebate",
+          "seed": 300001,
+          "learning_reward": 1.8721705375681066,
+          "net_pnl": 2.0419762000000183,
+          "inventory_variance": 14.161485077981983
+        },
+        {
+          "scenario": "taker_fee",
+          "seed": 300000,
+          "learning_reward": 1.8277304439211703,
+          "net_pnl": 1.95,
+          "inventory_variance": 11.135502716108109
+        },
+        {
+          "scenario": "taker_fee",
+          "seed": 300001,
+          "learning_reward": 1.3601543375681064,
+          "net_pnl": 1.5299600000000182,
+          "inventory_variance": 14.161485077981983
+        },
+        {
+          "scenario": "latency_5ms",
+          "seed": 300000,
+          "learning_reward": 1.705882624055009,
+          "net_pnl": 1.83,
+          "inventory_variance": 11.57567735897258
+        },
+        {
+          "scenario": "latency_5ms",
+          "seed": 300001,
+          "learning_reward": 1.0649667197143742,
+          "net_pnl": 1.25,
+          "inventory_variance": 12.945211196515604
+        },
+        {
+          "scenario": "latency_50ms",
+          "seed": 300000,
+          "learning_reward": 2.0669329708872137,
+          "net_pnl": 2.18,
+          "inventory_variance": 12.766110066470247
+        },
+        {
+          "scenario": "latency_50ms",
+          "seed": 300001,
+          "learning_reward": 1.362513343393685,
+          "net_pnl": 1.5600000000000023,
+          "inventory_variance": 17.569271816704386
+        },
+        {
+          "scenario": "volatility_low",
+          "seed": 300000,
+          "learning_reward": 1.0507660924060878,
+          "net_pnl": 1.2200000000000273,
+          "inventory_variance": 19.912976264615132
+        },
+        {
+          "scenario": "volatility_low",
+          "seed": 300001,
+          "learning_reward": 0.5284655227406693,
+          "net_pnl": 0.710000000000008,
+          "inventory_variance": 11.053766651245386
+        },
+        {
+          "scenario": "volatility_high",
+          "seed": 300000,
+          "learning_reward": 4.262212603834331,
+          "net_pnl": 4.349999999999994,
+          "inventory_variance": 13.953536991694607
+        },
+        {
+          "scenario": "volatility_high",
+          "seed": 300001,
+          "learning_reward": 2.443040754982388,
+          "net_pnl": 2.599999999999909,
+          "inventory_variance": 19.76081635795452
+        },
+        {
+          "scenario": "toxicity_moderate",
+          "seed": 300000,
+          "learning_reward": 4.2941388591683936,
+          "net_pnl": 4.400000000000091,
+          "inventory_variance": 7.398283214171759
+        },
+        {
+          "scenario": "toxicity_moderate",
+          "seed": 300001,
+          "learning_reward": 3.732268734665408,
+          "net_pnl": 3.939999999999941,
+          "inventory_variance": 10.935658383371198
+        },
+        {
+          "scenario": "toxicity_heavy",
+          "seed": 300000,
+          "learning_reward": 5.235576716024187,
+          "net_pnl": 5.390000000000015,
+          "inventory_variance": 17.12184479929674
+        },
+        {
+          "scenario": "toxicity_heavy",
+          "seed": 300001,
+          "learning_reward": 4.813404752218204,
+          "net_pnl": 5.149999999999977,
+          "inventory_variance": 13.466793444499274
+        }
+      ]
+    }
+  ],
+  "training": {
+    "environment_steps": 86400,
+    "optimization_steps": 85401,
+    "final_epsilon": 0.050000000000000044,
+    "replay_size": 50000,
+    "mean_last_1000_loss": 0.004022265804116614,
+    "mean_episode_reward": 2.20952799677464,
+    "action_counts": [
+      4747,
+      4896,
+      5087,
+      16750,
+      18683,
+      22144,
+      4224,
+      4515,
+      5354
+    ],
+    "elapsed_wall_seconds": 109.05250525000156
+  }
+}

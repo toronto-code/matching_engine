@@ -233,6 +233,16 @@ if(LOB_BUILD_PYTHON_BINDINGS)
       evaluation_python_tests
       PROPERTIES ENVIRONMENT "PYTHONPATH=$<TARGET_FILE_DIR:lobsim>"
     )
+    add_test(
+      NAME learned_mm_python_tests
+      COMMAND
+        "${Python_EXECUTABLE}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/sim/tests/test_learned_mm.py"
+    )
+    set_tests_properties(
+      learned_mm_python_tests
+      PROPERTIES ENVIRONMENT "PYTHONPATH=$<TARGET_FILE_DIR:lobsim>"
+    )
   endif()
 endif()
 

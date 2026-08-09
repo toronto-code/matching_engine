@@ -5,6 +5,7 @@ from __future__ import annotations
 import bisect
 import heapq
 import math
+from collections import deque
 from dataclasses import dataclass
 from decimal import Decimal
 from typing import Sequence
@@ -12,7 +13,7 @@ from typing import Sequence
 import numpy as np
 from scipy import stats
 
-from sim.baseline_mm import MarketMakingPolicy, Quote
+from sim.baseline_mm import MarketMakingPolicy, MarketState, Quote
 from sim.order_flow import FlowConfig, FlowEvent, ResearchEngine, Side, SyntheticFlow
 from sim.regimes import FeeSchedule
 
@@ -88,6 +89,8 @@ class EvaluationRun:
     quote_decisions: int
     quote_arrivals: int
     final_mid_ticks: int
+    inventory_penalty_cost: float
+    learning_reward: float
 
 
 @dataclass(frozen=True, slots=True)
@@ -152,6 +155,8 @@ def run_regime_simulation(
     fees: FeeSchedule,
     markout_seconds: float = 1.0,
     pnl_sampling_seconds: float = 1.0,
+    observation_lookback_seconds: float = 5.0,
+    inventory_penalty_rate: float = 0.0,
 ) -> EvaluationRun:
     """Run one delayed cancel/replace strategy against one generated flow path.
 
@@ -165,6 +170,12 @@ def run_regime_simulation(
     latency = _finite(quote_latency_seconds, "quote_latency_seconds")
     markout = _positive(markout_seconds, "markout_seconds")
     sampling = _positive(pnl_sampling_seconds, "pnl_sampling_seconds")
+    observation_lookback = _positive(
+        observation_lookback_seconds, "observation_lookback_seconds"
+    )
+    penalty_rate = _finite(inventory_penalty_rate, "inventory_penalty_rate")
+    if penalty_rate < 0:
+        raise ValueError("inventory_penalty_rate must be non-negative")
     if latency < 0 or latency >= quote_interval:
         raise ValueError("quote latency must be in [0, quote_interval_seconds)")
     if isinstance(quote_quantity, bool) or not isinstance(quote_quantity, int):
@@ -205,8 +216,13 @@ def run_regime_simulation(
     quote_decisions = 0
     quote_arrivals = 0
     fills: list[tuple[float, Side, int, int]] = []
+    recent_mid_moves: deque[tuple[float, float]] = deque()
+    recent_signed_fills: deque[tuple[float, int]] = deque()
     equity_times = [0.0]
     equity_values = [0.0]
+    reward_started = False
+    reward_equity = 0.0
+    reward_inventory_square_integral = 0.0
 
     def advance(timestamp: float) -> None:
         nonlocal current_time, inventory_integral, inventory_square_integral
@@ -247,6 +263,7 @@ def run_regime_simulation(
         else:
             raise RuntimeError(f"unknown liquidity role: {liquidity}")
         fills.append((current_time, side, quantity, price_ticks))
+        recent_signed_fills.append((current_time, direction * quantity))
 
     def apply_external_trades(trades: Sequence[dict[str, object]]) -> None:
         for trade in trades:
@@ -269,6 +286,10 @@ def run_regime_simulation(
     def apply_external_event(event: FlowEvent) -> None:
         nonlocal current_mid_ticks
         if event.kind == "mid_move":
+            price_change = (
+                event.mid_ticks_after - event.mid_ticks_before
+            ) * tick
+            recent_mid_moves.append((event.timestamp, price_change**2))
             current_mid_ticks = event.mid_ticks_after
             return
         if event.kind == "cancel":
@@ -307,14 +328,82 @@ def run_regime_simulation(
             return
         raise RuntimeError(f"unknown flow event kind: {event.kind}")
 
-    def form_quote_decision(timestamp: float) -> None:
-        nonlocal decision_sequence, quote_decisions
-        decision = policy.quote(
-            mid_price=current_mid_ticks * tick,
-            inventory=inventory,
-            time=timestamp,
-            horizon=duration,
+    def market_state(timestamp: float) -> MarketState:
+        cutoff = timestamp - observation_lookback
+        while recent_mid_moves and recent_mid_moves[0][0] < cutoff:
+            recent_mid_moves.popleft()
+        while recent_signed_fills and recent_signed_fills[0][0] < cutoff:
+            recent_signed_fills.popleft()
+
+        elapsed = min(timestamp, observation_lookback)
+        realized_volatility = (
+            math.sqrt(
+                math.fsum(value for _, value in recent_mid_moves) / elapsed
+            )
+            if elapsed > 0
+            else 0.0
         )
+        recent_flow = (
+            math.fsum(value for _, value in recent_signed_fills) / elapsed
+            if elapsed > 0
+            else 0.0
+        )
+        snapshot = engine.book_snapshot(depth=1)
+        bid_quantity = (
+            int(snapshot["bids"][0]["total_qty"]) if snapshot["bids"] else 0
+        )
+        ask_quantity = (
+            int(snapshot["asks"][0]["total_qty"]) if snapshot["asks"] else 0
+        )
+        displayed_quantity = bid_quantity + ask_quantity
+        imbalance = (
+            (bid_quantity - ask_quantity) / displayed_quantity
+            if displayed_quantity
+            else 0.0
+        )
+        return MarketState(
+            inventory=inventory,
+            time_to_horizon=duration - timestamp,
+            short_term_volatility=realized_volatility,
+            book_imbalance=imbalance,
+            recent_fill_flow=recent_flow,
+        )
+
+    def emit_reward(*, terminal_equity: float, terminal: bool) -> None:
+        if not reward_started:
+            return
+        callback = getattr(policy, "observe_reward", None)
+        if callback is None:
+            return
+        inventory_cost = penalty_rate * (
+            inventory_square_integral - reward_inventory_square_integral
+        )
+        callback(
+            terminal_equity - reward_equity - inventory_cost,
+            terminal=terminal,
+        )
+
+    def form_quote_decision(timestamp: float) -> None:
+        nonlocal decision_sequence, quote_decisions, reward_started
+        nonlocal reward_equity, reward_inventory_square_integral
+        emit_reward(terminal_equity=current_equity(), terminal=False)
+        state = market_state(timestamp)
+        quote_with_state = getattr(policy, "quote_with_state", None)
+        if quote_with_state is None:
+            decision = policy.quote(
+                mid_price=current_mid_ticks * tick,
+                inventory=inventory,
+                time=timestamp,
+                horizon=duration,
+            )
+        else:
+            decision = quote_with_state(
+                mid_price=current_mid_ticks * tick,
+                inventory=inventory,
+                time=timestamp,
+                horizon=duration,
+                state=state,
+            )
         bid_ticks, ask_ticks = _decision_ticks(engine, decision, tick_size=tick)
         decision_sequence += 1
         heapq.heappush(
@@ -327,6 +416,9 @@ def run_regime_simulation(
             ),
         )
         quote_decisions += 1
+        reward_started = True
+        reward_equity = current_equity()
+        reward_inventory_square_integral = inventory_square_integral
 
     def arrive_quote(pending_quote: _PendingQuote) -> None:
         nonlocal quote_arrivals
@@ -401,6 +493,9 @@ def run_regime_simulation(
     net_pnl = (
         gross_marked_pnl - maker_fees - taker_fees - terminal_hedge_fee
     )
+    inventory_penalty_cost = penalty_rate * inventory_square_integral
+    learning_reward = net_pnl - inventory_penalty_cost
+    emit_reward(terminal_equity=net_pnl, terminal=True)
 
     equity_values[-1] = net_pnl
     equity_array = np.asarray(equity_values, dtype=np.float64)
@@ -466,6 +561,8 @@ def run_regime_simulation(
         quote_decisions=quote_decisions,
         quote_arrivals=quote_arrivals,
         final_mid_ticks=final_mid_ticks,
+        inventory_penalty_cost=inventory_penalty_cost,
+        learning_reward=learning_reward,
     )
 
 
