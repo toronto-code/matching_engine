@@ -4,7 +4,7 @@ This repository is a research and benchmarking simulator for studying limit-orde
 
 ## Current status
 
-Phase 6 adds a from-formula Avellaneda--Stoikov market maker, simulator-native volatility and fill-intensity calibration, fixed-spread and naive linear-skew controls, and a 50-path paired comparison with bootstrap confidence intervals. Modify/cancel-replace, IOC/FOK, learned strategies, broader market-making regimes, and real-data replay remain deliberately deferred.
+Phase 7 adds a four-dimension one-factor-at-a-time regime study with explicit fee and delayed cancel/replace semantics, 30 matched seeds per cell, six predeclared metrics, bootstrap confidence intervals, and paired Wilcoxon inference. Modify/cancel-replace, IOC/FOK, learned strategies, full-factorial interactions, and real-data replay remain deliberately deferred.
 
 ## Phase 1 semantics
 
@@ -145,6 +145,28 @@ units versus fixed-spread quoting (paired bootstrap 95% interval
 `[18.669, 29.027]` in magnitude), while the paired P&L interval included zero.
 See the full [methodology, results, raw-data links, and limitations](results/experiments/phase6_baseline_mm_report.md).
 
+## Regime-grid study
+
+Run the fee, latency, volatility, and toxicity OFAT sweeps with:
+
+```bash
+CXX=/opt/homebrew/opt/llvm/bin/clang++ \
+AR=/usr/bin/ar RANLIB=/usr/bin/ranlib \
+PYTHON=.venv/bin/python scripts/run_experiment_grid.sh
+```
+
+Every displayed cell contains 30 matched seeds per strategy.  The study reports
+net P&L, a non-annualized reward-to-variance ratio, maximum drawdown,
+time-weighted inventory variance, fill rate, and one-second signed markout.
+Mean intervals use 10,000 fixed-seed bootstrap resamples; A--S comparisons use
+paired Wilcoxon tests with within-cell/metric Holm correction.
+
+Under high volatility, A--S inventory variance is significantly below both
+fixed and linear-skew controls.  Under heavy toxic flow it is not distinguishable
+from linear skew on P&L, drawdown, inventory variance, reward-to-variance, or
+markout.  See the full [experimental protocol, per-dimension tables and plots,
+statistics, and limitations](results/experiments/phase7_experimental_design_report.md).
+
 ## Correctness and fuzzing
 
 The Catch2 suite covers limit and market submissions, exact cancellation, resting-price execution, price-time priority, partial fills, multi-level walks, exact and partial book exhaustion, failed cancellation, snapshots, event tails, and deterministic replay. A separate randomized test compares every event, trade, and full book snapshot against a flat-vector reference model after each of 60,000 operations. Its per-operation checks include the uncrossed-book invariant, aggregate and total resting-quantity conservation, unique active ids, and a bijection between active ids and visible orders.
@@ -182,7 +204,7 @@ The recorded Apple M1 study compares the exact original standard-allocator book 
 - `engine/`: C++ matching-engine library, replay executable, tests, and fuzz target
 - `bindings/`: pybind11 module and independent Python API tests
 - `bench/`: throughput and latency benchmark entry points
-- `sim/`: synthetic order flow and classical market-making research layer
+- `sim/`: synthetic flow, classical market making, regimes, and statistical evaluation
 - `scripts/`: repeatable checks and experiment entry points
 - `notebooks/`: results analysis
 - `results/`: benchmark and experiment artifacts

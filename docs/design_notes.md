@@ -265,6 +265,69 @@ inventory by `-0.833` (`[-1.439, -0.214]`) and P&L by `-0.111`
 (`[-0.387, 0.174]`).  The raw study and all limitations are recorded in
 `results/experiments/phase6_baseline_mm_report.md`.
 
+## Phase 7 — Experimental design and statistics
+
+### OFAT construction and reuse
+
+The grid contains fee, added-latency, volatility, and flow-toxicity sweeps with
+three levels each.  The common zero-fee/zero-latency/medium-volatility/non-toxic
+baseline is simulated once and reused in each dimension, giving twelve
+displayed cells from nine unique execution scenarios.  This prevents identical
+cells from acquiring different Monte Carlo noise or different bootstrap
+intervals merely because they were rerun.
+
+Toxicity is varied while expected mid-move variance is held approximately
+constant.  With eight base market arrivals per second, toxic probabilities
+`0`, `0.05`, and `0.15` add expected predictive move rates `0`, `0.4`, and
+`1.2`; independent mid-move rates are reduced from `2.0` to `1.6` and `0.8`.
+The resulting long-path sigma estimates differ by less than 1.3%.
+
+### Latency and fee semantics
+
+At each refresh, a quote is passive relative to the decision-time book.  The
+old quote remains live until the delayed cancel/replace reaches the engine.
+The replacement keeps its decided price rather than being reclamped on
+arrival, so a sufficiently stale order can cross, execute as taker, and incur
+taker fees.  A deterministic test forces this path.  Latency must remain below
+the refresh interval so pending replacements do not overtake one another.
+
+Maker fees are charged on maker execution notional; negative values are
+rebates.  Taker fees apply to stale crossing execution and to a terminal hedge
+of residual inventory at the final reference mid.  The latter deliberately
+isolates inventory-dependent fee exposure but omits hedge spread and impact.
+
+### Metric and inference definitions
+
+Cash remains integer ticks while percentage fees are accumulated in price
+units.  Event-time marked equity produces maximum drawdown.  Exact integrals of
+`q` and `q^2` between events produce time-weighted inventory variance.  The
+reward-to-variance ratio is mean one-second marked-P&L increment divided by its
+sample variance; it is neither annualized nor labeled a Sharpe ratio.  Signed
+markout compares fill price to the reference mid exactly one second later and
+excludes right-censored terminal fills.
+
+Each cell retains 30 matched seeds per strategy.  Every metric mean gets a
+10,000-resample percentile bootstrap interval.  A--S versus each control uses
+a two-sided Wilcoxon signed-rank test on paired seeds; Holm correction covers
+the two comparisons within each cell/metric.  Raw runs, not only aggregates,
+are versioned.
+
+### Supported and unsupported conclusions
+
+In the high-volatility cell, A--S inventory variance is distinguishably below
+fixed by `157.954` units squared (paired 95% interval
+`[97.233, 232.912]` in magnitude, Holm `p=3.73e-9`) and below linear skew by
+`32.425` (`[23.772, 41.439]`, Holm `p=8.01e-8`).  It earns lower mean P&L in
+exchange for that risk reduction.
+
+Under heavy toxic flow, A--S has no distinguishable advantage over linear skew
+on P&L, reward-to-variance, drawdown, inventory variance, or markout.  Its
+signed markout falls from `0.011234` to `0.008938` as toxicity increases even
+though extra burst fills raise P&L.  The experiment therefore supports a
+regime-dependent inventory-risk claim, not general superiority.  Complete
+tables, plots, tests, and limitations are in
+`results/experiments/phase7_experimental_design_report.md`.
+
 ## Future decision log
 
 Later-phase design choices will be appended here when they are implemented and validated.
