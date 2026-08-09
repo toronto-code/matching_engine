@@ -9,6 +9,7 @@
 /results/fuzz/logs/
 
 # Python-generated files
+.venv/
 __pycache__/
 *.py[cod]
 .pytest_cache/

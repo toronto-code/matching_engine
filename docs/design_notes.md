@@ -176,6 +176,36 @@ The Python round-trip test implements its own flat dictionary/list FIFO oracle. 
 
 Boundary tests use a quantity above `2^53`, a 16-decimal-place price, the maximum signed 64-bit tick count, a deliberately off-tick decimal, an off-tick computed float, and integer overflows. A reduced Python decimal context separately verifies that returned prices retain all digits. Reset tests require identical ids and canonical state hashes after repeating the same commands with the same seed.
 
+## Phase 5 — Synthetic order flow
+
+### Stochastic-process construction
+
+Limit, market, and cancel commands each have their own exponential interarrival clock. Merging those scheduled clocks in timestamp order is mathematically equivalent to sampling independent Poisson processes while retaining the originating process label. A fourth independent clock drives symmetric exogenous reference-mid moves. Zero rates disable individual processes; at least one order-command rate must remain positive.
+
+Each call to `SyntheticFlow.generate(duration, seed=...)` constructs a fresh NumPy `Generator`, so identical configuration, duration, and seed produce an identical immutable `FlowEvent` sequence without hidden state from previous calls. Price and quantity ranges, rates, probability bounds, tick alignment, seed width, and distribution-specific constraints are validated before generation.
+
+Limit sides are balanced and quotes are placed at a strictly positive tick offset from the current reference mid. Exponential offsets use `ceil(Exponential(scale))`; geometric offsets use success probability `1 / scale`, making `scale` their mean tick distance. Prices are reconstructed from tick counts without relying on the active Decimal context. Cancel arrivals carry a deterministic uniform selector rather than guessing an order id before the event reaches a particular engine state.
+
+### Engine integration
+
+`SyntheticFlow.run` deliberately requires an empty, reset Python engine. It tracks the remaining quantity of every resting order it submitted, decrements makers from the actual returned C++ trades, adds only the observed residual of a new limit order, and maps each cancel selector onto the sorted active-id set. A supposedly active id that the engine cannot cancel is a hard error. The final active-id count must equal `Engine.resting_order_count`.
+
+The run result retains generated/applied event records, exact engine outcomes, optional compact book observations, the final snapshot and canonical hash, the last reference mid, and cancel counts. Full engine snapshots are sampled only at the requested cadence; they are not part of the stochastic process or matching decision.
+
+### Toxic lead–lag semantics
+
+With probability `toxic_burst_prob` per baseline market arrival, that arrival becomes the first member of a same-side burst. The remaining market commands are inserted into the event calendar at `toxic_burst_spacing_seconds`; a same-direction reference-mid move is scheduled one spacing interval after the final burst member. Other independent arrivals may interleave naturally. A burst reaching the simulation horizon may be right-censored, and no post-horizon event is emitted.
+
+The diagnostic statistic does not inspect the internal toxic label. For every reference-mid move, it sums signed market quantity in a fixed 10 ms lookback window and multiplies by the subsequent move direction, then averages across moves. Thus baseline and toxic paths are measured using the same observable side/quantity/timestamp/mid data.
+
+### Verification and limitations
+
+Tests check deterministic paths, invalid configurations, Poisson count deviations, exponential interarrival goodness-of-fit, exponential and geometric offset behavior, structural toxic-burst ordering, deterministic engine outcomes, tracker/book agreement, and a multi-replication Welch comparison. The committed diagnostic uses 40 independent seeds per group and a fixed bootstrap seed; raw replication scores remain in JSON.
+
+This process is designed for controlled experiments, not calibrated exchange realism. Quantities are uniform within configured bounds, cancellations select active generated orders uniformly, the reference mid is exogenous rather than derived from the book, and the toxic parameters intentionally produce a strong stress regime. Public tick-data replay remains an optional future realism upgrade and is not represented as completed.
+
+Full configurations, statistics, raw scores, the generated plot, and reproduction command are recorded in `results/experiments/phase5_order_flow_report.md`.
+
 ## Future decision log
 
 Later-phase design choices will be appended here when they are implemented and validated.
