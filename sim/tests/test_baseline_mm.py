@@ -70,6 +70,32 @@ class FormulaTests(unittest.TestCase):
             terminal.total_spread, 20.0 * math.log1p(0.1 / 2.0), places=14
         )
 
+    def test_spread_monotonicity_in_risk_volatility_and_liquidity(self) -> None:
+        def spread(gamma: float, sigma: float, kappa: float) -> float:
+            return AvellanedaStoikovAgent(gamma, sigma, kappa).quote(
+                mid_price=100.0, inventory=0, time=0.0, horizon=10.0
+            ).total_spread
+
+        gamma_sweep = [
+            spread(gamma, 0.5, 2.0) for gamma in (0.05, 0.1, 0.2, 0.4)
+        ]
+        sigma_sweep = [
+            spread(0.2, sigma, 2.0) for sigma in (0.1, 0.3, 0.5, 0.8)
+        ]
+        kappa_sweep = [
+            spread(0.2, 0.5, kappa) for kappa in (0.5, 1.0, 2.0, 5.0)
+        ]
+
+        self.assertTrue(
+            all(left < right for left, right in zip(gamma_sweep, gamma_sweep[1:]))
+        )
+        self.assertTrue(
+            all(left < right for left, right in zip(sigma_sweep, sigma_sweep[1:]))
+        )
+        self.assertTrue(
+            all(left > right for left, right in zip(kappa_sweep, kappa_sweep[1:]))
+        )
+
     def test_control_policies_are_structurally_distinct(self) -> None:
         fixed = FixedSpreadAgent(0.03).quote(
             mid_price=100.0, inventory=8, time=2.0, horizon=5.0

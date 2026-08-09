@@ -302,6 +302,29 @@ class PythonApiRoundTripTest(unittest.TestCase):
             self.assertEqual(context_level["price_ticks"], 7)
             self.assertEqual(context_level["price"], precise_price)
 
+    def test_invalid_python_inputs_raise_and_leave_engine_usable(self) -> None:
+        engine = lobsim.Engine(tick_size="0.01", symbol="INVALID")
+
+        for price in (0, -1, Decimal("-0.01")):
+            with self.subTest(price=price), self.assertRaisesRegex(
+                ValueError, "price must be positive"
+            ):
+                engine.submit_limit(side="buy", price=price, qty=1)
+        with self.assertRaisesRegex(ValueError, "qty must be positive"):
+            engine.submit_limit(side="buy", price=1, qty=0)
+        with self.assertRaises(OverflowError):
+            engine.submit_limit(side="buy", price=1, qty=-1)
+        with self.assertRaisesRegex(ValueError, "qty must be positive"):
+            engine.submit_market(side="sell", qty=0)
+        with self.assertRaisesRegex(ValueError, "side must be"):
+            engine.submit_market(side="BUY", qty=1)
+
+        self.assertEqual(engine.events_since(seq=0), [])
+        self.assertEqual(
+            engine.submit_limit(side="buy", price="1.00", qty=1), 1
+        )
+        self.assertEqual(engine.book_snapshot(depth=0)["sequence"], 1)
+
     def test_target_api_and_deterministic_reset(self) -> None:
         engine = lobsim.Engine(tick_size=0.01, symbol="SIM")
         order_id = engine.submit_limit(side="buy", price=100.02, qty=500)

@@ -130,6 +130,28 @@ On Apple Silicon, upstream Clang 19 and newer can emit an optional sanitizer PC-
 
 The dated command, toolchain, statistics, and crash outcome for the completed fixed-budget campaign are recorded in `results/fuzz/phase2_fuzz_report.md`.
 
+### Test cadence and long-run checks
+
+The normal `scripts/check.sh` gate contains deterministic unit/integration
+tests, the 60,000-operation differential property test, the million-event
+replay, the hand-computed golden path, and a one-simulated-hour Python research
+pipeline run. This deliberately exercises the real C++/Python boundary and the
+research accounting on every commit while keeping wall time under a minute on
+the reference host.
+
+Coverage-guided fuzzing and the 10M-operation soak remain periodic. The soak
+uses the same fixed-depth mixed workload as the latency study, discards a
+separate 200,000-operation warm-up, and measures ten consecutive one-million
+operation windows with `steady_clock`. It compares the median of the first
+three windows with the last three and treats a ratio above 2.0 as latency
+creep. Both release and ASan/UBSan variants retain the full event/trade audit
+log, so peak RSS is expected to grow with the requested operation count; leak
+safety is determined by the sanitizer result at process exit, not by assuming
+constant memory for an intentionally append-only log.
+
+The full coverage mapping, raw soak values, and latest gate/fuzzer outcomes are
+recorded in the [comprehensive test report](../results/testing/comprehensive_test_report.md).
+
 ## Phase 3 — Performance and benchmarking
 
 ### Benchmark boundary

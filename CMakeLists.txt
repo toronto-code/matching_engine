@@ -11,6 +11,7 @@ option(LOB_BUILD_TESTS "Build the C++ test suite" ON)
 option(LOB_BUILD_BENCHMARKS "Build benchmark executables" ON)
 option(LOB_BUILD_PYTHON_BINDINGS "Build the pybind11 research module" ON)
 option(LOB_BUILD_FUZZERS "Build libFuzzer targets (Clang only)" OFF)
+option(LOB_BUILD_SOAK "Build the periodic long-running soak harness" OFF)
 option(LOB_ENABLE_SANITIZERS "Enable AddressSanitizer and UndefinedBehaviorSanitizer" OFF)
 option(LOB_USE_PMR_BOOK "Pool allocations for order-book container nodes" ON)
 set(LOB_BENCH_VARIANT "unspecified" CACHE STRING "Benchmark variant label")
@@ -108,6 +109,7 @@ if(LOB_BUILD_TESTS)
       engine/tests/test_matching.cpp
       engine/tests/test_book_invariants.cpp
       engine/tests/test_edge_cases.cpp
+      engine/tests/test_golden_scenario.cpp
       engine/tests/test_randomized_properties.cpp
       engine/tests/test_replay.cpp
   )
@@ -168,6 +170,11 @@ if(LOB_BUILD_BENCHMARKS)
     lob_bench_latency
     PRIVATE LOB_BENCH_VARIANT="${LOB_BENCH_VARIANT}"
   )
+endif()
+
+if(LOB_BUILD_SOAK)
+  add_executable(lob_soak bench/soak_engine.cpp)
+  target_link_libraries(lob_soak PRIVATE lob::engine lob_project_options)
 endif()
 
 if(LOB_BUILD_PYTHON_BINDINGS)
@@ -241,6 +248,16 @@ if(LOB_BUILD_PYTHON_BINDINGS)
     )
     set_tests_properties(
       learned_mm_python_tests
+      PROPERTIES ENVIRONMENT "PYTHONPATH=$<TARGET_FILE_DIR:lobsim>"
+    )
+    add_test(
+      NAME full_pipeline_python_tests
+      COMMAND
+        "${Python_EXECUTABLE}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/sim/tests/test_pipeline.py"
+    )
+    set_tests_properties(
+      full_pipeline_python_tests
       PROPERTIES ENVIRONMENT "PYTHONPATH=$<TARGET_FILE_DIR:lobsim>"
     )
   endif()

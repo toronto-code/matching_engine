@@ -1,7 +1,9 @@
 from __future__ import annotations
 
+import math
 import sys
 import unittest
+from bisect import bisect_right
 from collections import Counter
 from dataclasses import replace
 from pathlib import Path
@@ -215,6 +217,62 @@ class SyntheticFlowTest(unittest.TestCase):
         )
         self.assertGreater(float(np.mean(toxic_scores)), 5 * float(np.std(baseline_scores)))
         self.assertLess(float(test.pvalue), 1e-8)
+
+    def test_toxic_probability_and_post_burst_drift_match_the_model(self) -> None:
+        config = FlowConfig(
+            limit_arrival_rate=1.0,
+            market_arrival_rate=8.0,
+            cancel_rate=1.0,
+            baseline_mid_move_rate=0.8,
+            toxic_burst_prob=0.12,
+            toxic_burst_size=12,
+            toxic_burst_spacing_seconds=0.0002,
+            seed=123,
+        )
+        events = list(SyntheticFlow(config).generate(500.0))
+        base_market_arrivals = [
+            event
+            for event in events
+            if event.kind == "market"
+            and (event.burst_id is None or event.burst_index == 0)
+        ]
+        toxic_arrivals = [event for event in base_market_arrivals if event.toxic]
+        quiet_arrivals = [event for event in base_market_arrivals if not event.toxic]
+
+        observed_probability = len(toxic_arrivals) / len(base_market_arrivals)
+        standard_error = math.sqrt(
+            config.toxic_burst_prob
+            * (1.0 - config.toxic_burst_prob)
+            / len(base_market_arrivals)
+        )
+        self.assertLess(
+            abs(observed_probability - config.toxic_burst_prob),
+            4.5 * standard_error,
+        )
+
+        mid_moves = [event for event in events if event.kind == "mid_move"]
+        move_times = [event.timestamp for event in mid_moves]
+        move_values = [event.mid_ticks_after for event in mid_moves]
+        initial_mid_ticks = int(config.initial_mid_price / config.tick_size)
+
+        def aligned_drift(event) -> float:
+            index = bisect_right(move_times, event.timestamp + 0.01) - 1
+            future_mid = move_values[index] if index >= 0 else initial_mid_ticks
+            direction = 1 if event.side == "buy" else -1
+            return float(direction * (future_mid - event.mid_ticks_before))
+
+        toxic_drift = np.asarray(
+            [aligned_drift(event) for event in toxic_arrivals], dtype=np.float64
+        )
+        quiet_drift = np.asarray(
+            [aligned_drift(event) for event in quiet_arrivals], dtype=np.float64
+        )
+        drift_test = stats.ttest_ind(
+            toxic_drift, quiet_drift, equal_var=False, alternative="greater"
+        )
+        self.assertGreater(float(toxic_drift.mean()), 0.9)
+        self.assertLess(abs(float(quiet_drift.mean())), 0.02)
+        self.assertLess(float(drift_test.pvalue), 1e-12)
 
 
 if __name__ == "__main__":

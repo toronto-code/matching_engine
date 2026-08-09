@@ -17,6 +17,7 @@ import lobsim
 from sim.baseline_mm import FixedSpreadAgent
 from sim.evaluate import (
     bootstrap_mean_interval,
+    calculate_signed_markout,
     compare_paired,
     holm_adjust,
     run_regime_simulation,
@@ -99,6 +100,46 @@ class EvaluationIntegrationTests(unittest.TestCase):
         self.assertGreaterEqual(first.max_drawdown, 0.0)
         self.assertTrue(math.isfinite(first.signed_markout))
         self.assertAlmostEqual(first.adverse_selection_cost, -first.signed_markout)
+
+    def test_fixed_seed_list_reproduces_an_entire_experiment_cell(self) -> None:
+        config = self._flow()
+
+        def cell_runs():
+            return tuple(
+                run_regime_simulation(
+                    lobsim.Engine(tick_size=config.tick_size, symbol="CELL"),
+                    FixedSpreadAgent(0.01),
+                    config,
+                    strategy="fixed",
+                    seed=seed,
+                    duration_seconds=2.0,
+                    quote_interval_seconds=0.1,
+                    quote_quantity=1,
+                    quote_latency_seconds=0.0,
+                    fees=FeeSchedule("zero"),
+                    markout_seconds=0.25,
+                    pnl_sampling_seconds=0.25,
+                )
+                for seed in (11, 22, 33)
+            )
+
+        self.assertEqual(cell_runs(), cell_runs())
+
+    def test_signed_markout_matches_hand_computed_fills(self) -> None:
+        markout, quantity = calculate_signed_markout(
+            (
+                (0.5, "buy", 2, 100),
+                (1.0, "sell", 1, 103),
+                (2.5, "buy", 5, 100),
+            ),
+            (0.0, 1.0, 2.0),
+            (100, 102, 99),
+            tick_size=1.0,
+            horizon_seconds=3.0,
+            markout_seconds=1.0,
+        )
+        self.assertEqual(quantity, 3)
+        self.assertAlmostEqual(markout, 8.0 / 3.0)
 
     def test_maker_rebate_changes_only_fee_adjusted_pnl(self) -> None:
         zero = self._run(FeeSchedule("zero"))
@@ -200,6 +241,37 @@ class StatisticalTests(unittest.TestCase):
         self.assertEqual(comparison.mean_difference, 1.0)
         self.assertEqual(comparison.bootstrap_95pct_mean_difference, (1.0, 1.0))
         self.assertLess(comparison.wilcoxon_pvalue_two_sided, 0.01)
+
+    def test_bootstrap_agrees_with_large_sample_normal_interval(self) -> None:
+        values = np.random.default_rng(818).normal(loc=2.0, scale=3.0, size=4_000)
+        bootstrap = bootstrap_mean_interval(values, samples=5_000, seed=819)
+        standard_error = float(values.std(ddof=1) / math.sqrt(values.size))
+        normal = (
+            float(values.mean() - 1.96 * standard_error),
+            float(values.mean() + 1.96 * standard_error),
+        )
+        self.assertAlmostEqual(bootstrap[0], normal[0], delta=0.015)
+        self.assertAlmostEqual(bootstrap[1], normal[1], delta=0.015)
+        self.assertLess(bootstrap[0], 2.0)
+        self.assertGreater(bootstrap[1], 2.0)
+
+    def test_paired_wilcoxon_does_not_reject_symmetric_null(self) -> None:
+        differences = np.concatenate(
+            (-np.arange(1.0, 21.0), np.arange(1.0, 21.0))
+        )
+        np.random.default_rng(20).shuffle(differences)
+        control = np.linspace(-2.0, 2.0, differences.size)
+        comparison = compare_paired(
+            control + differences,
+            control,
+            bootstrap_samples=5_000,
+            bootstrap_seed=20,
+        )
+        lower, upper = comparison.bootstrap_95pct_mean_difference
+        self.assertAlmostEqual(comparison.mean_difference, 0.0)
+        self.assertLess(lower, 0.0)
+        self.assertGreater(upper, 0.0)
+        self.assertGreater(comparison.wilcoxon_pvalue_two_sided, 0.5)
 
     def test_holm_adjustment_is_monotone_in_sorted_order(self) -> None:
         adjusted = holm_adjust((0.01, 0.04, 0.03))

@@ -199,6 +199,11 @@ statistics, policy probes, plots, and limitations](results/experiments/phase8_le
 
 ## Correctness and fuzzing
 
+The commit gate is `scripts/check.sh`. It builds from clean CMake configurations,
+runs the 23-case Catch2 suite (including the million-event replay and golden
+scenario), runs the Python binding/research tests and one-simulated-hour full
+pipeline smoke test, then rebuilds and reruns the C++ suite under ASan/UBSan.
+
 The Catch2 suite covers limit and market submissions, exact cancellation, resting-price execution, price-time priority, partial fills, multi-level walks, exact and partial book exhaustion, failed cancellation, snapshots, event tails, and deterministic replay. A separate randomized test compares every event, trade, and full book snapshot against a flat-vector reference model after each of 60,000 operations. Its per-operation checks include the uncrossed-book invariant, aggregate and total resting-quantity conservation, unique active ids, and a bijection between active ids and visible orders.
 
 Build and run the libFuzzer harness with Clang using:
@@ -214,6 +219,18 @@ LOB_FUZZ_SECONDS=900 LOB_FUZZ_JOBS=4 scripts/run_fuzz.sh
 ```
 
 The harness interprets each complete eight-byte chunk as a limit, market, or cancel command; validates structural, event-log, and trade invariants after every command; then replays the complete accepted-command log and compares the snapshot, trade log, event log, and canonical state hash. Generated corpus, artifact, and worker-log directories are intentionally ignored. The tracked seed corpus and recorded campaign report remain versioned under `engine/tests/fuzz_corpus/` and `results/fuzz/`.
+
+The 10M-operation latency-creep and leak-check soak is intentionally periodic,
+not a commit gate:
+
+```bash
+LOB_SOAK_OPERATIONS=10000000 scripts/run_soak.sh
+```
+
+It runs the same steady-state workload in release and ASan/UBSan builds, writes
+per-million-operation latency windows plus peak RSS to `results/stress/`, and
+fails if the late-window median exceeds twice the early-window median. See the
+[complete test matrix and latest recorded results](results/testing/comprehensive_test_report.md).
 
 ## Performance study
 

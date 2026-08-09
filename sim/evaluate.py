@@ -110,6 +110,52 @@ class PairedComparison:
     wilcoxon_pvalue_two_sided: float
 
 
+def calculate_signed_markout(
+    fills: Sequence[tuple[float, Side, int, int]],
+    mid_times: Sequence[float],
+    mid_values: Sequence[int],
+    *,
+    tick_size: float,
+    horizon_seconds: float,
+    markout_seconds: float,
+) -> tuple[float, int]:
+    """Return quantity-weighted signed markout and the included quantity."""
+
+    tick = _positive(tick_size, "tick_size")
+    horizon = _positive(horizon_seconds, "horizon_seconds")
+    markout = _positive(markout_seconds, "markout_seconds")
+    if len(mid_times) != len(mid_values) or not mid_times:
+        raise ValueError("mid_times and mid_values must have equal non-zero length")
+    if any(right < left for left, right in zip(mid_times, mid_times[1:])):
+        raise ValueError("mid_times must be monotonic")
+
+    weighted_markout = 0.0
+    included_quantity = 0
+    for timestamp, side, quantity, price_ticks in fills:
+        if side not in ("buy", "sell"):
+            raise ValueError("fill side must be 'buy' or 'sell'")
+        if quantity <= 0:
+            raise ValueError("fill quantity must be positive")
+        target = timestamp + markout
+        if target > horizon:
+            continue
+        index = bisect.bisect_right(mid_times, target) - 1
+        if index < 0:
+            raise ValueError(
+                "mid path must start no later than the first markout target"
+            )
+        direction = 1 if side == "buy" else -1
+        weighted_markout += (
+            direction * (mid_values[index] - price_ticks) * tick * quantity
+        )
+        included_quantity += quantity
+
+    signed_markout = (
+        weighted_markout / included_quantity if included_quantity else math.nan
+    )
+    return signed_markout, included_quantity
+
+
 def _decrement(
     orders: dict[int, _RestingOrder], maker_id: int, quantity: int
 ) -> _RestingOrder | None:
@@ -520,21 +566,13 @@ def run_regime_simulation(
         else 0.0
     )
 
-    weighted_markout = 0.0
-    markout_quantity = 0
-    for timestamp, side, quantity, price_ticks in fills:
-        target = timestamp + markout
-        if target > duration:
-            continue
-        index = bisect.bisect_right(mid_times, target) - 1
-        future_mid_ticks = mid_values[index]
-        direction = 1 if side == "buy" else -1
-        weighted_markout += (
-            direction * (future_mid_ticks - price_ticks) * tick * quantity
-        )
-        markout_quantity += quantity
-    signed_markout = (
-        weighted_markout / markout_quantity if markout_quantity else math.nan
+    signed_markout, markout_quantity = calculate_signed_markout(
+        fills,
+        mid_times,
+        mid_values,
+        tick_size=tick,
+        horizon_seconds=duration,
+        markout_seconds=markout,
     )
     filled_quantity = maker_filled_quantity + taker_filled_quantity
     return EvaluationRun(
